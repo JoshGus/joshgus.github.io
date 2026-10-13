@@ -18,8 +18,8 @@ pipe underneath is different.
 - `lobby.js` — a drop-in connect/lobby overlay (Host / Join-by-code UI, password
   toggle, share link, roster, "Start"). Injects its own CSS.
 - Integrated: **Darts** (`games/darts.html`, online 301) and **Daily Break**
-  (`games/pool.html`, online 8-ball), both stable. **Frontline** (`rts.html`) has an
-  experimental, not-yet-live-tested foundation (host + one remote commander).
+  (`games/pool.html`, online 8-ball) and **Frontline** (`games/rts.html`, up to six
+  commanders).
 
 The games index (`games/index.html`) shows a **Play together** hub built from any
 catalog entry with an `mp` field (`data/games.js`); each tile links to the game with
@@ -231,52 +231,53 @@ Implemented in `games/pool.html` (search `ONLINE 8-BALL`). How it works:
   (`pendingOnlineState`) and snap to it — so cross-machine float drift is corrected.
 - Whose-turn input is handed to the guest via a `yourTurn` event; game-over via `over`.
 
-### Frontline (RTS) — EXPERIMENTAL foundation, real-time, host-authoritative
+### Frontline (RTS): real-time, host-authoritative
 Implemented in `games/rts.html` (search `ONLINE MULTIPLAYER`). All online code is
-gated behind `rtsOnline` so single-player is completely untouched. Status: a working
-foundation for **host + one remote commander** (`maxPlayers:6` is set, but only the
-core loop is wired). It has **not** been live-tested end-to-end.
+gated behind `rtsOnline`, so single-player is untouched. Up to six commanders:
+the host, remote players, and bots filling the rest.
 
-**Match setup:** after the lobby, the host goes through the normal **setup screen**
-(`rtsBeginHostSetup`) — teams, per-bot difficulty, map style/size, terrain, gold,
-troop cap — with the connected guests pinned to their slots (shown as "network"
-players). So a guest can be **teamed with allied bots**, and since comms/pings are
-networked (`{k:'ping'}` → `sendSuggestionForPlayer`, which routes only to AI allies),
-each human can direct their own bot allies (attack/defend/gather/rally). Bot vs
-guest slots are decided at start; empty slots are AI.
+**Match setup.** After the lobby the host goes through the normal setup screen
+(teams, bot difficulty, map, gold, troop cap) with the connected players pinned
+to their slots. A p2p player id *is* a commander slot, so ids 1 to 5 can play.
+Whoever joins after the match has started is sent straight in as a spectator
+and gets a slot when the host starts the next match (Menu, or R after a result).
 
-How it works:
-- The host runs the entire sim (bots included) authoritatively. Each guest takes a
-  commander slot (p2p id === commander id); its AI is nulled so the human drives it
-  (the `botCommander`/ally-AI loops now skip `!p.ai` slots). Its **engineers still
-  auto-gather** (that path keys off `!p.human`, not the AI), so economy works even
-  without micro. On a guest drop, `rtsHostLeave` hands the slot back to a bot.
-- The map is generated with `Math.random()` (not seedable), so the host sends the
-  full initial state **once** — including the baked terrain as a `mapCanvas` WebP
-  data-URL the guest blits onto its own `mapCanvas` — then streams `rtsSnapshot`
-  (units/players/deposits/constructions/projectiles) at ~11 Hz via `pushState`.
-- The guest is a **thin client**: `loop()` skips `update()` for guests, so they never
-  simulate — they just render the latest snapshot with the real renderer. (`loop()`
-  already try/catches `update`/`render`, so a malformed snapshot can't hard-crash.)
-- Guest intents (all sanitized by `rtsValidate`, then re-checked for ownership/team/
-  gold/building-owner in the matching `*ForPlayer`/`netApply*` handler):
-  `move`, `attack`, `spawn`, `train` (produce at a building), `upgrade` (base `BUPG`
-  research), `research` (`UPGD` combat tree at a building), `gather`/`assignMine`/
-  `build`/`repair`/`returnGold` (engineer economy), `place` (construct a building),
-  `buyAirstrike`/`airstrike`, `mortar`, `healzone`/`medicmode`, and `ping` (direct
-  AI allies). The per-client rate limiter caps command spam.
-- Guests **interpolate**: each snapshot sets an authoritative target and units glide
-  toward it (exponential smoothing in `loop()`), smooth between ~11 Hz updates. The
-  `upgradeQueue` is **owner-aware** (`owner` field) so a commander's research applies
-  to their own player.
+**The host simulates, a guest only draws.** `loop()` skips `update()` for
+guests. They render the latest snapshot with the real renderer, glide units
+toward each new position, and run `rtsGuestTick()` for the display-only parts of
+`update()` (panel refresh, queues, effect timers, the standings graph).
 
-**Full commander parity:** every action a solo commander has is networked — including
-mortar entrench/un-pit (`entrench`), hospital ward and per-mine profit upgrades
-(`ward`/`mprofit`), cover targetable/deconstruct toggles (`coverTarget`/`coverDeco`),
-and **per-commander mining zones** (`mzoneSet` — mine-zone painting was refactored from
-a single human-only global to `mineZonesByOwner[pid]`, read via `zonesFor(p)` in
-`bestDeposit`). The only things a guest can't do are host-machine conveniences
-(pause/game-speed/dev-console), which are inherently local.
+**What goes over the wire.** A unit is sent in two parts. Its *fixed* part
+(type, owner, stats, name, colour, footprint) goes once per client and again
+only if research changes it. Its *state* (position, health, and whatever it is
+doing: gathering, entrenching, a mortar target) goes every snapshot as a short
+row, with at-rest values left out. Commanders work the same way. This is about
+30 to 60 bytes a unit instead of roughly 250, which matters because the relay
+closes a socket that sends a frame over 96 KB, and for the host that ends the
+match for everyone. Each snapshot also carries deposits, constructions,
+projectiles, effects that started since the last one, pause and speed, and the
+receiving commander's own training and research queues.
+
+The one-time init carries the map size, the walkability grid (so a guest's
+build preview agrees with the host), commanders with their bases, and deposits.
+The baked terrain image follows separately as a downscaled WebP. A guest that
+sees a unit it has no fixed part for sends `resync`, and one that missed the
+init sends `needInit`.
+
+**Results are per client.** The host works out the winning team and each
+snapshot tells its receiver whether *they* won.
+
+**Intents.** Every commander action has one: `move`, `attack`, `spawn`, `train`,
+`upgrade`, `research`, `gather`, `assignMine`, `build`, `place`, `repair`,
+`returnGold`, `rally`, `mortar`, `entrench`, `healzone`, `medicmode`,
+`airstrike`, `ping`, mine zones and the building toggles. `rtsValidate` shapes
+them and the matching handler re-checks ownership, team and gold. Commands from
+a player without a slot are ignored.
+
+**Host-only by design:** pause, game speed, the dev console, and the AI overlay
+and log (they read the bots' private state, which is never sent).
+
+**Not synced:** sound effects on guests, and ambient wildlife.
 
 ---
 
