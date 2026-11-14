@@ -1525,6 +1525,14 @@ function spawnStartUnits(){
 const WL_BOOM=120, WL_SHOT=64, WL_TROOP=30;
 const WL_DENSITY={none:0, sparse:0.5, normal:1, abundant:2.4};
 const WL_BIRD_FRAC=0.62; // birds outnumber ground grazers
+// Wildlife and the paths troops wear into the ground. Purely decorative, so a
+// guest runs its own rather than being sent the host's.
+function updateAmbient(dt){
+  if(!fxOn)return;
+  updateWildlife(dt);
+  for(const u of units){if(u.hp<=0||u.isBuilding||u.canFly||u.type==='engineer')continue;if((u.vx||u.vy)&&(u.vx*u.vx+u.vy*u.vy)>1){const idx=Math.floor(u.y/TS)*COLS+Math.floor(u.x/TS);trample.set(idx,Math.min(1,(trample.get(idx)||0)+dt*0.9));}}
+  trampleCd-=dt;if(trampleCd<=0){trampleCd=0.5;for(const[k,v]of trample){const nv=v-0.02;if(nv<=0.02)trample.delete(k);else trample.set(k,nv);}}
+}
 function spawnWildlife(){
   wildlife=[];
   const dm=WL_DENSITY[SETTINGS.density]??1;
@@ -2738,7 +2746,7 @@ function sendSuggestion(kind,x,y){
     sent++;
   }
   if(sent){
-    pings.push({x,y,kind,timer:3,maxTimer:3});
+    pings.push({x,y,kind,timer:3,maxTimer:3,team:h.team});
     sfx('ping');
     const cs=document.getElementById('comms-status');
     if(cs)cs.textContent=`Sent ${kind.toUpperCase()} suggestion to ${sent} allied commander${sent>1?'s':''}. Watch the AI log for their answer.`;
@@ -3200,11 +3208,7 @@ function update(dt){
   for(let i=airstrikeEffects.length-1;i>=0;i--){airstrikeEffects[i].timer-=dt;if(airstrikeEffects[i].timer<=0)airstrikeEffects.splice(i,1);}
   for(let i=explosions.length-1;i>=0;i--){explosions[i].timer-=dt;if(explosions[i].timer<=0)explosions.splice(i,1);}
   for(let i=pings.length-1;i>=0;i--){pings[i].timer-=dt;if(pings[i].timer<=0)pings.splice(i,1);}
-  if(fxOn){
-    updateWildlife(dt);
-    for(const u of units){if(u.hp<=0||u.isBuilding||u.canFly||u.type==='engineer')continue;if((u.vx||u.vy)&&(u.vx*u.vx+u.vy*u.vy)>1){const idx=Math.floor(u.y/TS)*COLS+Math.floor(u.x/TS);trample.set(idx,Math.min(1,(trample.get(idx)||0)+dt*0.9));}}
-    trampleCd-=dt;if(trampleCd<=0){trampleCd=0.5;for(const[k,v]of trample){const nv=v-0.02;if(nv<=0.02)trample.delete(k);else trample.set(k,nv);}}
-  }
+  updateAmbient(dt);
   rankSampleCd-=dt;if(rankSampleCd<=0){rankSampleCd=2;sampleRank();}
   // human research queue — all researches progress concurrently
   if(upgradeQueue.length){
@@ -3863,7 +3867,9 @@ function drawAirstrikeTargeting(){
 }
 const PING_GLYPH={attack:'⚔',defend:'🛡',gather:'⛏',rally:'⚑'};
 function drawPings(){
+  const me=players[HUMAN];
   for(const pg of pings){
+    if(me&&pg.team!=null&&pg.team!==me.team)continue;   // a suggestion is for your allies only
     const t=1-pg.timer/pg.maxTimer;
     const a=Math.max(0,1-t);
     ctx.strokeStyle=`rgba(120,200,255,${a*.8})`;ctx.lineWidth=1.6;
@@ -4185,6 +4191,9 @@ function selPanelSig(sel){
     h?Object.keys(BUPGD).filter(k=>h.bupg[k]).join(','):'',
     gameOver?'1':'0',
     baseSelected?'BASE':'',
+    // Mine zones and heal zones decide which buttons show, so a change to
+    // either has to rebuild the panel.
+    (zoneMode?'Z':'')+(mineZones.length?'z':''),
     (baseSelected&&h)?`${Math.ceil(h.base.hp)}|${h.airstrikeStock}|${h.airstrikeCD>0?1:0}|${totalRepairCost(h)}|${h.spawnQueue.length}`:'',
   ];
   let queueActive=upgradeQueue.length>0||pendingAirstrike;
@@ -4194,6 +4203,7 @@ function selPanelSig(sel){
     if(u.type==='mine'){s+=':p'+(u.profitLevel||0);if(u.profitUpgrading){s+=':pu';queueActive=true;}}
     if(u.type==='hospital'){s+=':w'+(u.wardLevel||0);if(u.wardUpgrading){s+=':wu';queueActive=true;}}
     if(u.type==='cover')s+=':cov'+(u.targetable?'T':'')+(u.deconstructing?'D':'');
+    if(u.type==='medic')s+=':'+(u.medicMode||'')+(u.medicArea?'A':'');
     const q=trainQueues.get(u.id);
     if(q&&q.length){s+=':q'+q.length;queueActive=true;}
     p.push(s);
@@ -4576,22 +4586,14 @@ function renderEngineerCmds(cmd,gids){
       updateSelPanel();
     });
   }
-  cmd.querySelector('#cmd-gather')?.addEventListener('click',()=>{
-    for(const id of gids){const u=units.find(u=>u.id===id);if(u&&u.type==='engineer'){u.gatherState='idle';u.waypoints=[];}}
-    updateSelPanel();
-  });
-  cmd.querySelector('#cmd-stop')?.addEventListener('click',()=>{
-    for(const id of gids){const u=units.find(u=>u.id===id);if(u&&u.type==='engineer'){u.gatherState='idle';u.targetConId=-1;u.waypoints=[];}}
-    updateSelPanel();
-  });
-  cmd.querySelector('#cmd-unassign')?.addEventListener('click',()=>{
-    for(const id of gids){const u=units.find(u=>u.id===id);if(u&&u.type==='engineer')u.assignedMineId=-1;}
-    updateSelPanel();
-  });
-  cmd.querySelector('#cmd-unassign-dep')?.addEventListener('click',()=>{
-    for(const id of gids){const u=units.find(u=>u.id===id);if(u&&u.type==='engineer')u.assignedDepositId=-1;}
-    updateSelPanel();
-  });
+  const eng=op=>()=>{
+    if(rtsOnline==='guest'){ if(rtsNet)rtsNet.sendCmd({k:'eng',op,ids:gids}); return; }
+    engineerOrder(HUMAN,gids,op);updateSelPanel();
+  };
+  cmd.querySelector('#cmd-gather')?.addEventListener('click',eng('gather'));
+  cmd.querySelector('#cmd-stop')?.addEventListener('click',eng('stop'));
+  cmd.querySelector('#cmd-unassign')?.addEventListener('click',eng('unassignMine'));
+  cmd.querySelector('#cmd-unassign-dep')?.addEventListener('click',eng('unassignDep'));
   cmd.querySelector('#cmd-return-gold')?.addEventListener('click',()=>{
     if(rtsOnline==='guest'){ if(rtsNet)rtsNet.sendCmd({k:'returnGold',ids:gids}); return; }
     forceReturnGold(gids);updateSelPanel();});
@@ -4603,6 +4605,18 @@ function renderEngineerCmds(cmd,gids){
   cmd.querySelector('#cmd-mzone-clear')?.addEventListener('click',()=>{mineZones=[];zoneMode=false;document.body.classList.remove('ping-mode');
     if(rtsOnline==='guest'&&rtsNet)rtsNet.sendCmd({k:'mzoneSet',zones:[]});
     updateSelPanel();});
+}
+// Engineer panel buttons. Shared by the local panel and the host's handling of
+// a guest's 'eng' intent, so the two can't drift apart.
+function engineerOrder(ownerId,ids,op){
+  for(const id of ids){const u=units.find(x=>x.id===id&&x.type==='engineer'&&x.owner===ownerId);if(!u)continue;
+    if(op==='gather'){u.gatherState='idle';u.waypoints=[];}
+    else if(op==='stop'){u.gatherState='idle';u.targetConId=-1;u.waypoints=[];}
+    else if(op==='unassignMine')u.assignedMineId=-1;
+    else if(op==='unassignDep')u.assignedDepositId=-1;}
+}
+function clearHealZone(ownerId,ids){
+  for(const id of ids){const u=units.find(x=>x.id===id&&x.type==='medic'&&x.owner===ownerId);if(u){u.medicArea=null;u.medicMode='seek';}}
 }
 function renderMedicCmds(cmd,mids){
   const ms=mids.map(id=>units.find(u=>u.id===id)).filter(Boolean);if(!ms.length)return;
@@ -4619,7 +4633,9 @@ function renderMedicCmds(cmd,mids){
     window._pendingHealZone=mids.slice();
     document.getElementById('sel-status').textContent='Right-click the map to set the heal-patrol area';
   });
-  cmd.querySelector('#cmd-heal-clear')?.addEventListener('click',()=>{for(const u of ms){u.medicArea=null;u.medicMode='seek';}updateSelPanel();});
+  cmd.querySelector('#cmd-heal-clear')?.addEventListener('click',()=>{
+    if(rtsOnline==='guest'){ if(rtsNet)rtsNet.sendCmd({k:'healClear',ids:mids}); return; }
+    clearHealZone(HUMAN,mids);updateSelPanel();});
 }
 
 // ── input ──────────────────────────────────────────────────────────────────────
@@ -5317,8 +5333,14 @@ let rtsTick=null;              // host: work shared by every client's snapshot i
 let rtsSentFx=new WeakSet();   // host: effects already announced
 let rtsFixed=new Map();        // guest: unit id → fixed part
 let rtsMarked=new Map();       // guest: building id → tiles it blocks
+let rtsHeard=false;            // guest: had a snapshot, so new units from here on are news
 let rtsResyncAt=0,rtsUiCd=0,rtsSelSig='';   // guest
 let winTeam=null;              // set when a team wins, so each client can be told its own result
+// The relay closes any socket that sends a frame over 96 KB, and for the host
+// that ends the match. Aim well under it: the rows grow with the army, so the
+// allowance for new units' fixed parts shrinks as they do.
+const RTS_FRAME_TARGET=64000;
+let rtsLast=new Map();         // host: player id → Map(unit id → last row sent, as text)
 
 function unitFixed(u){const o={};for(const k of U_FIXED){const v=u[k];if(v!==undefined&&v!==null&&v!==false)o[k]=v;}return o;}
 function unitState(u){
@@ -5358,17 +5380,33 @@ function rtsSnapshot(player){
   if(!gameStarted)return null;
   const tick=rtsTick||(rtsPrepareTick(),rtsTick);
   const pid=player?player.id:-1;
+  const me=players.find(q=>q.id===pid);
   let known=rtsKnown.get(pid);if(!known){known=new Map();rtsKnown.set(pid,known);}
-  const live=new Set();
-  const rows=units.map(u=>{
-    live.add(u.id);
+  const live=new Set(),rows=[];
+  // A client that has just joined, resynced or seen a big wave of new units
+  // needs many fixed parts at once. Cap them per snapshot and leave the rest
+  // out until the next one (the client never hears of those units, so it does
+  // not take them as missing); a few snapshots later it has caught up.
+  let budget=Math.min(24000,Math.max(4000,RTS_FRAME_TARGET-units.length*32));
+  let last=rtsLast.get(pid);if(!last){last=new Map();rtsLast.set(pid,last);}
+  for(const u of units){
     const f=tick.fixed.get(u.id)||[JSON.stringify(unitFixed(u)),unitFixed(u)];
+    const fresh=known.get(u.id)!==f[0];
+    if(fresh&&!known.has(u.id)){ if(budget<f[0].length)continue; budget-=f[0].length; }
+    live.add(u.id);
     const row=[u.id,Math.round(u.x*10)/10,Math.round(u.y*10)/10,Math.round(u.hp)];
-    const st=unitState(u),fresh=known.get(u.id)!==f[0];
+    const st=unitState(u);
     if(st||fresh)row.push(st||0);
     if(fresh){row.push(f[1]);known.set(u.id,f[0]);}
-    return row;
-  });
+    // Buildings and idle troops are a large share of any army and rarely
+    // change. If nothing about a unit has since the last snapshot to this
+    // client, its id alone says "still here, as you had it".
+    const txt=fresh?'':JSON.stringify(row);
+    if(!fresh&&last.get(u.id)===txt){rows.push(u.id);continue;}
+    last.set(u.id,txt||JSON.stringify(row.slice(0,5)));
+    rows.push(row);
+  }
+  for(const id of last.keys())if(!live.has(id))last.delete(id);
   // Commanders the same way: gold, kills and alive every time, the rest (name,
   // colours, research) only when it changes. Six full records were the largest
   // thing in a steady snapshot.
@@ -5385,10 +5423,11 @@ function rtsSnapshot(player){
     constructions:constructions.map(c=>({id:c.id,x:c.x,y:c.y,type:c.type,progress:Math.round(c.progress*1000)/1000,buildTime:c.buildTime,owner:c.owner})),
     projs:projs.map(p=>[Math.round(p.x),Math.round(p.y),p.owner,p.team,p.aoe||0,p.arc?1:0,Math.round(p.traveled||0),Math.round(p.maxDist||0)]),
     paused,speed:gameSpeed};
-  if(tick.ex.length||tick.as.length||tick.pg.length)snap.fx={ex:tick.ex,as:tick.as,pg:tick.pg};
+  // Suggestion pings go to the sender's team only; a spectator sees them all.
+  const myPings=me?tick.pg.filter(e=>e.team==null||e.team===me.team):tick.pg;
+  if(tick.ex.length||tick.as.length||myPings.length)snap.fx={ex:tick.ex,as:tick.as,pg:myPings};
   // Only the receiving commander's own queues: enough for their panels, and
   // nobody learns what an opponent is training.
-  const me=players.find(q=>q.id===pid);
   if(me)snap.q={spawn:serQueue(me.spawnQueue),
     train:[...trainQueues].filter(([bid])=>{const b=units.find(u=>u.id===bid);return b&&b.owner===pid;}).map(([bid,q])=>[bid,serQueue(q)]),
     upg:serQueue(upgradeQueue.filter(e=>e.owner===pid)),
@@ -5403,7 +5442,7 @@ function rtsInitPayload(){
   // The walkability grid goes too, one digit per tile, with buildings left out
   // (the guest re-marks those from the units it is sent). Without it a guest's
   // build preview showed every tile as free and the host silently refused.
-  return {t:'init',COLS,ROWS,TS,W,H,mapStyle,
+  return {t:'init',COLS,ROWS,TS,W,H,mapStyle,density:SETTINGS.density,
     grid:grid.map(row=>Array.from(row,v=>(v===4||v===5)?0:v).join('')).join(''),
     players:players.slice().sort((a,b)=>a.id-b.id).map(serPlayer).map((p,i)=>{
       const src=players.find(q=>q.id===p.id);return Object.assign(p,{base:src.base});}),
@@ -5441,7 +5480,9 @@ function rtsApplyInit(m){
   explosions.length=0;airstrikeEffects.length=0;pings.length=0;
   deposits=(m.deposits||[]).map(d=>Object.assign({},d));
   constructions=(m.constructions||[]).map(c=>Object.assign({},c));
-  projs=[];wildlife=[];selected.clear();
+  projs=[];wildlife=[];trample=new Map();trampleCd=0;selected.clear();
+  if(m.density)SETTINGS.density=m.density;
+  rtsHeard=false;
   gameOver=false;gameWin=false;gameMsg='';gameStarted=true;paused=false;
   // A guest never generates a map, so the host sends its walkability grid. It
   // has to exist for the render gate in loop() (`gameStarted && grid.length`),
@@ -5455,6 +5496,7 @@ function rtsApplyInit(m){
   // and re-baking from the grid alone would paint over it.
   mapBaked=true;
   try{mctx.fillStyle='#0e1a0a';mctx.fillRect(0,0,W,H);}catch(e){}  // placeholder until terrain arrives
+  try{if(fxOn)spawnWildlife();}catch(e){}
   // Each of these is attempted separately: sharing one try meant a single
   // failure silently skipped the rest, which is how guests ended up with no
   // commander chips.
@@ -5482,6 +5524,9 @@ function rtsApplySnap(m){
   const prev=new Map(units.map(u=>[u.id,u])),seen=new Set(),next=[];
   let missing=false;
   for(const row of m.u||[]){
+    if(typeof row==='number'){   // unchanged since the last snapshot
+      const o=prev.get(row);if(!o){missing=true;continue;}
+      seen.add(row);o.vx=0;o.vy=0;next.push(o);continue;}
     const id=row[0];seen.add(id);
     let fx=row[5];
     if(fx)rtsFixed.set(id,fx);else fx=rtsFixed.get(id);
@@ -5514,16 +5559,29 @@ function rtsApplySnap(m){
   // frame around a reconnect). Ask the host to send everything again.
   if(missing&&rtsNet&&performance.now()>rtsResyncAt){rtsResyncAt=performance.now()+1500;rtsNet.sendCmd({k:'resync'});}
   for(const row of m.players){const p=players.find(x=>x.id===row[0]);if(!p)continue;
+    const had=p.id===HUMAN?Object.values(p.upg||{}).filter(Boolean).length+Object.values(p.bupg||{}).filter(Boolean).length:0;
     p.gold=row[1];p.alive=!!row[2];p.kills=row[3];
     if(p.base){p.base.hp=row[4];p.base.maxHp=row[5];}   // without this a guest saw every base at full health all match
-    const f=row[6];if(f){p.name=f.name;p.bot=f.bot;p.team=f.team;p.diff=f.diff;if(f.bupg)p.bupg=f.bupg;if(f.upg)p.upg=f.upg;}}
+    const f=row[6];if(f){p.name=f.name;p.bot=f.bot;p.team=f.team;p.diff=f.diff;if(f.bupg)p.bupg=f.bupg;if(f.upg)p.upg=f.upg;}
+    if(f&&p.id===HUMAN&&rtsHeard&&Object.values(p.upg||{}).filter(Boolean).length+Object.values(p.bupg||{}).filter(Boolean).length>had)sfx('upgrade');}
   // Deposits run dry, vanish and respawn elsewhere during a match, so take the
   // host's list whole. Merging by id left dead ones on the map and added new
   // ones without their capacity, which made the deposit drawing throw.
   deposits=(m.deposits||[]).map(a=>({id:a[0],x:a[1],y:a[2],gold:a[3],max:a[4],depleted:!!a[5],despawnTimer:a[6]}));
   constructions=(m.constructions||[]).map(c=>Object.assign({},c));
   projs=(m.projs||[]).map(a=>({x:a[0],y:a[1],owner:a[2],team:a[3],aoe:a[4],arc:!!a[5],traveled:a[6],maxDist:a[7]}));
+  // Sound. The host's cues fire inside its sim step, which a guest never runs,
+  // so work out the same ones from what changed: my new units and buildings,
+  // my shots leaving the barrel, explosions, research landing, the result.
+  if(rtsHeard){
+    for(const u of next)if(u.owner===HUMAN&&!prev.has(u.id)){sfx(u.isBuilding?'build':'spawn');break;}
+    if(projs.some(q=>q.owner===HUMAN&&q.traveled<40))sfx('shoot');
+  }
+  rtsHeard=true;
   if(m.fx){
+    if((m.fx.ex||[]).length)sfx('explosion');
+    if((m.fx.as||[]).length)sfx('airstrike');
+    if((m.fx.pg||[]).length)sfx('ping');
     for(const e of m.fx.ex||[])explosions.push(Object.assign({},e));
     for(const e of m.fx.as||[])airstrikeEffects.push(Object.assign({},e));
     for(const e of m.fx.pg||[])pings.push(Object.assign({},e));
@@ -5537,7 +5595,7 @@ function rtsApplySnap(m){
   if(!!m.paused!==paused)setPaused(!!m.paused);
   if(m.speed&&m.speed!==gameSpeed)gameSpeed=m.speed;
   for(const id of[...selected])if(!seen.has(id))selected.delete(id);
-  if(m.over){gameOver=true;gameWin=m.over[0];gameMsg=m.over[1];}
+  if(m.over){if(!gameOver)sfx(m.over[0]?'win':'lose');gameOver=true;gameWin=m.over[0];gameMsg=m.over[1];}
   try{updateHud();}catch(e){}
 }
 // The parts of update() that are display, not simulation. The host runs them
@@ -5556,6 +5614,7 @@ function rtsGuestTick(dt){
       if(inspectId>=0)renderCmdrPanel();if(rankOpen)renderRankGraph();}catch(e){console.error('guest ui',e);}
   }
   rankSampleCd-=dt;if(rankSampleCd<=0){rankSampleCd=2;try{sampleRank();}catch(e){}}
+  updateAmbient(dt);
 }
 function buyBaseUpgradeForPlayer(p,key){
   const up=BUPGD[key];
@@ -5641,7 +5700,7 @@ function sendSuggestionForPlayer(p,kind,x,y){
     q.ai.suggestions.push({kind,x,y,t:nowT,from:p.id});
     q.ai.assessCd=Math.min(q.ai.assessCd,DIFF[q.diff].react);
   }
-  pings.push({x,y,kind,timer:3,maxTimer:3});
+  pings.push({x,y,kind,timer:3,maxTimer:3,team:p.team});
 }
 // Mortar entrench/un-pit (the tick flips entrenched when the timer ends), mine
 // profit & hospital ward upgrades, cover toggles, and per-commander mine zones.
@@ -5701,6 +5760,8 @@ function rtsValidate(player,cmd){
     case 'ping':      return {k:'ping',kind:String(cmd.kind),x:+cmd.x,y:+cmd.y};
     case 'needInit':  return {k:'needInit'};
     case 'resync':    return {k:'resync'};
+    case 'eng':       { const ids=IDS(cmd.ids); if(!ids||!['gather','stop','unassignMine','unassignDep'].includes(cmd.op))return false; return {k:'eng',op:cmd.op,ids}; }
+    case 'healClear': { const ids=IDS(cmd.ids); if(!ids)return false; return {k:'healClear',ids}; }
     case 'rally':     return {k:'rally',bid:+cmd.bid,base:!!cmd.base,x:+cmd.x,y:+cmd.y};
     case 'entrench':  { const ids=IDS(cmd.ids); if(!ids)return false; return {k:'entrench',ids}; }
     case 'mortarClear': return {k:'mortarClear',id:+cmd.id};
@@ -5739,8 +5800,10 @@ function rtsOnCommand(player,cmd){
     case 'healzone':    netHealZone(pid,cmd.ids,cmd.x,cmd.y); break;
     case 'medicmode':   netMedicMode(pid,cmd.ids,cmd.mode); break;
     case 'ping':        if(p)sendSuggestionForPlayer(p,cmd.kind,cmd.x,cmd.y); break;
-    case 'needInit':    rtsKnown.delete(pid); if(rtsNet){ rtsNet.send(pid,Object.assign(rtsInitPayload(),{you:pid,spectator:!rtsGuestSlots.has(pid)})); const t=rtsTerrainPayload(); if(t)rtsNet.send(pid,t); } break;
-    case 'resync':      rtsKnown.delete(pid); break;   // next snapshot carries every unit in full
+    case 'needInit':    rtsKnown.delete(pid); rtsLast.delete(pid); if(rtsNet){ rtsNet.send(pid,Object.assign(rtsInitPayload(),{you:pid,spectator:!rtsGuestSlots.has(pid)})); const t=rtsTerrainPayload(); if(t)rtsNet.send(pid,t); } break;
+    case 'resync':      rtsKnown.delete(pid); rtsLast.delete(pid); break;   // next snapshot carries every unit in full
+    case 'eng':         engineerOrder(pid,cmd.ids,cmd.op); break;
+    case 'healClear':   clearHealZone(pid,cmd.ids); break;
     case 'rally':       netSetRally(pid,cmd.bid,cmd.base,cmd.x,cmd.y); break;
     case 'entrench':    netEntrench(pid,cmd.ids); break;
     case 'mortarClear': netMortarClear(pid,cmd.id); break;
@@ -5774,7 +5837,7 @@ function rtsAfterStart(){
   // name for the shared state; the host's HUD relabels its own chip below.
   if(rtsHostName&&players[HUMAN])players[HUMAN].name=rtsHostName;
   try{buildPchips();updateHud();}catch(e){}
-  rtsKnown=new Map();                           // new match: nobody has any units yet
+  rtsKnown=new Map();rtsLast=new Map();          // new match: nobody has any units yet
   if(rtsNet){
     // Each client is told its own standing: which commander it is, or that it
     // is watching. Small, and arrives before the terrain.
@@ -5814,7 +5877,10 @@ function rtsInitOnline(){
                   onLeave:rtsHostLeave, onReject:()=>{} },
       clientHooks:{ onState:rtsApplySnap,
                     onEvent:(evt)=>{ if(!evt)return; if(evt.t==='init')rtsApplyInit(evt); else if(evt.t==='terrain')rtsApplyTerrain(evt); },
-                    onRoster:()=>{}, onKicked:rtsGuestGone, onClose:rtsGuestGone },
+                    onRoster:()=>{}, onKicked:rtsGuestGone, onClose:rtsGuestGone,
+                    // Snapshots sent while we were away are gone, and unchanged units
+                    // come as bare ids, so start from a full picture again.
+                    onNetStatus:(st)=>{ if(st==='online'&&rtsOnline==='guest'&&gameStarted&&rtsNet)rtsNet.sendCmd({k:'resync'}); } },
       onBegin:(o)=>{
         rtsNet=o.net;
         if(o.role==='host'){ rtsOnline='host'; rtsBeginHostSetup(o.roster); }

@@ -251,33 +251,48 @@ toward each new position, and run `rtsGuestTick()` for the display-only parts of
 (type, owner, stats, name, colour, footprint) goes once per client and again
 only if research changes it. Its *state* (position, health, and whatever it is
 doing: gathering, entrenching, a mortar target) goes every snapshot as a short
-row, with at-rest values left out. Commanders work the same way. This is about
-30 to 60 bytes a unit instead of roughly 250, which matters because the relay
-closes a socket that sends a frame over 96 KB, and for the host that ends the
-match for everyone. Each snapshot also carries deposits, constructions,
+row, with at-rest values left out, and a unit with nothing new since the last
+snapshot goes as its bare id. Commanders work the same way. This matters because
+the relay closes a socket that sends a frame over 96 KB, and for the host that
+ends the match for everyone. Measured with about 700 units: steady snapshots
+around 15 KB, the worst catch-up frame around 41 KB. New units' fixed parts are
+capped per snapshot (the cap shrinks as armies grow), so a client that has just
+joined or resynced catches up over a few snapshots instead of one huge one. Each snapshot also carries deposits, constructions,
 projectiles, effects that started since the last one, pause and speed, and the
 receiving commander's own training and research queues.
 
 The one-time init carries the map size, the walkability grid (so a guest's
-build preview agrees with the host), commanders with their bases, and deposits.
+build preview agrees with the host), commanders with their bases, deposits and
+the wildlife density.
 The baked terrain image follows separately as a downscaled WebP. A guest that
-sees a unit it has no fixed part for sends `resync`, and one that missed the
-init sends `needInit`.
+sees a unit it has no fixed part for sends `resync`, so does any guest whose
+connection comes back (snapshots sent while it was away are lost), and one that
+missed the init sends `needInit`.
+
+**Suggestion pings are team-only.** A ping carries its team, and a snapshot only
+includes pings for the receiver's team, so opponents never see where you are
+telling your allies to go.
+
+**Sound and wildlife on guests.** The host's sound cues fire inside its sim step,
+which a guest never runs, so a guest works out the same ones from each snapshot:
+its own new units and buildings, its shots, explosions, airstrikes, pings,
+research landing and the result. Wildlife and the paths troops wear into the
+ground are decorative, so each guest runs its own.
 
 **Results are per client.** The host works out the winning team and each
 snapshot tells its receiver whether *they* won.
 
 **Intents.** Every commander action has one: `move`, `attack`, `spawn`, `train`,
 `upgrade`, `research`, `gather`, `assignMine`, `build`, `place`, `repair`,
-`returnGold`, `rally`, `mortar`, `entrench`, `healzone`, `medicmode`,
-`airstrike`, `ping`, mine zones and the building toggles. `rtsValidate` shapes
+`returnGold`, `rally`, `mortar`, `entrench`, `healzone`, `healClear`,
+`medicmode`, `eng` (resume, stop, unassign mine or deposit), `airstrike`, `ping`,
+mine zones and the building toggles. Each was driven from a guest's real button
+and checked against the host. `rtsValidate` shapes
 them and the matching handler re-checks ownership, team and gold. Commands from
 a player without a slot are ignored.
 
 **Host-only by design:** pause, game speed, the dev console, and the AI overlay
 and log (they read the bots' private state, which is never sent).
-
-**Not synced:** sound effects on guests, and ambient wildlife.
 
 ---
 
