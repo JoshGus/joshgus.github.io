@@ -190,8 +190,10 @@
     position:absolute;inset:auto 0 0 0;padding:18px 16px 16px;
     background:linear-gradient(transparent,rgba(20,16,12,.92));
     transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.3,1);
+    pointer-events:none;   /* the photo under it is the link */
   }
-  figure.tile:hover figcaption{transform:none}
+  figure.tile:hover figcaption,figure.tile:focus-within figcaption{transform:none}
+  a.ph:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
   .cap-t{font-family:var(--disp);font-weight:500;font-size:1.05rem;letter-spacing:-.01em;color:#fbf2e8}
   .cap-m{font-family:var(--body);font-size:0.75rem;color:var(--accent);margin-top:5px}
 
@@ -467,10 +469,10 @@
 
       <!-- PHOTO — replace each .ph with <img class="tile-img" src="photo.jpg" alt="..."> -->
       <div class="grid reveal">
-        <figure class="tile"><div class="ph"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></div><figcaption><div class="cap-t">Cedar Waxwing</div><div class="cap-m">Ann Arbor · Spring</div></figcaption></figure>
-        <figure class="tile"><div class="ph"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></div><figcaption><div class="cap-t">Red-winged Blackbird</div><div class="cap-m">Wetland · Morning</div></figcaption></figure>
-        <figure class="tile"><div class="ph"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></div><figcaption><div class="cap-t">Belted Kingfisher</div><div class="cap-m">Huron River · Fall</div></figcaption></figure>
-        <figure class="tile"><div class="ph"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></div><figcaption><div class="cap-t">Eastern Bluebird</div><div class="cap-m">Field edge · Summer</div></figcaption></figure>
+        <figure class="tile"><a class="ph" href="gallery.html"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></a><figcaption><div class="cap-t">Cedar Waxwing</div><div class="cap-m">Ann Arbor · Spring</div></figcaption></figure>
+        <figure class="tile"><a class="ph" href="gallery.html"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></a><figcaption><div class="cap-t">Red-winged Blackbird</div><div class="cap-m">Wetland · Morning</div></figcaption></figure>
+        <figure class="tile"><a class="ph" href="gallery.html"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></a><figcaption><div class="cap-t">Belted Kingfisher</div><div class="cap-m">Huron River · Fall</div></figcaption></figure>
+        <figure class="tile"><a class="ph" href="gallery.html"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M2 40c14-2 22-9 27-20 1-2 4-2 4 1 0 5-2 9-5 13 7-1 13-4 19-9 2-2 5 0 3 3-5 8-14 14-26 16 3 2 7 3 11 3 3 0 3 4 0 4-13 1-27-4-33-12-1-2 0-2 0-2z"/></svg></a><figcaption><div class="cap-t">Eastern Bluebird</div><div class="cap-m">Field edge · Summer</div></figcaption></figure>
       </div>
       <a href="gallery.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-family:var(--body);font-size:0.88rem;color:var(--accent-ink);border:1px solid var(--accent-ink);padding:10px 18px;text-decoration:none;transition:background .2s,color .2s" onmouseover="this.style.background='var(--accent-ink)';this.style.color='var(--bg)'" onmouseout="this.style.background='';this.style.color='var(--accent-ink)'">View full gallery &rarr;</a>
     </section>
@@ -578,6 +580,7 @@
         <a href="mailto:joshgus@umich.edu">Email</a>
         <a href="https://github.com/JoshGus" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/joshuagustaveson" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="privacy.html">Privacy</a>
         <span>Ann Arbor, MI</span>
       </div>
     </footer>
@@ -650,7 +653,7 @@
         setOpen(head.getAttribute('aria-expanded')!=='true');
       }
       head.addEventListener('click',toggle);
-      if(peek){ peek.setAttribute('aria-hidden','true'); peek.addEventListener('click',function(){ setOpen(true); }); }
+      if(peek){ peek.setAttribute('aria-hidden','true'); peek.addEventListener('click',function(e){ if(!e.target.closest('a')) setOpen(true); }); }
       head.addEventListener('keydown',function(e){
         if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(e); }
       });
@@ -748,6 +751,11 @@
       return img;
     }
 
+    // Opens this photo in the gallery
+    function galleryLink(p) {
+      return 'gallery.html#' + encodeURIComponent(p.id.replace('portfolio/', ''));
+    }
+
     function captionText(p) {
       // Prefer species name; fall back to a non-UUID title
       var name = p.species || p.animal || '';
@@ -767,7 +775,7 @@
 
         // Peek strips: five photos, and a sample of the photos' main colours in hue order
         document.querySelector('#photo .peek>div').innerHTML = pool.filter(bright).slice(-5).map(function(p){
-          return '<div class="p" style="background:' + p.dominant_colors[0] + '"><img alt="" src="' + PHOTOS.url(p.id, 300) + '"></div>';
+          return '<a class="p" tabindex="-1" href="' + galleryLink(p) + '" style="background:' + p.dominant_colors[0] + '"><img alt="" src="' + PHOTOS.url(p.id, 300) + '"></a>';
         }).join('');
         document.querySelector('#colorspace .peek>div').innerHTML = spectrum(pool, 72).map(function(c){
           return '<div class="c" style="background:' + c + '"></div>';
@@ -809,6 +817,8 @@
               var c = captionText(photo);
               if (capT) capT.textContent = c.name;
               if (capM) capM.textContent = c.meta;
+              ph.href = galleryLink(photo);
+              ph.setAttribute('aria-label', photo.title || c.name || 'Photo');
               var tmp = cur; cur = nxt; nxt = tmp;
             };
           }

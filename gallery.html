@@ -372,6 +372,7 @@ async function loadPhotos() {
   }
   buildFilters();
   applyFilters();
+  openFromHash();
 }
 
 // ============================================================
@@ -553,10 +554,21 @@ function openLightbox(index) {
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search);
 }
+
+// The open photo is kept in the address, so the homepage (or anyone) can link to it
+const photoHash = p => '#' + encodeURIComponent(p.id.replace('portfolio/', ''));
+function openFromHash() {
+  if (location.hash.length < 2) return;
+  const i = filteredPhotos.findIndex(p => p.id && photoHash(p) === location.hash);
+  if (i >= 0) openLightbox(i);
+}
+window.addEventListener('hashchange', openFromHash);
 
 function updateLightbox() {
   const photo = filteredPhotos[lbIndex];
+  if (photo.id) history.replaceState(null, '', photoHash(photo));
 
   // Title
   document.getElementById('lb-title').textContent = photo.title;
