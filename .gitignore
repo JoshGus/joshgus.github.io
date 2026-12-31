@@ -22,3 +22,6 @@ PROJECTS.md
 
 # finished photo copies for the photo Worker, made by tools/photos/resize.py
 workers/photos/public/
+
+# original scans and photos of artwork, web copies are made by tools/art.py
+art-original/

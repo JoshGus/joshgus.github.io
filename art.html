@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="description" content="Art made with code.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joshua Gustaveson">
+<meta property="og:title" content="Art">
+<meta property="og:description" content="Art made with code.">
+<meta property="og:url" content="https://joshg.us/art.html">
+<meta property="og:image" content="https://joshg.us/assets/og/art.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joshg.us/assets/og/art.png">
+<title>Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<script src="assets/dark-mode.js"></script>
+<style>
+body{font-size:17px;line-height:1.6;overflow-x:hidden}
+body.viewing{overflow:hidden}
+
+/* ── filters ───────────────────────────────────────── */
+.filters{display:flex;flex-wrap:wrap;gap:7px;padding:18px clamp(20px,5vw,72px) 0}
+.filters:empty{display:none}
+.chip{font-family:var(--body);font-size:.8rem;padding:6px 12px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--dim);cursor:pointer;border-radius:30px;transition:all .2s}
+.chip:hover,.chip.active{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+
+/* ── wall ──────────────────────────────────────────── */
+/* Pieces keep their own shape and are never cropped. Each goes in the shortest
+   column, so the order on the page follows the order in data/art.json. */
+.wall{display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,34px);
+  padding:clamp(26px,3.5vw,44px) clamp(20px,5vw,72px) 90px;min-height:50vh}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(26px,3vw,42px)}
+.piece{display:block}
+.piece .pic{display:block;width:100%;overflow:hidden}
+.piece img{display:block;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.piece img.in{opacity:1}
+.piece .t{display:block;font-family:var(--disp);font-weight:520;font-size:1.02rem;letter-spacing:-.01em;
+  line-height:1.25;margin-top:11px;transition:color .2s}
+.piece .m{display:block;font-size:.83rem;color:var(--dim);margin-top:2px}
+.piece:hover .t{color:var(--accent-ink)}
+.piece:focus-visible{outline:2px solid var(--accent-ink);outline-offset:5px}
+.empty{color:var(--dim);padding:60px 0}
+
+/* ── opened piece ──────────────────────────────────── */
+.view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+  background:var(--bg);color:var(--fg)}
+.view[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,340px)}
+.view::backdrop{background:var(--bg)}
+.v-pic{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:clamp(20px,4vh,48px) clamp(64px,6vw,90px)}
+.v-pic img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.v-info{border-left:1px solid var(--line);padding:clamp(76px,12vh,120px) clamp(20px,2.4vw,36px) 32px;overflow-y:auto}
+.v-info h2{font-family:var(--disp);font-weight:520;font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.02em;line-height:1.12}
+.v-info p{color:var(--dim);font-size:.92rem;margin-top:8px}
+.v-info .note{color:var(--fg);margin-top:18px;white-space:pre-line}
+.v-info a{display:inline-block;margin-top:18px;color:var(--accent-ink);font-size:.92rem}
+.v-info a:hover{text-decoration:underline;text-underline-offset:3px}
+.v-info :empty,.v-info a[hidden]{display:none}
+.v-btn{position:absolute;z-index:2;width:44px;height:44px;display:grid;place-items:center;font-size:1.05rem;
+  background:var(--surface);color:var(--fg);border:1px solid var(--line-strong);border-radius:3px;cursor:pointer;
+  transition:all .2s}
+.v-btn:hover{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+.v-btn:disabled{visibility:hidden}
+.v-close{top:16px;right:16px}
+.v-prev,.v-next{top:50%;transform:translateY(-50%)}
+.v-prev{left:12px}
+.v-next{right:12px}
+@media(max-width:760px){
+  .view[open]{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto}
+  .v-pic{padding:72px 16px 14px}
+  .v-info{border-left:0;border-top:1px solid var(--line);padding:16px 20px 78px;max-height:42dvh}
+  .v-info .note,.v-info a{margin-top:10px}
+  .v-prev,.v-next{position:fixed;top:auto;bottom:18px;transform:none}
+  .v-prev{left:20px}
+  .v-next{right:20px}
+}
+@media(prefers-reduced-motion:reduce){.piece img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="status">
+  <a href="index.html" class="sig">Joshua Gustaveson</a>
+  <nav>
+    <a href="code.html">Code</a>
+    <a href="games/index.html">Games</a>
+    <a href="gallery.html">Photography</a>
+    <a href="art.html" class="active">Art</a>
+    <a href="colormap.html">Color Space</a>
+  </nav>
+  <span id="clock">--:-- EST</span>
+</div>
+
+<div class="page-header">
+  <h1>Art</h1>
+</div>
+
+<div class="filters" id="filters" role="group" aria-label="Filter by kind"></div>
+<main class="wall" id="wall"></main>
+
+<dialog class="view" id="view" aria-labelledby="v-title">
+  <div class="v-pic">
+    <img id="v-img" alt="">
+    <button class="v-btn v-prev" id="v-prev" aria-label="Previous">&larr;</button>
+    <button class="v-btn v-next" id="v-next" aria-label="Next">&rarr;</button>
+  </div>
+  <div class="v-info">
+    <h2 id="v-title"></h2>
+    <p id="v-meta"></p>
+    <p class="note" id="v-note"></p>
+    <a id="v-link" hidden></a>
+  </div>
+  <button class="v-btn v-close" id="v-close" aria-label="Close">&times;</button>
+</dialog>
+
+<script>
+// The pieces are listed in data/art.json, in the order they appear here.
+// tools/art.py makes the pictures and adds new pieces to that list.
+const $ = id => document.getElementById(id);
+const wall = $('wall'), view = $('view');
+let all = [], shown = [], kind = '', at = -1, columns = 0;
+
+const meta = p => [p.medium || p.kind, p.year].filter(Boolean).join(', ');
+
+function pieceEl(p) {
+  const a = document.createElement('a');
+  a.className = 'piece';
+  a.href = '#' + p.id;
+  const pic = document.createElement('span');
+  pic.className = 'pic';
+  pic.style.aspectRatio = p.w + ' / ' + p.h;
+  pic.style.background = p.color;
+  const img = new Image();
+  img.loading = 'lazy';
+  img.alt = '';                      // the title is right below it
+  img.onload = () => img.classList.add('in');
+  img.src = 'assets/art/' + p.id + '-sm.jpg';
+  pic.append(img);
+  const t = document.createElement('span'), m = document.createElement('span');
+  t.className = 't'; t.textContent = p.title;
+  m.className = 'm'; m.textContent = meta(p);
+  a.append(pic, t, m);
+  return a;
+}
+
+function layout() {
+  const width = wall.clientWidth;
+  columns = width < 600 ? 1 : width < 1000 ? 2 : 3;
+  const cols = Array.from({ length: Math.min(columns, Math.max(shown.length, 1)) }, () => {
+    const el = document.createElement('div');
+    el.className = 'col';
+    return { el, height: 0 };
+  });
+  for (const p of shown) {
+    const c = cols.reduce((a, b) => b.height < a.height - 0.01 ? b : a);
+    c.el.append(pieceEl(p));
+    c.height += p.h / p.w + 0.2;     // the picture, plus its label and the gap
+  }
+  wall.replaceChildren(...cols.map(c => c.el));
+}
+
+function filter(k) {
+  kind = k;
+  shown = k ? all.filter(p => p.kind === k) : all;
+  document.querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.kind === k);
+    c.setAttribute('aria-pressed', c.dataset.kind === k);
+  });
+  layout();
+}
+
+function buildFilters() {
+  const kinds = [...new Set(all.map(p => p.kind))];
+  if (kinds.length < 2) return;
+  $('filters').append(...['', ...kinds].map(k => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.kind = k;
+    b.textContent = k ? ({ Drawing: 'Drawings', Painting: 'Paintings' }[k] || k) : 'All';
+    b.onclick = () => filter(k);
+    return b;
+  }));
+}
+
+// The opened piece lives in the address, so a link to it can be shared and the
+// back button closes it.
+function sync() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && !shown.some(p => p.id === id) && all.some(p => p.id === id)) filter('');
+  at = shown.findIndex(p => p.id === id);
+  if (at < 0) {
+    if (view.open) view.close();
+    document.body.classList.remove('viewing');
+    return;
+  }
+  const p = shown[at], img = $('v-img');
+  img.removeAttribute('src');        // don't leave the last piece up while this loads
+  img.width = p.w;
+  img.height = p.h;
+  img.style.background = p.color;
+  img.alt = p.title;
+  img.src = 'assets/art/' + p.id + '.jpg';
+  $('v-title').textContent = p.title;
+  $('v-meta').textContent = meta(p);
+  $('v-note').textContent = p.note || '';
+  const link = $('v-link');
+  link.hidden = !p.link;
+  if (p.link) { link.href = p.link.href; link.textContent = p.link.text + ' →'; }
+  $('v-prev').disabled = at === 0;
+  $('v-next').disabled = at === shown.length - 1;
+  document.body.classList.add('viewing');
+  if (!view.open) view.showModal();
+}
+
+const go = step => {
+  const p = shown[at + step];
+  if (p) { history.replaceState(null, '', '#' + p.id); sync(); }
+};
+const close = () => {
+  const id = shown[at] && shown[at].id;
+  history.replaceState(null, '', location.pathname + location.search);
+  sync();
+  const el = id && wall.querySelector('[href="#' + CSS.escape(id) + '"]');
+  if (el) el.focus({ preventScroll: true });
+};
+
+$('v-prev').onclick = () => go(-1);
+$('v-next').onclick = () => go(1);
+$('v-close').onclick = close;
+view.addEventListener('cancel', e => { e.preventDefault(); close(); });
+view.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight') go(1);
+});
+window.addEventListener('hashchange', sync);
+window.addEventListener('resize', () => {
+  const w = wall.clientWidth;
+  if (all.length && columns !== (w < 600 ? 1 : w < 1000 ? 2 : 3)) layout();
+});
+
+fetch('data/art.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { all = d; buildFilters(); filter(''); sync(); })
+  .catch(e => {
+    console.error('Could not load data/art.json', e);
+    wall.innerHTML = '<p class="empty">The art didn\'t load. Try refreshing.</p>';
+  });
+
+const tick = () => { $('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' EST'; };
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>

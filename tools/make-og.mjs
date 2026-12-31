@@ -49,6 +49,7 @@ const MAX_W = W - MARGIN * 2;
 const CARDS = [
   { out: 'assets/og/code.png',            words: ['Code'] },
   { out: 'assets/og/photography.png',     words: ['Photography'] },
+  { out: 'assets/og/art.png',             words: ['Art'] },
   { out: 'assets/og/color-space.png',     words: ['Color', 'Space'] },
   { out: 'assets/og/privacy.png',         words: ['Privacy'] },
   { out: 'assets/og/games.png',           words: ['Games'] },
