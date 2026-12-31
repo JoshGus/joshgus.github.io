@@ -38,6 +38,7 @@ body { background:var(--bg); color:var(--fg); font-family:var(--body); -webkit-f
 /* ── status bar ─────────────────────────────────────────────────────── */
 .status {
   display:flex; justify-content:space-between; align-items:center; gap:14px;
+  min-height:47px;   /* the fixed-bar games start their layers at 47px */
   padding:12px clamp(18px,3.5vw,56px);
   font-family:var(--body); font-size:0.87rem;  
   color:var(--dim); border-bottom:1px solid var(--line);
@@ -48,11 +49,11 @@ body { background:var(--bg); color:var(--fg); font-family:var(--body); -webkit-f
 .status .sig:hover { color:var(--accent-ink); }
 .status a { color:inherit; transition:color .2s; }
 /* Absolutely centre the nav in the bar so the left label and the right
-   (dark toggle + clock) group can't bias the links off-centre. */
+   (clock + burger) group can't bias the links off-centre. */
 .status nav { display:flex; gap:18px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
 .status nav a { color:var(--dim); }
 .status nav a:hover, .status nav a.active { color:var(--accent-ink); }
-#clock { color:var(--dimmer); }
+#clock { color:var(--dimmer); margin-left:auto; }
 @media(max-width:680px) { .status nav { display:none; } }
 
 /* ── mobile nav (burger + slide-down panel, injected by dark-mode.js) ─── */
@@ -91,13 +92,12 @@ body { background:var(--bg); color:var(--fg); font-family:var(--body); -webkit-f
      status-bar offset for their fixed layers. Negative block margins keep the
      full hit area without letting it grow the bar. */
   #nav-toggle { display:flex; margin-top:-12px; margin-bottom:-12px; }
-  /* The bar holds a label, the toggle, a clock and now a burger. Keep it to a
+  /* The bar holds a label, a clock and a burger. Keep it to a
      single line: the label truncates rather than wrapping into the clock. */
   .status { gap:8px; }
   .status .sig, .status .live {
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
   }
-  #dark-toggle { margin-left:auto; flex-shrink:0; }
   #clock { flex-shrink:0; }
 }
 @media(max-width:430px) {
@@ -124,7 +124,8 @@ body { background:var(--bg); color:var(--fg); font-family:var(--body); -webkit-f
 /* minigolf/rts use fixed positioning — add class="status fixed-bar" */
 .status.fixed-bar { position:fixed; top:0; left:0; right:0; z-index:100; }
 
-/* ── dark mode ──────────────────────────────────────────────────────── */
+/* ── dark mode ──────────────────────────────────────────────────────────
+   Not in use: nothing adds html.dark since the toggle was removed. */
 html.dark {
   --bg:#141210; --surface:#1c1916; --fg:#ede3d8;
   /* --dimmer was #4a4540, which is only 1.97:1 on the dark background — small
@@ -146,19 +147,6 @@ html.dark .status nav a.active { color:var(--accent); }
 html.dark .status nav a { color:rgba(237,227,216,.35); }
 html.dark #clock { color:rgba(237,227,216,.22); }
 
-#dark-toggle {
-  margin-left:auto;   /* nav is absolute, so this pushes the toggle + clock together on the right */
-  background:none; border:1px solid var(--line-strong); color:var(--dim);
-  font-family:var(--mono); font-size:.75rem; cursor:pointer;
-  padding:2px 8px; border-radius:3px; transition:color .15s,border-color .15s;
-  letter-spacing:0; text-transform:none;
-}
-#dark-toggle:hover { color:var(--fg); border-color:var(--line-strong); }
-html.dark #dark-toggle,
-.status.dark #dark-toggle { color:rgba(237,227,216,.4); border-color:rgba(237,227,216,.18); }
-html.dark #dark-toggle:hover,
-.status.dark #dark-toggle:hover { color:rgba(237,227,216,.8); }
-
 /* ── touch hardening ────────────────────────────────────────────────────
    Applies only to coarse pointers so the desktop layout is untouched. The
    hit areas are grown with pseudo-elements rather than padding, so nothing
@@ -173,15 +161,14 @@ html.dark #dark-toggle:hover,
 
   a, button, summary, select, [role="button"] { touch-action:manipulation; }
 
-  .status .sig, #dark-toggle, .status nav a {
+  .status .sig, .status nav a {
     position:relative;
   }
-  .status .sig::after, #dark-toggle::after, .status nav a::after {
+  .status .sig::after, .status nav a::after {
     content:""; position:absolute; left:0; right:0; top:50%;
     height:44px; transform:translateY(-50%);
-    min-width:44px; /* widen narrow controls like the ◑ toggle */
+    min-width:44px;
   }
-  #dark-toggle::after { left:50%; width:44px; right:auto; transform:translate(-50%,-50%); }
 
   /* Sliders are a few px tall by default and nearly impossible to grab.
      Only the hit area grows — accent-color keeps the native look. Pages that
