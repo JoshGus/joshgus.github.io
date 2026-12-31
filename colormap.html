@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/shared.css">
 <script src="assets/dark-mode.js"></script>
+<script src="assets/photos.js"></script>
 <style>
 :root{
   --canvas-bg:#0e0d0b;
@@ -290,10 +291,8 @@ canvas{display:block;width:100%;height:100%}
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const CLOUD = 'dgxn8tymb';
 function imgUrl(id, w) {
-  if (!id || !CLOUD) return '';
-  return 'https://res.cloudinary.com/' + CLOUD + '/image/upload/w_' + w + ',f_auto,q_auto/' + id;
+  return id ? PHOTOS.url(id, w) : '';
 }
 
 // ---- scene setup ----
@@ -335,7 +334,7 @@ let pointMesh = null;
 
 async function loadAndBuild() {
   try {
-    photos = await fetch('data/photos-web.json').then(r => r.json());
+    [photos] = await Promise.all([fetch('data/photos-web.json').then(r => r.json()), PHOTOS.ready]);
   } catch(e) { photos = []; }
   document.getElementById('photo-count').textContent = photos.length + ' photos';
   buildPointCloud();

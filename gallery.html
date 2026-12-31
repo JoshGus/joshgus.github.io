@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/shared.css">
 <script src="assets/dark-mode.js"></script>
+<script src="assets/photos.js"></script>
 <style>
 body{font-size:17px;line-height:1.6;overflow-x:hidden}
 
@@ -311,16 +312,6 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
 </div>
 
 <script>
-// ============================================================
-// Cloudinary cloud name
-// ============================================================
-const CLOUD = 'dgxn8tymb';
-
-function imgUrl(id, w) {
-  if (!id || !CLOUD) return null;
-  return 'https://res.cloudinary.com/' + CLOUD + '/image/upload/w_' + w + ',f_auto,q_auto/' + id;
-}
-
 // Placeholder: colored box using dominant color.
 // fixedHeight: CSS string like '220px' — forces that height (for plates/grid).
 // Without fixedHeight, uses the stored ratio for a natural-aspect container.
@@ -338,10 +329,10 @@ function placeholderEl(photo, fixedHeight) {
     d.style.height = '0';
     d.style.paddingTop = (100 / ratio).toFixed(2) + '%';
   }
-  const src = imgUrl(photo.id, 800);
-  if (src) {
+  if (photo.id) {
     const img = document.createElement('img');
-    img.src = src;
+    img.loading = 'lazy';
+    PHOTOS.tile(img, photo.id, 800, '(max-width: 680px) 90vw, 260px');
     img.alt = photo.title;
     img.style.position = 'absolute';
     img.style.inset = '0';
@@ -370,7 +361,7 @@ let lbIndex = 0;
 // ============================================================
 async function loadPhotos() {
   try {
-    const r = await fetch('data/photos-web.json');
+    const [r] = await Promise.all([fetch('data/photos-web.json'), PHOTOS.ready]);
     allPhotos = await r.json();
   } catch(e) {
     console.warn('Could not load data/photos.json', e);
@@ -659,10 +650,9 @@ function updateLightbox() {
   const img = document.getElementById('lb-img');
   const ph  = document.getElementById('lb-placeholder');
   ph.style.background = (photo.dominant_colors && photo.dominant_colors[0]) || '#e8d7c4';
-  const src = imgUrl(photo.id, 1600);
-  if (src) {
+  if (photo.id) {
     img.style.opacity = '0';
-    img.src = src;
+    img.src = PHOTOS.url(photo.id, 1600);
     img.alt = photo.title;
     img.onload = () => { img.style.opacity = '1'; ph.style.display = 'none'; };
     img.style.display = 'block';

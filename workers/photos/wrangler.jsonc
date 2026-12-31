@@ -1,0 +1,15 @@
+{
+  // The photo host: a Worker with no code, only files. Requests for files are
+  // free and don't count towards the Workers limits.
+  //
+  // public/ is the "web" folder made by tools/photos/resize.py. It is not in the
+  // repo. To serve a folder somewhere else, pass --assets path/to/web.
+  "name": "joshgus-photos",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public" },
+
+  // This is its only address. Cloudflare creates the DNS record on deploy.
+  "routes": [{ "pattern": "photos.joshg.us", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

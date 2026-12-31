@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/shared.css">
 <script src="../assets/dark-mode.js"></script>
+<script src="../assets/photos.js"></script>
 <style>
 body{min-height:100vh}
 .wrap{width:100%;max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,36px) 90px}
@@ -682,12 +683,12 @@ let ALL=null;
 $('mine').addEventListener('click',async()=>{
   const btn=$('mine'); btn.disabled=true; btn.textContent='Loading…';
   try{
-    if(!ALL){ const r=await fetch('../data/photos-web.json'); ALL=(await r.json()).map(x=>x.id); }
+    if(!ALL){ const [r]=await Promise.all([fetch('../data/photos-web.json'),PHOTOS.ready]); ALL=(await r.json()).map(x=>x.id); }
     const id=ALL[Math.floor(Math.random()*ALL.length)];
     const im=new Image(); im.crossOrigin='anonymous';
     im.onload=()=>run(im);
     im.onerror=()=>{btn.textContent='Use one of my photos';btn.disabled=false;};
-    im.src='https://res.cloudinary.com/dgxn8tymb/image/upload/w_900,f_auto,q_auto/'+id;
+    im.src=PHOTOS.url(id,900);
   }catch(e){}
   btn.disabled=false; btn.textContent='Use one of my photos';
 });

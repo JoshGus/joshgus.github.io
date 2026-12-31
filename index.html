@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/shared.css">
 <script src="assets/dark-mode.js"></script>
+<script src="assets/photos.js"></script>
 
 <style>
   :root{--nav-h:52px}   /* height of the fixed .status bar */
@@ -635,13 +636,8 @@
 
   // Cycling photo tiles
   (function() {
-    var CLOUD      = 'dgxn8tymb';
     var CYCLE_MS   = 5000;   // how long each photo shows
     var FADE_MS    = 900;    // crossfade duration (ms)
-
-    function cloudUrl(id) {
-      return 'https://res.cloudinary.com/' + CLOUD + '/image/upload/w_700,f_auto,q_auto/' + id;
-    }
 
     function shuffle(arr) {
       var a = arr.slice();
@@ -669,8 +665,9 @@
 
     fetch('data/photos-web.json')
       .then(function(r){ return r.json(); })
+      .then(function(all){ return PHOTOS.ready.then(function(){ return all; }); })
       .then(function(all) {
-        // Only use photos with a valid Cloudinary id and dominant color data
+        // Only use photos with a valid id and dominant color data
         var pool = shuffle(all.filter(function(p){ return p.id && p.dominant_colors && p.dominant_colors.length; }));
         if (!pool.length) return;
 
@@ -697,7 +694,7 @@
           function show(photo) {
             var bg = (photo.dominant_colors && photo.dominant_colors[0]) || '#e8d7c4';
             nxt.style.background = bg;
-            nxt.src = cloudUrl(photo.id);
+            nxt.src = PHOTOS.url(photo.id, 700);
             nxt.onload = function() {
               nxt.style.opacity = '1';
               cur.style.opacity = '0';
@@ -843,7 +840,6 @@ if (gamesList) {
     var _vis=true;   // pause rendering whenever the hero is scrolled out of view
     try{ new IntersectionObserver(function(e){ _vis=e[0].isIntersecting; },{threshold:0}).observe(canvas); }catch(_e){}
 
-    var CLOUD='dgxn8tymb';
     // Curated pool — strong silhouettes / edges + rich tonal gradients.
     var POOL=[
       '0E76AF80-DA23-4DE1-B69B-49C3A198CEB2_1_105_c_aj7ffs', // Power Lines Against Sunset Sky
@@ -1220,7 +1216,7 @@ if (gamesList) {
       PHOTO=id; F=null; parts=[]; everBuilt=false; _renders=0;
       if(canvas.width&&canvas.height) ctx.clearRect(0,0,canvas.width,canvas.height);
       var _id=id.indexOf('/')>=0?id:'portfolio/'+id;         // pool stores bare ids; manifest ids carry the portfolio/ folder
-      var url='https://res.cloudinary.com/'+CLOUD+'/image/upload/w_720,f_auto,q_auto/'+_id;
+      var url=PHOTOS.url(_id,720);
       if(srcImg) srcImg.src=url;                             // the peek tab shows the same (cached) image
       if(srcCap) srcCap.textContent=TITLES[_id]||'';
       var img=new Image(); img.crossOrigin='anonymous';
@@ -1243,8 +1239,8 @@ if (gamesList) {
     // Wait for the manifest first so the very first sketch can draw from the WHOLE library,
     // not just the built-in pool; the pool is only a fallback if the manifest is slow/unavailable.
     function start(){
-      if(_h){ loadPhoto(_h[1]); ensureManifest(); return; }
-      var went=false, go=function(){ if(went) return; went=true; loadPhoto(randomId()); };
+      if(_h){ PHOTOS.ready.then(function(){ loadPhoto(_h[1]); }); ensureManifest(); return; }
+      var went=false, go=function(){ if(went) return; went=true; PHOTOS.ready.then(function(){ loadPhoto(randomId()); }); };
       ensureManifest().then(go);
       setTimeout(go,2500);
     }

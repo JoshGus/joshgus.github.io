@@ -19,3 +19,6 @@ node_modules/
 # internal notes for AI agents: Pages would serve this file publicly
 AGENTS.md
 PROJECTS.md
+
+# finished photo copies for the photo Worker, made by tools/photos/resize.py
+workers/photos/public/
