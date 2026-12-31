@@ -15,3 +15,7 @@ node_modules/
 
 # resume drafts: they carry a phone number, and this repo is public
 *Resume*.pdf
+
+# internal notes for AI agents: Pages would serve this file publicly
+AGENTS.md
+PROJECTS.md

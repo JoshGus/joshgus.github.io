@@ -1560,7 +1560,9 @@ function saveDaily(seed,score,win){
 
 // Daily leaderboard. Loaded lazily so a failure here can never stop the game
 // from showing its own result — the board is an extra, not the point.
-function poolShowLeaderboard(score){
+function poolShowLeaderboard(potted,win){
+  // Sinking the 8 after the group is worth one more, so a full win ranks above a 7/7.
+  var score=potted+(win?1:0), detail=potted+'/7'+(win?' ✓':'');
   var box=el('win-lb'); if(!box) return;
   box.innerHTML='';
   import('./net/leaderboard.js').then(function(LB){
@@ -1569,11 +1571,11 @@ function poolShowLeaderboard(score){
     // the daily can be replayed for past dates via dayOffset.
     var day=String(SEED).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
     function show(){ LB.renderBoard(box,'pool',{day:day,emptyText:'No scores yet today. Be first.'}); }
-    LB.submitScore('pool',score,score+'/7',day).then(function(r){
+    LB.submitScore('pool',score,detail,day).then(function(r){
       if(r.ok){ show(); return; }
       if(r.needsName){
         // First run: offer to claim a name rather than showing an error.
-        LB.promptForName(box,function(){ LB.submitScore('pool',score,score+'/7',day).then(show); });
+        LB.promptForName(box,function(){ LB.submitScore('pool',score,detail,day).then(show); });
         return;
       }
       show();   // still show the board even if our own post failed
@@ -1598,7 +1600,7 @@ function showDailyEnd(win,bust,reason){
     '<button class="g-btn" id="w-again">Retry</button>'+
     '<button class="g-btn" id="w-menu">Menu</button>';
   el('win').classList.remove('hidden');
-  poolShowLeaderboard(daily.score);
+  poolShowLeaderboard(daily.score,win);
   el('w-share').onclick=function(){shareDaily(win,g);};
   el('w-again').onclick=function(){el('win').classList.add('hidden');startDaily();};
   el('w-menu').onclick=function(){el('win').classList.add('hidden');openMenu();};

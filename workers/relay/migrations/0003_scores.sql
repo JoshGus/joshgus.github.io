@@ -16,11 +16,11 @@ CREATE TABLE IF NOT EXISTS scores (
   day        TEXT NOT NULL,      -- 'YYYY-MM-DD', the seed the game was played on
   name_key   TEXT NOT NULL,      -- claimed username (usernames.name_key)
   name       TEXT NOT NULL,      -- display form at time of submission
-  score      INTEGER NOT NULL,   -- lower is better for both of these games
+  score      INTEGER NOT NULL,   -- pool: higher is better; minigolf: lower is better
   detail     TEXT,               -- short human summary, e.g. "7 shots"
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
 
--- The only read pattern: today's board for one game, best first.
+-- The only read pattern: today's board for one game, best first (read backwards for pool).
 CREATE INDEX IF NOT EXISTS idx_scores_board ON scores (game, day, score ASC);

@@ -154,18 +154,20 @@ export default {
 
       const GAMES = {
         // min/max are the plausible range for a completed daily round; anything
-        // outside is a typo or a forgery and is refused outright.
-        pool:     { min: 1, max: 200 },
-        minigolf: { min: 1, max: 200 },
+        // outside is a typo or a forgery and is refused outright. `best` says
+        // which end of the range wins.
+        pool:     { min: 0, max: 8, best: 'high' },    // balls potted, +1 for sinking the 8 to win
+        minigolf: { min: 1, max: 200, best: 'low' },   // shots taken
       };
 
       if (request.method === 'GET') {
         const game = url.searchParams.get('game');
         const day  = url.searchParams.get('day');
         if (!GAMES[game] || !/^\d{4}-\d{2}-\d{2}$/.test(day || '')) return reply({ error: 'bad request' }, 400);
+        const order = GAMES[game].best === 'high' ? 'DESC' : 'ASC';
         try {
           const { results } = await env.DB.prepare(
-            'SELECT name, score, detail, updated_at FROM scores WHERE game = ? AND day = ? ORDER BY score ASC, updated_at ASC LIMIT 50'
+            `SELECT name, score, detail, updated_at FROM scores WHERE game = ? AND day = ? ORDER BY score ${order}, updated_at ASC LIMIT 50`
           ).bind(game, day).all();
           return reply({ scores: results || [] });
         } catch {
@@ -202,12 +204,13 @@ export default {
         const detail = cleanName(body.detail, '').slice(0, 40);
         const now = Date.now();
         // Keep the best score for the day rather than the latest.
+        const [pick, beats] = spec.best === 'high' ? ['MAX', '>'] : ['MIN', '<'];
         await env.DB.prepare(
           `INSERT INTO scores (id, game, day, name_key, name, score, detail, created_at, updated_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
-             score = MIN(scores.score, excluded.score),
-             detail = CASE WHEN excluded.score < scores.score THEN excluded.detail ELSE scores.detail END,
+             score = ${pick}(scores.score, excluded.score),
+             detail = CASE WHEN excluded.score ${beats} scores.score THEN excluded.detail ELSE scores.detail END,
              name = excluded.name,
              updated_at = excluded.updated_at`
         ).bind(`${body.game}:${body.day}:${key}`, body.game, body.day, key, row.name, score, detail, now, now).run();

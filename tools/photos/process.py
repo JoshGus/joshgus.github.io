@@ -20,7 +20,7 @@ Or set environment variables:
   CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
 """
 
-import os, sys, json, argparse
+import os, sys, json, argparse, hashlib
 from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()  # loads .env into os.environ, no-op if file doesn't exist
@@ -203,6 +203,9 @@ def upload(img_path, rel_id):
     return res["public_id"]
 
 # -- main pipeline ------------------------------------------------------------
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
 def process(photos_dir, out_path, creds_path, skip_upload):
     existing = {}
     if out_path.exists():
@@ -214,17 +217,27 @@ def process(photos_dir, out_path, creds_path, skip_upload):
     all_records = list(existing.values())
     new_count   = 0
 
-    for img_path in sorted(photos_dir.rglob("*")):
-        if img_path.suffix.lower() not in SUPPORTED_EXTS:
-            continue
+    paths = [p for p in sorted(photos_dir.rglob("*")) if p.suffix.lower() in SUPPORTED_EXTS]
 
-        rel        = img_path.relative_to(photos_dir).with_suffix("")
-        rel_id     = str(rel).replace("\\", "/")
-        public_id  = f"{CLOUDINARY_FOLDER}/{rel_id}"
+    # The same photo can sit in the folder twice under different names. Hash the
+    # files already in the gallery so an identical copy is never added again.
+    def id_for(p):
+        return f"{CLOUDINARY_FOLDER}/" + str(p.relative_to(photos_dir).with_suffix("")).replace("\\", "/")
+    seen = {file_hash(p) for p in paths if id_for(p) in existing}
+
+    for img_path in paths:
+        public_id  = id_for(img_path)
+        rel_id     = public_id[len(CLOUDINARY_FOLDER) + 1:]
 
         if public_id in existing:
             print(f"[skip] {rel_id}")
             continue
+
+        digest = file_hash(img_path)
+        if digest in seen:
+            print(f"[dupe] {rel_id}")
+            continue
+        seen.add(digest)
 
         print(f"[proc] {img_path.name}")
         colors = extract_dominant_colors(img_path)
