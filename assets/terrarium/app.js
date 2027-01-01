@@ -1,10 +1,11 @@
 // Everything around the map: the line at the top, scrolling back in time, the tabs, a page for every person and the
 // dungeon master's box. map.js draws the world and tree.js the tech tree.
-import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=e65982c5';
-import * as M from './map.js?v=e65982c5';
-import * as A from './art.js?v=e65982c5';
-import { atlas } from './atlas.js?v=e65982c5';
-import { openTree, shownItem } from './tree.js?v=e65982c5';
+import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=13150f6e';
+import * as M from './map.js?v=13150f6e';
+import * as A from './art.js?v=13150f6e';
+import { atlas } from './atlas.js?v=13150f6e';
+import { trust } from './trust.js?v=13150f6e';
+import { openTree, shownItem } from './tree.js?v=13150f6e';
 
 const face = (p, dir = 'south') => { const i = el('img', 'face'); i.alt = ''; i.src = A.url(A.person({ shirt: color(p.name), name: p.name, dir, f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost: p.injuries?.filter(i => i.what === 'lost').map(i => i.part) || [], hat: p.wearing?.some(h => /hat|cap/.test(h)) })); return i; };
 const pic = c => { const i = el('img'); i.alt = ''; i.src = A.url(c); return i; }, pc = c => Math.round(c * 100) + '%';
@@ -75,6 +76,8 @@ function page(p) {
   const made = [...new Set(p.recipes || [])]; h('Knows how to make', made.length && el('div', 'things', made.map(makes)));
   const kin = [p.partner && `Partners with ${p.partner}`, p.parents?.length && `Child of ${list(p.parents)}`, p.kids?.length && `Parent of ${list(p.kids)}`], op = Object.entries(p.opinions || {}).map(([n, t]) => `About ${n}: "${t}"`), vows = p.vows?.length && 'Promised ' + list(p.vows.map(v => v[0])), learnt = (p.ways || []).map(x => `Knows a ${x[0]} by ${x[2]}: "${x[1]}"`);
   h('Family and friends', lines([...kin, ...feels(p).map(cap), ...op, vows, ...learnt]).childNodes.length ? lines([...kin, ...feels(p).map(cap), ...op, vows, ...learnt]) : el('small', '', 'Nobody in particular yet'));
+  const mo = p.mood; if (mo) { const bar = el('div', 'mood', el('i'), el('u')); bar.style.setProperty('--m', mo.mood + '%'); bar.style.setProperty('--e', mo.edge + '%'); bar.title = `Mood ${mo.mood}. Below ${mo.edge} it can get too much`; h(`Mood ${mo.mood}${mo.snap ? ', it got too much' : mo.mood < mo.edge ? ', close to too much' : ''}`, el('div', 'plain', mo.snap && el('p', 'hurt', `${p.name} ${mo.snap}.`), mo.burst && el('p', '', el('b', '', 'Today '), cap(mo.burst) + '.'), bar, el('ul', 'why', mo.why.map(([t, v]) => el('li', v > 0 ? 'up' : 'down', el('b', '', (v > 0 ? '+' : '') + v), ' ' + cap(t)))), !!mo.loves.length && el('p', '', el('b', '', 'Loves '), list(mo.loves) + '.'))); }
+  if (p.task) h('Working on', el('p', '', `${cap(p.task[0])}${p.task[1] ? `, ${p.task[1]}` : ''}.`)); if (p.keeps?.length) h('Pictures they carry', el('div', 'plain', p.keeps.map(([n, t]) => el('p', '', el('b', '', cap(n) + ' '), t))));
   const in1 = p.inner; if (in1) h('What goes on inside', el('div', 'plain', in1.drive && el('p', '', el('b', '', 'Drive '), `${cap(in1.drive)}${in1.feeling ? `. Feels ${in1.feeling} about it` : ''}.${in1.second ? ` Also a little: ${in1.second}.` : ''}`), in1.secret && el('p', '', el('b', '', 'Secret '), `${cap(in1.secret)}. ${in1.knownBy?.length ? `Found out by ${list(in1.knownBy)}` : 'Nobody knows'}.`), !!in1.gifts?.length && el('p', '', el('b', '', 'Gifts '), `${cap(list(in1.gifts))}.`), !!in1.woke?.length && el('p', '', el('b', '', 'Woke up later '), `${cap(list(in1.woke))}.`)));
   if (p.self) { const col = (t, k) => el('div', '', el('h4', '', t), p.self[k].map(([n, v, most]) => { const r = el('div', '', cap(n), v != null && el('span', '', String(v))); if (most) r.title = 'Could reach ' + most; return r; }), !p.self[k].length && el('div', '', 'Nothing')); h('What they know about themselves', el('div', 'two', col('Knows', 'known'), col('Hasn\'t found out', 'unknown'))); }
   if (p.alive) { const f = [...(p.hears || []).map(x => 'Hears ' + x), ...(p.smells || []).map(cap), p.swim ? `Swims ${p.swim} of 100` : '', p.places?.length ? 'Has named ' + list(p.places.map(x => x.name)) : '', p.scripts ? 'Can read and write' : '']; if (f.some(Boolean)) h('Senses and places', lines(f)); }
@@ -89,20 +92,13 @@ function page(p) {
 const plain = l => l.filter(([t, x]) => { const m = /^(.+) is the first to make (.+)\.$/.exec(x); return !m || !l.some(([u, y]) => u === t && y === `${m[1]} invents the ${m[2]}.`); });
 const BIG = /\b(dies|died|is dead|invents|born|arrives|partners)\b|^It comes to | dreams of how /
 const event = (t, x) => { const b = press('event' + (BIG.test(x) ? ' big' : ''), '', () => go(t)); b.title = 'Go to this moment'; b.append(el('time', '', String(t)), el('span', '', x)); return b; };
-// People in a ring. An arrow is how one feels about another: thicker is stronger
-const TIE = { trust: '#5b7f12', doubt: '#b3261e', fear: '#7a5aa6' };
+// The diagram of who trusts whom (trust.js), small in the panel and big over the map
+let wide = null; const bigger = () => { if (!wide) { wide = el('div', ''); wide.id = 'web'; wide.setAttribute('role', 'dialog'); wide.setAttribute('aria-label', 'Who trusts whom'); document.body.append(wide); addEventListener('keydown', e => { if (e.key === 'Escape') wide.hidden = true; }); } wide.hidden = false; const shut = press('', 'Back to the map', () => wide.hidden = true), draw = () => { const top = wide.scrollTop; wide.replaceChildren(el('div', 'bar1', el('h2', '', 'Who trusts whom'), shut), el('div', 'web', trust(n => { wide.hidden = true; openPerson(n); }, draw, true))); wide.scrollTop = top; }; draw(); shut.focus(); };
 function ties() {
-  const w = S.w, folk = w.people.filter(p => p.alive), at = {}, ring = svg('svg', { id: 'ring', viewBox: '0 0 300 236', role: 'img', 'aria-label': 'Who trusts whom' }), n = folk.length; let drawn = 0; folk.forEach((p, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; at[p.name] = [150 + Math.cos(a) * 110, 116 + Math.sin(a) * 88]; });
-  for (const p of folk) for (const [o, t, f] of p.bonds || []) {
-    if (!at[o] || (Math.abs(t) < 10 && f < 25)) continue; const [x, y] = at[p.name], [X, Y] = at[o], d = Math.hypot(X - x, Y - y), i = (X - x) / d, j = (Y - y) / d;
-    const line = (c, v, off, dash) => { const wd = 1 + v / 25, ax = x + i * 13 - j * off, ay = y + j * 13 + i * off, bx = X - i * 18 - j * off, by = Y - j * 18 + i * off; ring.append(svg('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: c, 'stroke-width': wd, 'stroke-dasharray': dash ? '4 4' : null }), svg('path', { d: `M${bx + i * 6} ${by + j * 6}L${bx - j * (3 + wd / 2)} ${by + i * (3 + wd / 2)}L${bx + j * (3 + wd / 2)} ${by - i * (3 + wd / 2)}Z`, fill: c })); drawn++; };
-    if (Math.abs(t) >= 10) line(t > 0 ? TIE.trust : TIE.doubt, Math.abs(t), 4); if (f >= 25) line(TIE.fear, f, 9, 1);
-  }
-  for (const p of folk) { const [x, y] = at[p.name], g = svg('g', {}, svg('circle', { cx: x, cy: y, r: 9, fill: color(p.name), stroke: '#1d1712', 'stroke-width': 1.2 }), svg('text', { x, y: y + (y < 116 ? -14 : 24) }, p.name)); g.onclick = () => openPerson(p.name); ring.append(g); }
-  const key = el('p', 'key', [[TIE.trust, 'Trusts'], [TIE.doubt, 'Distrusts'], [TIE.fear, 'Fears']].map(([c, t]) => el('span', '', meter(el('i'), 0, c), t)));
+  const w = S.w, folk = w.people.filter(p => p.alive);
   const groups = (w.groups || []).map(g => el('p', '', el('b', '', g.name), `: ${list(g.members)}. ${g.leader ? g.leader + ' leads. ' : ''}${g.rules.length ? 'Rules: ' + g.rules.join('; ') + '. ' : ''}${g.votes.map(([r, y]) => `Talking about a rule: ${r} (for it: ${list(y)}). `).join('')}${g.places ? `Holds ${many(g.places, 'place')}. ` : ''}${g.broke.map(([n, r, t]) => `${n} was seen breaking "${r}" at tick ${t}. `).join('')}`));
   const kin = [...folk.filter(p => p.partner && p.name < p.partner).map(p => `${p.name} and ${p.partner} are partners${folk.some(o => [p.name, p.partner].includes(o.name) && o.expects) ? ' and are expecting a child' : ''}`), ...w.people.filter(p => p.parents?.length).map(p => `${p.name} is the child of ${list(p.parents)}${p.alive ? '' : ', and has died'}`)];
-  return [el('h3', '', 'Who trusts whom'), ...(drawn ? [ring, key] : [el('p', 'none', 'Nobody feels strongly about anyone yet')]), ...(groups.length ? [el('h3', '', 'Groups'), el('div', 'plain', groups)] : []), ...(kin.length ? [el('h3', '', 'Families'), el('div', 'plain', kin.map(t => el('p', '', t)))] : [])];
+  return [el('h3', '', 'Who trusts whom'), ...trust(openPerson, fill), press('link', 'Show it bigger', bigger), ...(groups.length ? [el('h3', '', 'Groups'), el('div', 'plain', groups)] : []), ...(kin.length ? [el('h3', '', 'Families'), el('div', 'plain', kin.map(t => el('p', '', t)))] : [])];
 }
 
 // ------------------------------------------------------------- the story, a day at a time
@@ -124,8 +120,16 @@ function story() {
     const more = opened.has(d.day) ? [] : li.splice(6), ul = el('ul', '', li); if (more.length) ul.append(el('li', '', press('link', `${more.length} more`, () => { opened.add(d.day); fill(); }))); const a = el('article', 'day', el('small', '', press('link', 'Day ' + (d.day + 1), () => back(d.day * DAY + 1))), el('h3', '', d.title), el('p', '', d.text), ul); a.dataset.k = 'day' + d.day; return a;
   });
   put('story', 'days', chooser(), el('h3', '', `Day ${today}, ${S.past === null ? 'so far' : 'up to here'}`), now.length ? folded(now.map(([t, x]) => event(t, x)), 12) : el('p', 'none', 'Nothing yet'), days.length && el('h3', '', 'The days before'), days,
+    w.pictures?.length && [el('h3', '', 'Things that remember'), el('div', 'plain', w.pictures.slice(-12).reverse().map(x => el('p', '', el('b', '', `${cap(x[0])} `), `by ${x[1]}, ${when(x[2])}. ${x[4] || cap(x[3]) + '.'}`)))], tension(),
     w.lost?.length && [el('h3', '', 'Forgotten'), el('div', 'plain', w.lost.map(l => el('p', '', `${cap(l.name)}. ${l.who} was the last who knew how`)))],
     s?.of && [el('h3', '', 'Who lived here before'), el('div', 'plain', el('p', '', found.length ? `${s.name ? cap(s.name) + '. ' : ''}${found.length} of ${s.of} pieces found` : `Somebody lived here before them. None of the ${s.of} stones that tell of it have been read yet`), found.sort((a, b) => a[0] - b[0]).map(([, f]) => el('p', '', el('b', '', `"${f.text}"`), ` Read by ${f.who}, ${when(f.tick)}`)))]);
+}
+// Only for whoever steers: how hard the dungeon master may push right now, and when it did
+function tension() {
+  const t = S.live.tension; if (!t?.line?.length || S.past !== null) return null; const l = t.line, a = l[0][0], b = Math.max(a + 1, l.at(-1)[0]), X = v => (v - a) / (b - a) * 320, Y = v => 74 - (v - .4) / 1.07 * 64, g = svg('svg', { class: 'tense', viewBox: '0 0 320 92', role: 'img', 'aria-label': 'How hard the dungeon master pushes' });
+  for (let i = 0; i < l.length; i++) if (l[i][2]) g.append(svg('rect', { x: X(l[i][0]), y: 6, width: Math.max(2, 320 / l.length + .5), height: 70, fill: 'rgba(179,38,30,.1)' })); g.append(svg('line', { x1: 0, x2: 320, y1: Y(1), y2: Y(1), stroke: 'rgba(29,23,18,.25)', 'stroke-dasharray': '3 4' }), svg('polyline', { points: l.map(x => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' '), fill: 'none', stroke: '#b3261e', 'stroke-width': 2 }));
+  for (const p of t.past) if (p.tick >= a) { const c = svg('circle', { cx: X(p.tick), cy: 84, r: 4, fill: p.bad ? '#b3261e' : '#5b7f12' }); c.append(svg('title', {}, `Tick ${p.tick}: ${p.text}`)); g.append(c); }
+  return [el('h3', '', 'Pressure'), g, el('p', 'think', `${t.phase === 'push' ? 'Trouble is allowed now' : 'People get time to breathe'}. Strength ${t.now}. Next around tick ${t.next}. Red dots were trouble, green dots were luck.`), t.past.length && el('div', 'plain', t.past.slice(-6).reverse().map(p => el('p', '', press('link', when(p.tick), () => back(p.tick)), ` ${p.text}`)))];
 }
 let unfolded = false; const folded = (rows, n) => { if (unfolded || rows.length <= n + 2) return rows; const b = press('link', `${rows.length - n} more`, () => { unfolded = true; fill(); }); return [...rows.slice(0, n), b]; };
 

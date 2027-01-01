@@ -1,7 +1,7 @@
 // The tech tree, on a screen of its own. The server works out what can be made from what (tree.mjs), and this lays it
 // out the way D2 does: a box for every thing, grouped by kind, going from left to right, with arrows from what it's made of.
-import * as A from './art.js?v=e65982c5';
-import { S, $, el, press, swap, svg, on, tell, askTree, go, follow, many, cap, list, when, dayOf, color } from './state.js?v=e65982c5';
+import * as A from './art.js?v=13150f6e';
+import { S, $, el, press, swap, svg, on, tell, askTree, go, follow, many, cap, list, when, dayOf, color } from './state.js?v=13150f6e';
 
 const BW = 160, BH = 46, GAP = 10, COL = BW + 40, ROWS = 7, PAD = 26, HEAD = 44, SKILL = { craft: 'crafting', build: 'building', forage: 'foraging', farm: 'growing food' };
 let box = null, view, sky, card, sel = null, lane = '', man = '', reveal = false, open = new Set(), spread = new Set(), cam = { x: 0, y: 0, k: 0 }, now = null, drawnFor = '', pressed;
@@ -105,7 +105,7 @@ let range, label;
 function slider() { range.min = S.live.from; range.max = S.live.tick; range.value = S.past ?? S.live.tick; label.textContent = S.past === null ? 'Now' : cap(when(S.past)); const s = box.querySelector('select'), names = S.live.people.map(p => p.name); if (s.options.length !== names.length + 1) { s.replaceChildren(new Option('Everyone', ''), ...names.map(n => new Option(n, n))); s.value = man; }
   for (const o of s.options) if (o.value) { const t = S.w.people.some(p => p.name === o.value) ? o.value : o.value + ', not here yet'; if (o.text !== t) o.text = t; } }
 function build() {
-  box = $('tree'); view = el('div', 'view'); sky = svg('svg', { 'aria-label': 'Everything that can be made, and what it is made of' }); card = el('aside', 'card'); card.hidden = true; const lanes = el('div', 'lanes'), LANE = { '': 'Everything', wood: 'Tools', clay: 'Metal', cloth: 'Cloth', food: 'Food', home: 'Building', farm: 'Farming' };
+  box = $('tree'); view = el('div', 'view'); sky = svg('svg', { 'aria-label': 'Everything that can be made, and what it is made of' }); card = el('aside', 'card'); card.hidden = true; const lanes = el('div', 'lanes'), LANE = { '': 'Everything', wood: 'Tools', clay: 'Metal', cloth: 'Cloth', food: 'Food', home: 'Building', farm: 'Farming', power: 'Power', sky: 'Sky' };
   pressed = () => { for (const b of lanes.children) if (b.dataset.lane != null) b.setAttribute('aria-pressed', b.dataset.lane === lane); show.setAttribute('aria-pressed', reveal); }; for (const [k, t] of Object.entries(LANE)) { const b = press('', t, () => { lane = k; sel = null; draw('whole'); }); b.dataset.lane = k; lanes.append(b); }
   const who = el('select'); who.setAttribute('aria-label', 'Show what one person knows'); who.onchange = () => { man = who.value; sel = null; draw(); }; const show = press('', 'Show unfound', () => { reveal = !reveal; draw(); }); lanes.append(show, who);
   range = el('input'); range.type = 'range'; range.setAttribute('aria-label', 'See the tree at an earlier tick'); range.style.cssText = 'padding:0;flex:1 1 120px;min-width:60px;max-width:320px;accent-color:var(--ink)'; range.oninput = () => go(+range.value); label = el('output'); label.style.cssText = 'align-self:center;font-size:.88rem;white-space:nowrap';

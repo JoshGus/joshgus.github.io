@@ -1,7 +1,7 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=e65982c5';
-import * as L from './land.js?v=e65982c5';
-import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=e65982c5';
+import * as A from './art.js?v=13150f6e';
+import * as L from './land.js?v=13150f6e';
+import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=13150f6e';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -78,7 +78,7 @@ function camera(now) {
 let z = 1, left = 0, top = 0;                                                                // real pixels per tile, and where the view starts
 const roofsOf = () => { const w = S.w, tops = [...(w.homes || []).filter(h => !/pen|field/.test(h[4])).map(([x, y, a, b]) => [x, y, a, b]), ...(w.houses || []).filter(h => h[2] >= 4).map(([x, y]) => [x - 3, y - 3, 7, 7])], tiles = [...(w.roofs || []), ...(w.houses || []).filter(h => h[2] >= 4).flatMap(([x, y]) => Array.from({ length: 25 }, (_, i) => [x - 2 + i % 5, y - 2 + Math.floor(i / 5)]))]; return tiles.map(([x, y]) => { const h = tops.find(h => x >= h[0] && y >= h[1] && x < h[0] + h[2] && y < h[1] + h[3]); return [x, y, h && w.people.some(p => p.alive && p.x >= h[0] && p.y >= h[1] && p.x < h[0] + h[2] && p.y < h[1] + h[3])]; }); };
 let roofs = [], fires = [], tall = new Map(), spots = new Map();
-function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps'); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
+function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps' || t[0] === 'elamp' || t[0] === 'beacon'); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
 
 function draw(now) {
   const moving = camera(now), w = S.w, wide = cam.k <= all * 1.01 && !S.follow; if ($('all').hidden !== wide) $('all').hidden = wide;  z = near() ? Math.max(8, Math.round(cam.k * dpr)) : cam.k * dpr; left = Math.round(cam.x * z - cv.width / 2); top = Math.round(cam.y * z - cv.height / 2);
@@ -147,15 +147,16 @@ function marks(w, now) {
   if (close && cam.k < 18) return; g.font = `600 ${(close ? 11.5 : 11) * d}px "Hanken Grotesk",sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; const put = (text, x, y, c) => { const r = [x - g.measureText(text).width / 2 - 2 * d, y - 11 * d, g.measureText(text).width + 4 * d, 14 * d]; if (names.some(n => r[0] < n[0] + n[2] && r[0] + r[2] > n[0] && r[1] < n[1] + n[3] && r[1] + r[3] > n[1])) return; names.push(r); g.lineWidth = 3.2 * d; g.strokeStyle = 'rgba(29,23,18,.72)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); };
   const folk = w.people.filter(p => p.alive).sort((a, b) => (b.name === S.follow) - (a.name === S.follow)); for (const p of folk) { const t = tracks.get(p.name), a = t ? where(t, now) : p, [ox, oy] = spots.get(p.name) || [0, 0], x = (a.x + .5) * z - left + (close ? ox * z / T : 0), y = (a.y + .5) * z - top + (close ? oy * z / T : 0); put(p.name, x, close ? y + z * .5 + 12 * d : y - 8 * d, '#fdf5ea'); }
   for (const b of w.beasts) if (b[4]?.title) { const t = tracks.get('#' + b[3]), a = t ? where(t, now) : { x: b[1], y: b[2] }; put(b[4].title, (a.x + .5) * z - left, (a.y + .5) * z - top + (close ? z * .5 + 12 * d : -9 * d), '#f6d777'); }
+  if (close) for (const s of w.stocks || []) put(`${s[2]} store, ${s[3]} of ${s[4]}`, (s[0] + .5) * z - left, s[1] * z - top - 2 * d, '#fdf5ea');
   if (close) for (const h of w.homes || []) if (!h[6]) put(`${h[5]}'s ${h[4]}, going up`, (h[0] + h[2] / 2) * z - left, h[1] * z - top - 4 * d, '#fdf5ea');
 }
 // Night falls slowly. Fires and glowing mushrooms push it back
 let dim = null; const ramp = (t, a, b) => { const u = clamp((t - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
 export const dark = tick => { const t = tick % DAY; return Math.max(0, ramp(t, 148, 166) - ramp(t, 228, 240)); };
 function light(w, now) {
-  const d = w.size > 64 ? dark(w.tick) : +w.night, dusk = Math.sin(d * Math.PI); g.setTransform(1, 0, 0, 1, 0, 0); if (d <= 0) return;
+  const d = w.spell === 'eclipse' ? Math.max(.85, dark(w.tick)) : w.size > 64 ? dark(w.tick) : +w.night, dusk = Math.sin(d * Math.PI); g.setTransform(1, 0, 0, 1, 0, 0); if (d <= 0) return;
   const s = 4, a = Math.ceil(cv.width / dpr / s), b = Math.ceil(cv.height / dpr / s), k = z / dpr / s; if (!dim || dim.width !== a || dim.height !== b) dim = new OffscreenCanvas(a, b); const x = dim.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, a, b); x.fillStyle = `rgba(18,22,58,${.56 * d})`; x.fillRect(0, 0, a, b); const glow = [];
-  for (const [kind, tx, ty] of fires) { const u = (tx + .5) * k - left / dpr / s, v = (ty + .4) * k - top / dpr / s, hot = kind === 'fire', r = Math.max(hot ? 2.5 : 0, k * (hot ? 6 + Math.sin(now / 130 + tx) * .18 : 1.8)); if (r < 1 || u < -r || v < -r || u > a + r || v > b + r) continue; x.globalCompositeOperation = 'destination-out'; const o = x.createRadialGradient(u, v, 0, u, v, r); o.addColorStop(0, hot ? 'rgba(0,0,0,.95)' : 'rgba(0,0,0,.5)'); o.addColorStop(.45, hot ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)'); o.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = o; x.fillRect(u - r, v - r, 2 * r, 2 * r); glow.push([u * s * dpr, v * s * dpr, r * s * dpr, hot]); }
+  for (const [kind, tx, ty] of fires) { const u = (tx + .5) * k - left / dpr / s, v = (ty + .4) * k - top / dpr / s, hot = kind !== 'glowcaps', r = Math.max(hot ? 2.5 : 0, k * (hot ? 6 + Math.sin(now / 130 + tx) * .18 : 1.8)); if (r < 1 || u < -r || v < -r || u > a + r || v > b + r) continue; x.globalCompositeOperation = 'destination-out'; const o = x.createRadialGradient(u, v, 0, u, v, r); o.addColorStop(0, hot ? 'rgba(0,0,0,.95)' : 'rgba(0,0,0,.5)'); o.addColorStop(.45, hot ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)'); o.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = o; x.fillRect(u - r, v - r, 2 * r, 2 * r); glow.push([u * s * dpr, v * s * dpr, r * s * dpr, hot]); }
   g.imageSmoothingEnabled = true; g.drawImage(dim, 0, 0, a * s * dpr, b * s * dpr); if (dusk > .05) { g.fillStyle = `rgba(226,120,50,${.13 * dusk})`; g.fillRect(0, 0, cv.width, cv.height); }
   g.globalCompositeOperation = 'lighter'; for (const [u, v, r, hot] of glow) { const o = g.createRadialGradient(u, v, 0, u, v, r * .8); o.addColorStop(0, hot ? `rgba(255,150,60,${.3 * d})` : `rgba(90,220,200,${.22 * d})`); o.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = o; g.fillRect(u - r, v - r, 2 * r, 2 * r); } g.globalCompositeOperation = 'source-over';
 }
@@ -166,6 +167,7 @@ function sight(w) {
   const x = (p.x - m - 1) * z - left, y = (p.y - m - 1) * z - top, s = (n + 2) * z; g.imageSmoothingEnabled = true; g.drawImage(veil, x, y, s, s); g.fillStyle = 'rgba(20,16,12,.27)'; g.fillRect(0, 0, cv.width, Math.max(0, y)); g.fillRect(0, y + s, cv.width, Math.max(0, cv.height - y - s)); const a = Math.max(0, y), b = Math.min(cv.height, y + s) - a; g.fillRect(0, a, Math.max(0, x), b); g.fillRect(x + s, a, Math.max(0, cv.width - x - s), b);
 }
 function weather(w, now) {
+  const sp = { heat: 'rgba(240,150,40,.16)', ash: 'rgba(90,84,80,.34)', frost: 'rgba(190,220,250,.16)' }[w.spell]; if (sp) { g.fillStyle = sp; g.fillRect(0, 0, cv.width, cv.height); if (w.spell === 'ash' && near() && !calm.matches) { g.fillStyle = 'rgba(70,66,62,.75)'; for (let i = 0; i < W * H / 4200; i++) { const x = (A.hash(i, 4) * W + Math.sin(now / 1900 + i) * 18 + W) % W * dpr, y = (A.hash(i, 5) * H + now * (.01 + A.hash(i, 6) * .01)) % H * dpr; g.fillRect(x, y, 2.5 * dpr, 2.5 * dpr); } } }
   const k = w.weather; if (k === 'clear') return; g.fillStyle = { rain: 'rgba(60,84,120,.2)', cold: 'rgba(225,240,255,.2)', fog: 'rgba(235,235,230,.4)' }[k] || 'rgba(0,0,0,0)'; g.fillRect(0, 0, cv.width, cv.height); if (k === 'fog' || !near() || calm.matches) return;
   const n = Math.round(W * H / 5200), d = dpr; if (k === 'rain') { g.strokeStyle = 'rgba(214,230,245,.42)'; g.lineWidth = d; g.beginPath(); for (let i = 0; i < n; i++) { const x = (A.hash(i, 1) * W + now * .03) % W * d, y = (A.hash(i, 2) * H + now * (.5 + A.hash(i, 3) * .2)) % H * d; g.moveTo(x, y); g.lineTo(x + d, y + 8 * d); } g.stroke(); }
   else { g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < n * .6; i++) { const x = (A.hash(i, 1) * W + Math.sin(now / 1500 + i) * 12 + W) % W * d, y = (A.hash(i, 2) * H + now * (.018 + A.hash(i, 3) * .014)) % H * d; g.fillRect(x, y, 2 * d, 2 * d); } }
