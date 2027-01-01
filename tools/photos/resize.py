@@ -6,7 +6,7 @@ Reads originals, writes JPEGs. Uploads nothing and never changes an original.
   web/thumb/<id>.jpg   400px, small tiles               (served by the Worker)
   web/medium/<id>.jpg  1200px, sharp screens and phones (served by the Worker)
   web/large/<id>.jpg   2560px, expanded view            (served by the Worker)
-  xl/<id>.jpg          4096px, extra-large              (served by the PC)
+  xl/<id>.jpg          4096px, extra-large, watermarked (served by the PC)
 
 The web folder also gets index.json, which tells the site which photos are there
 and how wide each version is, and _headers, which Cloudflare reads for caching
@@ -29,7 +29,7 @@ import argparse, csv, hashlib, io, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageChops, ImageCms, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 VERSIONS = [                       # folder, long side, JPEG quality
     ("web/thumb", 400, 78),
@@ -38,7 +38,8 @@ VERSIONS = [                       # folder, long side, JPEG quality
     ("xl", 4096, 85),
 ]
 LARGE = 2560
-SETTINGS = json.dumps(VERSIONS)    # a change here remakes everything
+MARK = {"text": "joshg.us", "flat": 5, "busy": 24}   # watermark strength in smooth and busy areas, out of 255
+SETTINGS = json.dumps([VERSIONS, MARK])    # a change here remakes everything
 WEB = [f for f, _, _ in VERSIONS if f.startswith("web/")]
 # Any site may read the pixels, which the homepage painter needs. Files can be
 # remade under the same name, so they are cached for a week and not forever.
@@ -103,13 +104,44 @@ def to_srgb(im, icc, exif):
     return im.convert("RGB")
 
 
-def make(im, side, quality):
+def watermark(im):
+    """Repeat a faint mark over the whole photo. It is part of the pixels, so it
+    stays in a screenshot, a crop or a re-saved copy. reveal.py brings it out."""
+    size = max(im.size) // 34
+    font = ImageFont.load_default(size)
+    left, top, right, bottom = font.getbbox(MARK["text"])
+    w, h = right - left, bottom - top
+    step_x, step_y = round(w * 1.7), round(h * 3.4)
+    span = round((im.width ** 2 + im.height ** 2) ** .5) + step_x * 2
+    sheet = Image.new("L", (span, span))
+    draw = ImageDraw.Draw(sheet)
+    for row, y in enumerate(range(0, span, step_y)):
+        for x in range(-(row % 2) * step_x // 2, span, step_x):
+            draw.text((x - left, y - top), MARK["text"], fill=255, font=font)
+    sheet = sheet.rotate(24, Image.Resampling.BICUBIC)
+    x, y = (span - im.width) // 2, (span - im.height) // 2
+    sheet = sheet.crop((x, y, x + im.width, y + im.height)).filter(ImageFilter.GaussianBlur(size / 60))
+
+    # Busy areas hide it, so it can be stronger there
+    grey = im.convert("L")
+    detail = ImageChops.difference(grey, grey.filter(ImageFilter.GaussianBlur(6))).filter(ImageFilter.GaussianBlur(size / 4))
+    flat, busy = MARK["flat"], MARK["busy"]
+    strength = detail.point([round(min(busy, flat + v * (busy - flat) / 12)) for v in range(256)])
+    # Lighter than a dark background, darker than a light one
+    shade = grey.filter(ImageFilter.GaussianBlur(size / 2)).point([255 if v < 128 else 0 for v in range(256)])
+    shade = shade.filter(ImageFilter.GaussianBlur(size / 4))
+    return Image.composite(Image.merge("RGB", [shade] * 3), im, ImageChops.multiply(sheet, strength))
+
+
+def make(im, side, quality, mark=False):
     k = min(1, side / max(im.size))
     small = im if k == 1 else im.resize(
         (max(1, round(im.width * k)), max(1, round(im.height * k))), Image.Resampling.LANCZOS)
     # A fresh image, so nothing attached to the original can be carried across.
     clean = Image.new("RGB", small.size)
     clean.paste(small)
+    if mark:
+        clean = watermark(clean)
     out = io.BytesIO()
     clean.save(out, "JPEG", quality=quality, optimize=True, progressive=True)
     return out.getvalue()
@@ -143,7 +175,7 @@ def process(path, pid, data, digest, base):
         if folder == "xl" and max(im.size) <= LARGE:
             (base / folder / f"{pid}.jpg").unlink(missing_ok=True)
             continue
-        out = make(im, side, quality)
+        out = make(im, side, quality, mark=folder == "xl")
         w, h = check(out, side)
         write(base / folder / f"{pid}.jpg", out)
         files[folder] = {"w": w, "h": h, "bytes": len(out)}

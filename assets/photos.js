@@ -38,5 +38,19 @@ window.PHOTOS = (function () {
     img.src = url(id, width);
   }
 
-  return { ready, url, tile };
+  // Extra-large copies live on a PC that isn't always on, and only some photos have
+  // one. Resolves to this photo's address, or '' if there's nothing to offer now.
+  const XL = 'https://photos-xl.joshg.us/';
+  const XL_VERSION = 2;   // raise with VERSION in workers/photos-xl when the photos are remade
+  let list = null;
+  function xl(id) {
+    list = list || fetch(XL + 'index.json')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(ids => new Set(ids))
+      .catch(() => { setTimeout(() => { list = null; }, 60000); return new Set(); });   // ask again in a minute
+    const name = id.replace(/^portfolio\//, '');
+    return list.then(ids => ids.has(name) ? XL + name + '.jpg?v=' + XL_VERSION : '');
+  }
+
+  return { ready, url, tile, xl };
 })();

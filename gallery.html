@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/shared.css?v=2">
 <script src="assets/dark-mode.js?v=2"></script>
-<script src="assets/photos.js"></script>
+<script src="assets/photos.js?v=2"></script>
 <style>
 body{font-size:17px;line-height:1.6;overflow-x:hidden}
 
@@ -146,6 +146,33 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
   .tags-toggle{display:block}
   .lb-tags.collapsed span:nth-child(n+4){display:none}
 }
+/* Extra-large view: opens with the whole photo in view, then zooms */
+.lb-xl,#xl button,#xl-note{font-family:var(--body);font-size:.8rem;background:rgba(253,245,234,.92);
+  color:#1d1712;border:1px solid rgba(29,23,18,.3)}
+.lb-xl{position:absolute;right:12px;bottom:12px;z-index:3;padding:9px 14px;cursor:pointer}
+.lb-xl:hover,#xl button:hover{background:#fff}
+.lb-xl[hidden]{display:none}
+#xl{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;
+  background:#111;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#xl.zoomed{cursor:grab}
+#xl.drag{cursor:grabbing}
+#xl img{position:absolute;left:50%;top:50%;max-width:none;background-size:100% 100%;pointer-events:none}
+#xl.ease img{transition:transform .2s ease-out}
+#xl button{cursor:pointer;height:40px;min-width:40px}
+#xl button:disabled{color:rgba(29,23,18,.3);cursor:default}
+#xl-close{position:absolute;top:16px;right:16px;font-size:1.1rem}
+#xl-zoom{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex}
+#xl-zoom button{font-size:1.1rem}
+#xl-zoom button+button{border-left:0}
+#xl-zoom #xl-size{font-size:.8rem;min-width:58px}
+/* On a wide screen the empty space is at the sides of the photo, so go there */
+@media(orientation:landscape){
+  #xl-zoom{left:auto;right:16px;transform:none;flex-direction:column-reverse}
+  #xl-zoom button+button{border-left:1px solid rgba(29,23,18,.3);border-bottom:0}
+}
+#xl-note{position:absolute;left:16px;top:16px;padding:9px 14px}
+#xl-note:empty{display:none}
+@media(prefers-reduced-motion:reduce){#xl.ease img{transition:none}}
 /* Metadata sidebar sections */
 .lb-section{border-top:1px solid var(--line);padding-top:16px}
 .lb-section-label{font-family:var(--body);font-size:0.72rem;
@@ -260,6 +287,7 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
       <img id="lb-img" src="" alt="">
       <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&larr;</button>
       <button class="lb-nav lb-next" id="lb-next" aria-label="Next">&rarr;</button>
+      <button class="lb-xl" id="lb-xl" hidden>View extra large</button>
     </div>
     <div class="lb-info">
       <!-- Photo title -->
@@ -311,6 +339,17 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
     </div>
   </div>
 </div>
+
+<dialog id="xl" aria-label="Extra large photo">
+  <button id="xl-close" aria-label="Close">&times;</button>
+  <img id="xl-img" alt="">
+  <div id="xl-zoom">
+    <button id="xl-out" aria-label="Zoom out">&minus;</button>
+    <button id="xl-size" aria-label="Switch between the whole photo and full size"></button>
+    <button id="xl-in" aria-label="Zoom in">+</button>
+  </div>
+  <div id="xl-note" role="status"></div>
+</dialog>
 
 <script>
 // Placeholder: colored box using dominant color.
@@ -672,9 +711,159 @@ function updateLightbox() {
   } else {
     img.style.display = 'none';
   }
+  const xlBtn = document.getElementById('lb-xl');
+  xlBtn.hidden = true;
+  if (photo.id) PHOTOS.xl(photo.id).then(src => {
+    if (filteredPhotos[lbIndex] !== photo) return;   // moved on while it was checking
+    xlBtn.dataset.src = src;
+    xlBtn.hidden = !src;
+  });
   document.getElementById('lb-prev').style.display = lbIndex > 0 ? '' : 'none';
   document.getElementById('lb-next').style.display = lbIndex < filteredPhotos.length - 1 ? '' : 'none';
 }
+
+// ============================================================
+// Extra-large view
+// ============================================================
+const xl = document.getElementById('xl');
+const xlImg = document.getElementById('xl-img');
+const xlNote = document.getElementById('xl-note');
+// w, h: the photo's size. s: zoom, in screen px per photo px. x, y: how far the
+// photo's centre is from the middle of the screen.
+const view = { w: 1, h: 1, s: 1, x: 0, y: 0 };
+const fitZoom = () => Math.min(xl.clientWidth / view.w, xl.clientHeight / view.h);
+const fullZoom = () => 1 / devicePixelRatio;             // one photo pixel per screen pixel
+const maxZoom = () => Math.max(fitZoom(), 2 * fullZoom(), 1);
+const isFit = () => view.s <= fitZoom() * 1.001;
+let wasFit = true;                                       // as of the last draw, for when the window changes size
+
+function drawXl(ease) {
+  const edge = (size, room) => Math.max(0, (size * view.s - room) / 2);   // can't be dragged out of view
+  const ex = edge(view.w, xl.clientWidth), ey = edge(view.h, xl.clientHeight);
+  view.x = Math.min(ex, Math.max(-ex, view.x));
+  view.y = Math.min(ey, Math.max(-ey, view.y));
+  xl.classList.toggle('ease', !!ease);
+  xl.classList.toggle('zoomed', !isFit());
+  xlImg.style.transform = `translate(calc(-50% + ${view.x}px), calc(-50% + ${view.y}px)) scale(${view.s})`;
+  document.getElementById('xl-size').textContent = Math.round(view.s / fullZoom() * 100) + '%';
+  document.getElementById('xl-out').disabled = wasFit = isFit();
+  document.getElementById('xl-in').disabled = view.s >= maxZoom() * .999;
+}
+// Zoom while keeping the spot at (px, py) still. Without a spot, zoom on the middle.
+function zoomXl(s, px = xl.clientWidth / 2, py = xl.clientHeight / 2, ease) {
+  s = Math.min(maxZoom(), Math.max(fitZoom(), s));
+  px -= xl.clientWidth / 2; py -= xl.clientHeight / 2;
+  view.x = px - (px - view.x) * s / view.s;
+  view.y = py - (py - view.y) * s / view.s;
+  view.s = s;
+  drawXl(ease);
+}
+const toggleXl = (px, py) => zoomXl(isFit() ? Math.max(fullZoom(), fitZoom() * 2) : fitZoom(), px, py, true);
+function sizeXl(w, h) {
+  view.s *= view.w / w;                                  // same size on screen
+  view.w = w; view.h = h;
+  xlImg.style.width = w + 'px';
+  xlImg.style.height = h + 'px';
+}
+
+document.getElementById('lb-xl').addEventListener('click', e => {
+  const btn = e.currentTarget, small = document.getElementById('lb-img');
+  // Until it arrives, the copy already on screen stands in for it
+  const k = 4096 / Math.max(small.naturalWidth, small.naturalHeight, 1);
+  sizeXl(small.naturalWidth * k || 4096, small.naturalHeight * k || 2731);
+  xlImg.style.backgroundImage = small.currentSrc ? `url("${small.currentSrc}")` : '';
+  xlImg.alt = small.alt;
+  xlNote.textContent = 'Loading…';
+  xlImg.onload = () => {
+    const fit = isFit();
+    xlNote.textContent = '';
+    sizeXl(xlImg.naturalWidth, xlImg.naturalHeight);
+    if (fit) view.s = fitZoom();
+    drawXl();
+  };
+  xlImg.onerror = () => { xl.close(); btn.hidden = true; };
+  xlImg.src = btn.dataset.src;
+  xl.showModal();
+  view.x = view.y = 0;
+  view.s = fitZoom();
+  drawXl();
+});
+xl.addEventListener('close', () => {
+  xlImg.onload = xlImg.onerror = null;
+  xlImg.removeAttribute('src');                          // stops the download if it's still going
+  fingers.clear();
+  xl.classList.remove('drag');
+});
+document.getElementById('xl-close').addEventListener('click', () => xl.close());
+document.getElementById('xl-in').addEventListener('click', () => zoomXl(view.s * 1.6, undefined, undefined, true));
+document.getElementById('xl-out').addEventListener('click', () => zoomXl(view.s / 1.6, undefined, undefined, true));
+document.getElementById('xl-size').addEventListener('click', () => toggleXl());
+
+window.addEventListener('resize', () => {
+  if (!xl.open) return;
+  if (wasFit || view.s < fitZoom()) view.s = fitZoom();
+  drawXl();
+});
+
+// Scroll wheel, and trackpad pinch (which browsers report as ctrl + wheel)
+xl.addEventListener('wheel', e => {
+  e.preventDefault();
+  const d = Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1)));
+  zoomXl(view.s * Math.exp(-d * (e.ctrlKey ? .01 : .002)), e.clientX, e.clientY);
+}, { passive: false });
+// Safari reports a trackpad pinch its own way
+let pinchFrom = 1;
+xl.addEventListener('gesturestart', e => { e.preventDefault(); pinchFrom = view.s; });
+xl.addEventListener('gesturechange', e => { e.preventDefault(); if (!fingers.size) zoomXl(pinchFrom * e.scale, e.clientX, e.clientY); });
+
+// Drag with one pointer, pinch with two, double-click or double-tap to zoom in and out
+const fingers = new Map();
+let tap = null, moved = false;
+xl.addEventListener('pointerdown', e => {
+  if (e.button || e.target.closest('button')) return;
+  xl.setPointerCapture(e.pointerId);
+  if (!fingers.size) moved = false;
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+  if (fingers.size > 1) moved = true;
+});
+const pair = () => {
+  const [a, b] = [...fingers.values()];
+  return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 } : { x: a.x, y: a.y, d: 1 };
+};
+xl.addEventListener('pointermove', e => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  const was = pair();
+  f.x = e.clientX; f.y = e.clientY;
+  if (Math.hypot(f.x - f.x0, f.y - f.y0) > 6) moved = true;
+  if (!moved) return;
+  xl.classList.add('drag');
+  const now = pair();
+  view.x += now.x - was.x; view.y += now.y - was.y;
+  zoomXl(view.s * now.d / was.d, now.x, now.y);
+});
+const lift = e => {
+  if (!fingers.delete(e.pointerId) || fingers.size) return;
+  xl.classList.remove('drag');
+  if (moved || e.type === 'pointercancel') { tap = null; return; }
+  if (tap && e.timeStamp - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) {
+    tap = null;
+    toggleXl(e.clientX, e.clientY);
+  } else tap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+};
+xl.addEventListener('pointerup', lift);
+xl.addEventListener('pointercancel', lift);
+
+xl.addEventListener('keydown', e => {
+  const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+  if (e.metaKey || e.ctrlKey || e.altKey) return;        // leave the browser's own shortcuts alone
+  if (step) { view.x += step[0]; view.y += step[1]; drawXl(true); }
+  else if (e.key === '+' || e.key === '=') zoomXl(view.s * 1.6, undefined, undefined, true);
+  else if (e.key === '-') zoomXl(view.s / 1.6, undefined, undefined, true);
+  else if (e.key === '0') zoomXl(fitZoom(), undefined, undefined, true);
+  else return;
+  e.preventDefault();
+});
 
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
 document.getElementById('tags-toggle').addEventListener('click', () => {
@@ -686,7 +875,7 @@ document.getElementById('lb-prev').addEventListener('click', () => { lbIndex--; 
 document.getElementById('lb-next').addEventListener('click', () => { lbIndex++; updateLightbox(); });
 document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
 document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (!document.getElementById('lightbox').classList.contains('open') || xl.open) return;
   if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowLeft'  && lbIndex > 0) { lbIndex--; updateLightbox(); }
   if (e.key === 'ArrowRight' && lbIndex < filteredPhotos.length - 1) { lbIndex++; updateLightbox(); }

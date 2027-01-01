@@ -1,0 +1,18 @@
+{
+  // Extra-large photos, fetched from Josh's PC when someone asks for one.
+  // See src/index.js here and tools/photos/xl-server.mjs, which runs on the PC.
+  "name": "joshgus-photos-xl",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+
+  // One port on the PC, reached through the tunnel "joshg-photos-pc". The id is
+  // not a secret: only this Cloudflare account can use it.
+  "vpc_services": [
+    { "binding": "PC", "service_id": "01a2ce96-cca1-7140-90f8-5aa054376fb3", "remote": true }
+  ],
+
+  // Its only address. Cloudflare creates the DNS record on deploy.
+  "routes": [{ "pattern": "photos-xl.joshg.us", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
