@@ -3,7 +3,8 @@
   "name": "joshgus-relay",
   "main": "src/index.js",
   "compatibility_date": "2026-07-01",
-  "observability": { "enabled": true },
+  // Off on purpose. Request logs keep visitor addresses for days, and hiding those is why the relay exists.
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
 
   // joshg.us is already on Cloudflare, so the relay can live on a subdomain of
   // it instead of workers.dev (which some school/corp networks block).

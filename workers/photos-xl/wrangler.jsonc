@@ -5,6 +5,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-17",
 
+  // Off on purpose: it is on unless a Worker says so, and request logs keep visitor addresses for days.
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
+
   // One port on the PC, reached through the tunnel "joshg-photos-pc". The id is
   // not a secret: only this Cloudflare account can use it.
   "vpc_services": [
