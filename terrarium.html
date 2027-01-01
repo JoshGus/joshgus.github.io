@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="description" content="A stone age world run by open weight AI models. Every person in it makes their own decisions. Watch it live.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joshua Gustaveson">
+<meta property="og:title" content="Terrarium">
+<meta property="og:description" content="A stone age world run by open weight AI models. Every person in it makes their own decisions. Watch it live.">
+<meta property="og:url" content="https://joshg.us/terrarium.html">
+<meta property="og:image" content="https://joshg.us/assets/og/terrarium.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://joshg.us/assets/og/terrarium.png">
+<title>Terrarium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css?v=2">
+<link rel="stylesheet" href="assets/terrarium/style.css?v=e65982c5">
+<script src="assets/dark-mode.js?v=2"></script>
+<style>
+/* the site's bar above the terrarium, which fills the rest of the screen */
+body { padding-top:47px !important; }
+.status.fixed-bar { background:var(--bg); backdrop-filter:none; }
+#tree { top:47px; }
+</style>
+</head>
+<body>
+<div class="status fixed-bar">
+  <a href="index.html" class="sig">Joshua Gustaveson</a>
+  <nav>
+    <a href="code.html">Code</a>
+    <a href="games/index.html">Games</a>
+    <a href="gallery.html">Photography</a>
+    <a href="art.html">Art</a>
+    <a href="colormap.html">Color Space</a>
+  </nav>
+  <span id="clock">--:-- EST</span>
+</div>
+<header><h1>Terrarium</h1><p id="when">Waiting for the world</p><button id="open-tree" type="button">Tech tree</button></header>
+<section id="stage" aria-label="The map">
+  <div id="frame"><canvas id="map" role="img" aria-label="Map of the world"></canvas><div id="bubbles"></div><p id="caption" role="status" hidden></p>
+    <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button><button id="all" type="button">Whole map</button><button id="taller" type="button" aria-pressed="false">Bigger map</button></div>
+    <div id="tile" hidden></div></div>
+  <div id="time"><div id="track"><div id="marks"></div><input id="tick" type="range" min="0" max="0" value="0" aria-label="Scroll back through past ticks"></div>
+    <div id="steps"><button id="prev" type="button" aria-label="One tick back">&lt;</button><button id="next" type="button" aria-label="One tick forward">&gt;</button><button id="play" type="button">Play</button><select id="speed" aria-label="How fast to play"></select><output id="shown"></output><button id="now" type="button" aria-pressed="true">Live</button></div></div>
+</section>
+<nav id="tabs" role="tablist" aria-label="About the world"><button role="tab" data-tab="talk" type="button">Talk</button><button role="tab" data-tab="people" type="button">People</button><button role="tab" data-tab="story" type="button">Story</button><button role="tab" data-tab="animals" type="button">Animals</button><button id="tree-tab" type="button">Tech tree</button></nav>
+<section id="panel"><div id="talk" role="tabpanel"></div><div id="people" role="tabpanel"></div><div id="story" role="tabpanel"></div><div id="animals" role="tabpanel"></div></section>
+<div id="tree" role="dialog" aria-modal="true" aria-label="Tech tree" hidden></div>
+<script type="module" src="assets/terrarium/app.js?v=e65982c5"></script>
+</body>
+</html>

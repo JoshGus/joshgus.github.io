@@ -9,6 +9,8 @@ Worker that relays multiplayer traffic.
 
 - **[index.html](index.html)** is the home and about page.
 - **[code.html](code.html)** lists the coding projects.
+- **[terrarium.html](terrarium.html)** shows a stone age world run by open weight
+  AI models, live. The world runs on a PC of mine, and its code isn't in here.
 - **[gallery.html](gallery.html)** and **[colormap.html](colormap.html)** hold the
   photography, including a map where every dot is one photo placed by the average
   RGB of its dominant colours.
@@ -95,6 +97,7 @@ Pages stay at the paths people have already linked to, so the top level and
 - `tools/` holds scripts that build things in `assets/` and `data/`. The photo
   pipeline in `tools/photos/` runs from the repo root.
 - `workers/relay/` is the Cloudflare Worker.
+- `workers/terrarium/` is the one that passes the terrarium on to visitors.
 
 ## Local development
 

@@ -27,3 +27,6 @@ workers/photos/public/
 
 # original scans and photos of artwork, web copies are made by tools/art.py
 art-original/
+
+# the terrarium world itself. Only its public page and Worker are in the repo
+/terrarium/

@@ -1,0 +1,9 @@
+{
+  "name": "joshgus-terrarium",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8790",
+    "test": "node --no-warnings test.mjs"
+  }
+}

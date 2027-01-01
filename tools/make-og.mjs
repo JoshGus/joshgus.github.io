@@ -52,6 +52,7 @@ const CARDS = [
   { out: 'assets/og/art.png',             words: ['Art'] },
   { out: 'assets/og/color-space.png',     words: ['Color', 'Space'] },
   { out: 'assets/og/privacy.png',         words: ['Privacy'] },
+  { out: 'assets/og/terrarium.png',       words: ['Terrarium'] },
   { out: 'assets/og/games.png',           words: ['Games'] },
   { out: 'assets/og/server.png',          words: ['Game', 'Server'] },
   { out: 'assets/og/art-match.png',       words: ['Art', 'Match'] },

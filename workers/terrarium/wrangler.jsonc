@@ -1,0 +1,27 @@
+{
+  // The terrarium for visitors: one way, view only. See README.md.
+  "name": "joshgus-terrarium",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+
+  // Its only address. Cloudflare creates the DNS record on deploy.
+  "routes": [{ "pattern": "terrarium.joshg.us", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Off on purpose. New Workers log every request unless told not to, and those
+  // logs keep the visitor's address (the cf-connecting-ip header) for days.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+
+  "durable_objects": {
+    "bindings": [{ "name": "WORLD", "class_name": "World" }]
+  },
+  // SQLite-backed, the only kind on the free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }]
+
+  // One secret, SECRET, set by hand. The PC that runs the world has the same one.
+}

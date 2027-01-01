@@ -317,6 +317,19 @@ const BREAKDOWN_SVG = `<svg viewBox="0 0 200 120" style="width:85%;max-width:200
 
 export const CARDS = [
   {
+    id: 'terrarium',
+    type: 'tool',
+    title: 'Terrarium',
+    descShort: 'A stone age world run by open weight AI models. Watch it live.',
+    descFull: 'A stone age world run by open weight AI models. Every person in it makes their own decisions. Watch it live.',
+    href: 'terrarium.html',
+    thumbBg: '#eadbc8',   // blank until there is a sketch for it
+    thumbSvg: '',
+    stack: ['Gemma 4', 'Node', 'Canvas'],
+    ctaFull: 'Watch',
+    ctaShort: 'Watch'
+  },
+  {
     id: 'image-breakdown',
     type: 'game',
     title: 'Image Breakdown',
