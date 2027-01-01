@@ -756,12 +756,7 @@
     }
 
     function captionText(p) {
-      // Prefer species name; fall back to a non-UUID title
-      var name = p.species || p.animal || '';
-      var uuidPat = /^[0-9a-f]{8}[ \-]/i;
-      if (!name && p.title && !uuidPat.test(p.title)) name = p.title;
-      var meta = [p.location, p.season].filter(Boolean).join(' · ');
-      return { name: name, meta: meta };
+      return { name: p.title || '', meta: p.season || '' };
     }
 
     fetch('data/photos-web.json')

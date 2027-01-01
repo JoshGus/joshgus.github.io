@@ -1,0 +1,267 @@
+# What the labelling model may choose from: subject | kind | common name | scientific name | where
+# "kind" is the fallback when it can't tell the species. "where" is home, gulf or both.
+# Add a line for anything new, then run label.py again.
+Birds|Swan|Mute swan|Cygnus olor|both
+Birds|Swan|Black swan|Cygnus atratus|gulf
+Birds|Swan|Trumpeter swan|Cygnus buccinator|home
+Birds|Goose|Canada goose|Branta canadensis|home
+Birds|Goose|Egyptian goose|Alopochen aegyptiaca|gulf
+Birds|Goose|Domestic goose|Anser anser domesticus|both
+Birds|Duck|Mallard|Anas platyrhynchos|both
+Birds|Duck|Wood duck|Aix sponsa|home
+Birds|Duck|Common merganser|Mergus merganser|home
+Birds|Duck|Hooded merganser|Lophodytes cucullatus|home
+Birds|Duck|Common goldeneye|Bucephala clangula|home
+Birds|Duck|Bufflehead|Bucephala albeola|home
+Birds|Duck|Indian spot-billed duck|Anas poecilorhyncha|gulf
+Birds|Duck|Ferruginous duck|Aythya nyroca|gulf
+Birds|Duck|Northern shoveler|Spatula clypeata|gulf
+Birds|Duck|Muscovy duck|Cairina moschata|both
+Birds|Grebe|Little grebe|Tachybaptus ruficollis|gulf
+Birds|Grebe|Pied-billed grebe|Podilymbus podiceps|home
+Birds|Heron|Great blue heron|Ardea herodias|home
+Birds|Heron|Grey heron|Ardea cinerea|gulf
+Birds|Heron|Purple heron|Ardea purpurea|gulf
+Birds|Heron|Green heron|Butorides virescens|home
+Birds|Heron|Striated heron|Butorides striata|gulf
+Birds|Heron|Black-crowned night heron|Nycticorax nycticorax|both
+Birds|Heron|Indian pond heron|Ardeola grayii|gulf
+Birds|Egret|Great egret|Ardea alba|both
+Birds|Egret|Little egret|Egretta garzetta|gulf
+Birds|Egret|Cattle egret|Bubulcus ibis|gulf
+Birds|Egret|Western reef heron|Egretta gularis|gulf
+Birds|Flamingo|Greater flamingo|Phoenicopterus roseus|gulf
+Birds|Shorebird|Black-winged stilt|Himantopus himantopus|gulf
+Birds|Shorebird|Red-wattled lapwing|Vanellus indicus|gulf
+Birds|Shorebird|Killdeer|Charadrius vociferus|home
+Birds|Shorebird|Spotted sandpiper|Actitis macularius|home
+Birds|Shorebird|Common sandpiper|Actitis hypoleucos|gulf
+Birds|Swamphen|Grey-headed swamphen|Porphyrio poliocephalus|gulf
+Birds|Moorhen|Common moorhen|Gallinula chloropus|gulf
+Birds|Cormorant|Great cormorant|Phalacrocorax carbo|gulf
+Birds|Cormorant|Double-crested cormorant|Nannopterum auritum|home
+Birds|Gull|Ring-billed gull|Larus delawarensis|home
+Birds|Gull|Herring gull|Larus argentatus|home
+Birds|Gull|Black-headed gull|Chroicocephalus ridibundus|gulf
+Birds|Hawk|Red-tailed hawk|Buteo jamaicensis|home
+Birds|Hawk|Red-shouldered hawk|Buteo lineatus|home
+Birds|Hawk|Broad-winged hawk|Buteo platypterus|home
+Birds|Hawk|Cooper's hawk|Astur cooperii|home
+Birds|Hawk|Sharp-shinned hawk|Accipiter striatus|home
+Birds|Hawk|Northern harrier|Circus hudsonius|home
+Birds|Falcon|American kestrel|Falco sparverius|home
+Birds|Falcon|Merlin|Falco columbarius|home
+Birds|Falcon|Peregrine falcon|Falco peregrinus|both
+Birds|Falcon|Common kestrel|Falco tinnunculus|gulf
+Birds|Eagle|Bald eagle|Haliaeetus leucocephalus|home
+Birds|Osprey|Osprey|Pandion haliaetus|both
+Birds|Vulture|Turkey vulture|Cathartes aura|home
+Birds|Owl|Barred owl|Strix varia|home
+Birds|Owl|Great horned owl|Bubo virginianus|home
+Birds|Owl|Eastern screech owl|Megascops asio|home
+Birds|Crane|Sandhill crane|Antigone canadensis|home
+Birds|Turkey|Wild turkey|Meleagris gallopavo|home
+Birds|Kingfisher|Belted kingfisher|Megaceryle alcyon|home
+Birds|Woodpecker|Downy woodpecker|Dryobates pubescens|home
+Birds|Woodpecker|Hairy woodpecker|Leuconotopicus villosus|home
+Birds|Woodpecker|Red-bellied woodpecker|Melanerpes carolinus|home
+Birds|Woodpecker|Red-headed woodpecker|Melanerpes erythrocephalus|home
+Birds|Woodpecker|Pileated woodpecker|Dryocopus pileatus|home
+Birds|Woodpecker|Northern flicker|Colaptes auratus|home
+Birds|Cardinal|Northern cardinal|Cardinalis cardinalis|home
+Birds|Robin|American robin|Turdus migratorius|home
+Birds|Jay|Blue jay|Cyanocitta cristata|home
+Birds|Crow|American crow|Corvus brachyrhynchos|home
+Birds|Crow|House crow|Corvus splendens|gulf
+Birds|Oriole|Baltimore oriole|Icterus galbula|home
+Birds|Oriole|Orchard oriole|Icterus spurius|home
+Birds|Blackbird|Red-winged blackbird|Agelaius phoeniceus|home
+Birds|Blackbird|Common grackle|Quiscalus quiscula|home
+Birds|Blackbird|Brown-headed cowbird|Molothrus ater|home
+Birds|Starling|European starling|Sturnus vulgaris|both
+Birds|Myna|Common myna|Acridotheres tristis|gulf
+Birds|Myna|Bank myna|Acridotheres ginginianus|gulf
+Birds|Myna|Indian pied myna|Gracupica contra|gulf
+Birds|Bulbul|Red-vented bulbul|Pycnonotus cafer|gulf
+Birds|Bulbul|White-eared bulbul|Pycnonotus leucotis|gulf
+Birds|Hoopoe|Eurasian hoopoe|Upupa epops|gulf
+Birds|Parakeet|Rose-ringed parakeet|Psittacula krameri|gulf
+Birds|Bee-eater|Asian green bee-eater|Merops orientalis|gulf
+Birds|Sunbird|Purple sunbird|Cinnyris asiaticus|gulf
+Birds|Dove|Mourning dove|Zenaida macroura|home
+Birds|Dove|Eurasian collared dove|Streptopelia decaocto|gulf
+Birds|Dove|Laughing dove|Spilopelia senegalensis|gulf
+Birds|Pigeon|Rock pigeon|Columba livia|both
+Birds|Chickadee|Black-capped chickadee|Poecile atricapillus|home
+Birds|Titmouse|Tufted titmouse|Baeolophus bicolor|home
+Birds|Nuthatch|White-breasted nuthatch|Sitta carolinensis|home
+Birds|Nuthatch|Red-breasted nuthatch|Sitta canadensis|home
+Birds|Waxwing|Cedar waxwing|Bombycilla cedrorum|home
+Birds|Catbird|Gray catbird|Dumetella carolinensis|home
+Birds|Wren|House wren|Troglodytes aedon|home
+Birds|Wren|Carolina wren|Thryothorus ludovicianus|home
+Birds|Finch|American goldfinch|Spinus tristis|home
+Birds|Finch|House finch|Haemorhous mexicanus|home
+Birds|Sparrow|House sparrow|Passer domesticus|both
+Birds|Sparrow|Song sparrow|Melospiza melodia|home
+Birds|Sparrow|Chipping sparrow|Spizella passerina|home
+Birds|Sparrow|White-throated sparrow|Zonotrichia albicollis|home
+Birds|Sparrow|Dark-eyed junco|Junco hyemalis|home
+Birds|Thrush|Hermit thrush|Catharus guttatus|home
+Birds|Thrush|Wood thrush|Hylocichla mustelina|home
+Birds|Thrush|Eastern bluebird|Sialia sialis|home
+Birds|Flycatcher|Eastern phoebe|Sayornis phoebe|home
+Birds|Flycatcher|Eastern kingbird|Tyrannus tyrannus|home
+Birds|Flycatcher|Eastern wood pewee|Contopus virens|home
+Birds|Swallow|Barn swallow|Hirundo rustica|both
+Birds|Swallow|Tree swallow|Tachycineta bicolor|home
+Birds|Swallow|Northern rough-winged swallow|Stelgidopteryx serripennis|home
+Birds|Warbler|Yellow warbler|Setophaga petechia|home
+Birds|Warbler|Yellow-rumped warbler|Setophaga coronata|home
+Birds|Warbler|American redstart|Setophaga ruticilla|home
+Birds|Warbler|Magnolia warbler|Setophaga magnolia|home
+Birds|Vireo|Red-eyed vireo|Vireo olivaceus|home
+Birds|Hummingbird|Ruby-throated hummingbird|Archilochus colubris|home
+Birds|Grosbeak|Rose-breasted grosbeak|Pheucticus ludovicianus|home
+Mammals|Squirrel|Fox squirrel|Sciurus niger|home
+Mammals|Squirrel|Eastern gray squirrel|Sciurus carolinensis|home
+Mammals|Squirrel|American red squirrel|Tamiasciurus hudsonicus|home
+Mammals|Chipmunk|Eastern chipmunk|Tamias striatus|home
+Mammals|Groundhog|Groundhog|Marmota monax|home
+Mammals|Rabbit|Eastern cottontail|Sylvilagus floridanus|home
+Mammals|Raccoon|Raccoon|Procyon lotor|home
+Mammals|Deer|White-tailed deer|Odocoileus virginianus|home
+Mammals|Opossum|Virginia opossum|Didelphis virginiana|home
+Mammals|Muskrat|Muskrat|Ondatra zibethicus|home
+Mammals|Mink|American mink|Neogale vison|home
+Mammals|Beaver|North American beaver|Castor canadensis|home
+Mammals|Fox|Red fox|Vulpes vulpes|both
+Mammals|Gazelle|Arabian gazelle|Gazella arabica|gulf
+Mammals|Gazelle|Sand gazelle|Gazella marica|gulf
+Mammals|Oryx|Arabian oryx|Oryx leucoryx|gulf
+Mammals|Camel|Dromedary camel|Camelus dromedarius|gulf
+Mammals|Goat|Goat|Capra hircus|both
+Mammals|Dolphin|Humpback dolphin|Sousa plumbea|gulf
+Mammals|Dolphin|Bottlenose dolphin|Tursiops aduncus|gulf
+Mammals|Cat|Cat|Felis catus|both
+Mammals|Dog|Dog|Canis lupus familiaris|both
+Insects and spiders|Damselfly|Ebony jewelwing|Calopteryx maculata|home
+Insects and spiders|Damselfly|American rubyspot|Hetaerina americana|home
+Insects and spiders|Damselfly|Bluet damselfly|Enallagma|home
+Insects and spiders|Damselfly|Dancer damselfly|Argia|home
+Insects and spiders|Damselfly|Spreadwing damselfly|Lestes|home
+Insects and spiders|Damselfly|Eastern forktail|Ischnura verticalis|home
+Insects and spiders|Dragonfly|Twelve-spotted skimmer|Libellula pulchella|home
+Insects and spiders|Dragonfly|Widow skimmer|Libellula luctuosa|home
+Insects and spiders|Dragonfly|Common whitetail|Plathemis lydia|home
+Insects and spiders|Dragonfly|Eastern pondhawk|Erythemis simplicicollis|home
+Insects and spiders|Dragonfly|Blue dasher|Pachydiplax longipennis|home
+Insects and spiders|Dragonfly|Meadowhawk|Sympetrum|home
+Insects and spiders|Bee|Western honey bee|Apis mellifera|both
+Insects and spiders|Bee|Common eastern bumble bee|Bombus impatiens|home
+Insects and spiders|Bee|Two-spotted bumble bee|Bombus bimaculatus|home
+Insects and spiders|Bee|Brown-belted bumble bee|Bombus griseocollis|home
+Insects and spiders|Bee|Sweat bee|Agapostemon|home
+Insects and spiders|Bee|Carpenter bee|Xylocopa virginica|home
+Insects and spiders|Wasp|Northern paper wasp|Polistes fuscatus|home
+Insects and spiders|Wasp|European paper wasp|Polistes dominula|home
+Insects and spiders|Wasp|Bald-faced hornet|Dolichovespula maculata|home
+Insects and spiders|Wasp|Yellowjacket|Vespula|home
+Insects and spiders|Wasp|Ichneumon wasp|Ichneumonidae|home
+Insects and spiders|Fly|Hoverfly|Syrphidae|both
+Insects and spiders|Fly|Long-legged fly|Condylostylus|home
+Insects and spiders|Fly|Green bottle fly|Lucilia|both
+Insects and spiders|Fly|Robber fly|Asilidae|home
+Insects and spiders|Fly|Crane fly|Tipulidae|home
+Insects and spiders|Fly|Tachinid fly|Tachinidae|home
+Insects and spiders|Fly|Flesh fly|Sarcophagidae|home
+Insects and spiders|Butterfly|Banded hairstreak|Satyrium calanus|home
+Insects and spiders|Butterfly|Pearl crescent|Phyciodes tharos|home
+Insects and spiders|Butterfly|Comma butterfly|Polygonia comma|home
+Insects and spiders|Butterfly|Question mark butterfly|Polygonia interrogationis|home
+Insects and spiders|Butterfly|Red admiral|Vanessa atalanta|home
+Insects and spiders|Butterfly|Painted lady|Vanessa cardui|both
+Insects and spiders|Butterfly|Monarch|Danaus plexippus|home
+Insects and spiders|Butterfly|Eastern tiger swallowtail|Papilio glaucus|home
+Insects and spiders|Butterfly|Black swallowtail|Papilio polyxenes|home
+Insects and spiders|Butterfly|Cabbage white|Pieris rapae|home
+Insects and spiders|Butterfly|Silver-spotted skipper|Epargyreus clarus|home
+Insects and spiders|Butterfly|Skipper|Hesperiidae|home
+Insects and spiders|Butterfly|Mourning cloak|Nymphalis antiopa|home
+Insects and spiders|Moth|Moth|Noctuidae|both
+Insects and spiders|Moth|Geometer moth|Geometridae|home
+Insects and spiders|Caterpillar|Caterpillar|Lepidoptera larva|home
+Insects and spiders|Beetle|Japanese beetle|Popillia japonica|home
+Insects and spiders|Beetle|Lady beetle|Coccinellidae|both
+Insects and spiders|Beetle|Milkweed beetle|Tetraopes tetrophthalmus|home
+Insects and spiders|Beetle|Soldier beetle|Cantharidae|home
+Insects and spiders|Beetle|Leaf beetle|Chrysomelidae|home
+Insects and spiders|Beetle|Weevil|Curculionidae|home
+Insects and spiders|Beetle|Firefly|Lampyridae|home
+Insects and spiders|Bug|Stink bug|Pentatomidae|home
+Insects and spiders|Bug|Milkweed bug|Oncopeltus fasciatus|home
+Insects and spiders|Bug|Leafhopper|Cicadellidae|home
+Insects and spiders|Bug|Planthopper|Flatidae|home
+Insects and spiders|Bug|Assassin bug|Reduviidae|home
+Insects and spiders|Bug|Leaf-footed bug|Coreidae|home
+Insects and spiders|Bug|Cicada|Cicadidae|home
+Insects and spiders|Bug|Lacewing larva|Chrysopidae|home
+Insects and spiders|Grasshopper|Grasshopper|Acrididae|both
+Insects and spiders|Grasshopper|Katydid|Tettigoniidae|home
+Insects and spiders|Ant|Ant|Formicidae|both
+Insects and spiders|Harvestman|Harvestman|Opiliones|home
+Insects and spiders|Spider|Jumping spider|Salticidae|both
+Insects and spiders|Spider|Orb weaver|Araneidae|both
+Insects and spiders|Spider|Spined micrathena|Micrathena gracilis|home
+Insects and spiders|Spider|Funnel weaver|Agelenidae|home
+Insects and spiders|Spider|Sheet weaver|Linyphiidae|home
+Insects and spiders|Spider|Crab spider|Thomisidae|home
+Insects and spiders|Spider|Wolf spider|Lycosidae|both
+Insects and spiders|Spider|Nursery web spider|Pisaurina mira|home
+Insects and spiders|Spider|Long-jawed orb weaver|Tetragnatha|home
+Water life|Clownfish|Clownfish|Amphiprion ocellaris|both
+Water life|Lionfish|Clearfin lionfish|Pterois radiata|both
+Water life|Lionfish|Red lionfish|Pterois volitans|both
+Water life|Piranha|Red-bellied piranha|Pygocentrus nattereri|both
+Water life|Discus|Discus|Symphysodon aequifasciatus|both
+Water life|Cichlid|Electric blue hap|Sciaenochromis fryeri|both
+Water life|Garden eel|Garden eel|Heteroconger hassi|both
+Water life|Goby|Goby|Gobiidae|both
+Water life|Anemone|Sea anemone|Actiniaria|both
+Water life|Coral|Leather coral|Sarcophyton|both
+Water life|Crab|Hermit crab|Paguroidea|both
+Water life|Crayfish|Crayfish|Cambaridae|home
+Water life|Snail|Snail|Stylommatophora|home
+Water life|Turtle|Painted turtle|Chrysemys picta|home
+Water life|Frog|Green frog|Lithobates clamitans|home
+Plants|Thistle|Creeping thistle|Cirsium arvense|home
+Plants|Fleabane|Fleabane|Erigeron|home
+Plants|Wild carrot|Wild carrot|Daucus carota|home
+Plants|Yarrow|Yarrow|Achillea millefolium|home
+Plants|Rose|Rose|Rosa|both
+Plants|Hibiscus|Hibiscus|Hibiscus rosa-sinensis|both
+Plants|Bee balm|Wild bergamot|Monarda fistulosa|home
+Plants|Periwinkle|Periwinkle|Vinca minor|home
+Plants|Dandelion|Dandelion|Taraxacum officinale|home
+Plants|Redbud|Eastern redbud|Cercis canadensis|home
+Plants|Raspberry|Raspberry|Rubus|home
+Plants|Water lily|Water lily|Nymphaea|both
+Plants|Red ginger|Red ginger|Alpinia purpurata|both
+Plants|Cactus|Cactus|Cactaceae|both
+Plants|Succulent|Echeveria|Echeveria|both
+Plants|Succulent|Succulent|Crassulaceae|both
+Plants|Fig|Fig tree|Ficus|both
+Plants|Moss|Moss|Bryophyta|home
+Plants|Cattail|Cattail|Typha|home
+Plants|Salvia|Salvia|Salvia|home
+Plants|Dock|Dock|Rumex|home
+Plants|Grass|Grass|Poaceae|home
+Water life|Snake|Common watersnake|Nerodia sipedon|home
+Water life|Snake|Common garter snake|Thamnophis sirtalis|home
+Water life|Toad|American toad|Anaxyrus americanus|home
+Water life|Mantis shrimp|Mantis shrimp|Odontodactylus scyllarus|both
+Insects and spiders|Wasp|Great golden digger wasp|Sphex ichneumoneus|home
+Insects and spiders|Fly|Thick-headed fly|Conopidae|home
+Insects and spiders|Spider|Lynx spider|Oxyopidae|home
+Insects and spiders|Caterpillar|Tussock moth caterpillar|Halysidota tessellaris|home
+Birds|Bunting|Indigo bunting|Passerina cyanea|home

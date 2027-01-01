@@ -6,11 +6,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<meta name="description" content="Bird and insect photography, tagged by species, location and season.">
+<meta name="description" content="Bird and insect photography, tagged by species and season.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joshua Gustaveson">
 <meta property="og:title" content="Photography">
-<meta property="og:description" content="Bird and insect photography, tagged by species, location and season.">
+<meta property="og:description" content="Bird and insect photography, tagged by species and season.">
 <meta property="og:url" content="https://joshg.us/gallery.html">
 <meta property="og:image" content="https://joshg.us/assets/og/photography.png">
 <meta property="og:image:width" content="1200">
@@ -35,18 +35,17 @@ body{font-size:17px;line-height:1.6;overflow-x:hidden}
 .colormap-btn:hover{background:var(--accent-ink);color:var(--bg)}
 
 /* controls */
-.controls{position:sticky;top:49px;z-index:30;background:rgba(247,236,225,.92);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
-  padding:14px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.controls{border-bottom:1px solid var(--line);padding:14px clamp(20px,5vw,72px);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .search-wrap{position:relative;flex:1;min-width:180px;max-width:340px}
 .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);
   width:15px;height:15px;color:var(--dimmer);pointer-events:none}
 #search{width:100%;padding:9px 12px 9px 34px;background:var(--surface);
-  border:1px solid var(--line-strong);font-family:var(--body);font-size:.95rem;color:var(--fg);
+  border:1px solid var(--line-strong);font-family:var(--body);font-size:1rem;color:var(--fg);
   outline:none;transition:border-color .2s}
 #search:focus{border-color:var(--accent-ink)}
 #search::placeholder{color:var(--dimmer)}
-.view-toggle{display:flex;gap:1px}
+.view-toggle{display:flex}
 .view-toggle button{font-family:var(--body);font-size:0.83rem;
   padding:9px 16px;border:1px solid var(--line-strong);color:var(--dim);background:var(--surface);
   cursor:pointer;transition:all .2s}
@@ -54,98 +53,89 @@ body{font-size:17px;line-height:1.6;overflow-x:hidden}
 .view-toggle button:last-child{border-radius:0 3px 3px 0}
 .view-toggle button+button{margin-left:-1px}
 .view-toggle button.active,.view-toggle button:hover{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink);z-index:1}
-.filters{display:flex;flex-wrap:wrap;gap:7px}
-@media(max-width:640px){
-  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;padding-bottom:2px}
+.size{display:flex;align-items:center;gap:9px;font-size:.83rem;color:var(--dim)}
+input[type=range].zoom-sl{-webkit-appearance:none;appearance:none;width:110px;height:34px;
+  background:linear-gradient(var(--line-strong),var(--line-strong)) center/100% 3px no-repeat;border:0;padding:0;cursor:pointer}
+input[type=range].zoom-sl::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  border-radius:50%;background:var(--accent-ink);cursor:pointer}
+input[type=range].zoom-sl::-moz-range-thumb{width:18px;height:18px;border:none;
+  border-radius:50%;background:var(--accent-ink);cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:7px;flex-basis:100%;min-width:0}
+.chip{font-family:var(--body);font-size:0.83rem;
+  padding:7px 13px;border:1px solid var(--line-strong);background:transparent;
+  color:var(--dim);cursor:pointer;border-radius:30px;transition:all .2s}
+.chip span{opacity:.65;margin-left:5px}
+.chip:hover,.chip.active{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+
+/* the bar that stays in view */
+.arrange{position:sticky;top:47px;z-index:30;background:rgba(247,236,225,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:9px clamp(20px,5vw,72px);display:flex;gap:8px;align-items:center;font-size:.83rem;color:var(--dim)}
+.sort-select,.sort-dir{font-family:var(--body);font-size:.83rem;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--fg);cursor:pointer;border-radius:3px;height:34px}
+.sort-select{padding:0 10px;min-width:0}
+.sort-dir{width:34px;line-height:1}
+.sort-select:hover,.sort-dir:hover{border-color:var(--accent-ink)}
+#jump{margin-left:8px}
+#jump[hidden]{display:none}
+.count-label{margin-left:auto;white-space:nowrap}
+@media(max-width:680px){
+  .search-wrap{flex-basis:100%;max-width:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    margin:0 calc(-1*clamp(20px,5vw,72px));padding:0 clamp(20px,5vw,72px);flex-basis:calc(100% + 2*clamp(20px,5vw,72px))}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex-shrink:0}
+  .arrange label span{display:none}
+  #jump{margin-left:0}
 }
-.chip{font-family:var(--body);font-size:0.8rem;
-  padding:6px 12px;border:1px solid var(--line-strong);background:transparent;
-  color:var(--dim);cursor:pointer;border-radius:30px;transition:all .2s}
-.chip:hover,.chip.active{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
-.count-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--dimmer);margin-left:auto}
-/* sort controls */
-.sort-wrap{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.sort-select{font-family:var(--body);font-size:0.8rem;
-  padding:6px 10px;border:1px solid var(--line-strong);background:var(--surface);
-  color:var(--dim);cursor:pointer;border-radius:30px;outline:none;
-  appearance:none;-webkit-appearance:none;transition:all .2s}
-.sort-select:focus,.sort-select:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
-.sort-dir{font-family:var(--mono);font-size:.72rem;padding:5px 10px;
-  border:1px solid var(--line-strong);background:var(--surface);color:var(--dim);
-  cursor:pointer;border-radius:30px;line-height:1;transition:all .2s}
-.sort-dir:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
-.sort-dir.asc{transform:scaleY(-1)}
 
-/* gallery wrap */
-.gallery-wrap{padding:clamp(28px,4vw,56px) clamp(20px,5vw,72px) 80px;min-height:50vh}
-
-/* ---- MASONRY VIEW ---- */
-.masonry-grid{position:relative}
-figure.m-item{position:absolute;cursor:pointer;overflow:hidden}
-.m-item .photo-fill{width:100%;display:block;background:var(--surface);position:relative;overflow:hidden;
-  transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.m-item:hover .photo-fill{transform:scale(1.02)}
-.m-item img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;transition:opacity .4s}
-.m-item figcaption{position:absolute;inset:auto 0 0 0;padding:14px;
-  background:linear-gradient(transparent,rgba(20,16,12,.85));
-  transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-.m-item:hover figcaption{transform:none}
-.cap-t{font-family:var(--disp);font-weight:500;font-size:1rem;color:#fbf2e8;letter-spacing:-.01em}
-.cap-m{font-family:var(--body);font-size:0.75rem;color:var(--accent);margin-top:4px}
-
-/* ---- PLATES VIEW ---- */
-
-/* ---- GRID VIEW ---- */
-.grid-gallery{display:grid;gap:clamp(10px,1.5vw,18px)}
-/* zoom slider */
-.zoom-wrap{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.zoom-icon{font-family:var(--mono);font-size:.7rem;color:var(--dimmer);line-height:1;user-select:none}
-input[type=range].zoom-sl{-webkit-appearance:none;appearance:none;width:72px;height:3px;
-  background:var(--line-strong);border-radius:2px;outline:none;cursor:pointer}
-input[type=range].zoom-sl::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;
-  border-radius:50%;background:var(--accent-ink);cursor:pointer}
-input[type=range].zoom-sl::-moz-range-thumb{width:13px;height:13px;border:none;
-  border-radius:50%;background:var(--accent-ink);cursor:pointer}
-figure.g-item{cursor:pointer;position:relative;overflow:hidden}
-.g-item .photo-fill{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-.g-item:hover .photo-fill{transform:scale(1.04)}
-.g-item figcaption{position:absolute;inset:auto 0 0 0;padding:12px;
-  background:linear-gradient(transparent,rgba(20,16,12,.85));
-  transform:translateY(101%);transition:transform .35s}
-.g-item:hover figcaption{transform:none}
-.empty-state{text-align:center;padding:80px 20px;color:var(--dimmer);font-family:var(--body);
-  font-size:.8rem;}
+/* photos */
+.gallery-wrap{padding:clamp(20px,3vw,40px) clamp(20px,5vw,72px) 80px;min-height:60vh}
+.group{margin-bottom:clamp(32px,4vw,52px);scroll-margin-top:118px}
+.group h2{font-family:var(--disp);font-weight:520;font-size:clamp(1.25rem,2vw,1.6rem);letter-spacing:-.02em;
+  line-height:1.2;margin-bottom:14px}
+.group h2 span{font-family:var(--body);font-weight:400;font-size:.86rem;letter-spacing:0;color:var(--dim);margin-left:8px}
+.tiles{position:relative}
+.tiles.grid{display:grid}
+.tile{display:block;position:relative;overflow:hidden;color:inherit}
+.masonry .tile{position:absolute}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.tile:hover img{transform:scale(1.02)}
+.tile:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;font-size:.92rem;line-height:1.3;color:#fbf2e8;
+  background:linear-gradient(transparent,rgba(20,16,12,.8));opacity:0;transition:opacity .25s}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
+.tile .many{position:absolute;top:8px;right:8px;min-width:24px;padding:2px 7px;text-align:center;
+  font-size:.78rem;line-height:1.5;color:#fbf2e8;background:rgba(20,16,12,.68);border-radius:3px}
+.empty-state{text-align:center;padding:80px 20px;color:var(--dim)}
+@media(hover:none){.tile .cap{display:none}}
+@media(prefers-reduced-motion:reduce){.tile img,.tile .cap{transition:none}}
 
 /* ---- LIGHTBOX ---- */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,16,12,.96);display:none;
   align-items:center;justify-content:center;padding:20px}
 .lightbox.open{display:flex}
-.lb-inner{display:grid;grid-template-columns:1fr 320px;max-width:1200px;width:100%;
-  max-height:90vh;gap:0;background:var(--surface);overflow:hidden;position:relative}
-.lb-img-wrap{position:relative;background:#111;min-height:300px;display:flex;align-items:center;justify-content:center}
-#lb-img{max-width:100%;max-height:90vh;width:100%;height:100%;object-fit:contain;display:block}
+.lb-inner{display:grid;grid-template-columns:1fr 320px;max-width:1400px;width:100%;
+  height:90vh;gap:0;background:var(--surface);overflow:hidden;position:relative}
+.lb-left{display:flex;flex-direction:column;min-width:0;min-height:0;background:#111}
+.lb-img-wrap{position:relative;flex:1;min-height:300px;display:flex;align-items:center;justify-content:center}
+#lb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+/* the rest of the stack */
+.lb-strip{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.lb-strip[hidden]{display:none}
+.lb-strip button{flex:none;height:58px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.6}
+.lb-strip button:hover{opacity:1}
+.lb-strip button[aria-current=true]{border-color:#fbf2e8;opacity:1}
+.lb-strip img{height:100%;width:auto;display:block}
 .lb-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .lb-info{padding:clamp(20px,3vw,36px);overflow-y:auto;border-left:1px solid var(--line);
   display:flex;flex-direction:column;gap:18px}
 .lb-title{font-family:var(--disp);font-weight:520;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em;line-height:1.1}
-.lb-meta{font-family:var(--body);font-size:0.86rem;color:var(--dim);line-height:2}
 .lb-colors{display:flex;gap:6px}
 .swatch{width:28px;height:28px;border-radius:3px;border:1px solid var(--line)}
 .lb-tags{display:flex;flex-wrap:wrap;gap:6px}
 .lb-tags span{font-family:var(--body);font-size:0.78rem;
   border:1px solid var(--line-strong);padding:4px 10px;border-radius:30px;color:var(--dim)}
-.lb-tags span em{font-style:normal;color:var(--accent-ink);margin-left:5px}
-.tags-label-row{display:flex;align-items:center;justify-content:space-between}
-.tags-toggle{font-family:var(--body);font-size:0.72rem;
-  color:var(--accent-ink);background:none;border:none;cursor:pointer;padding:0;display:none}
-.tags-toggle:hover{text-decoration:underline}
-@media(max-width:720px){
-  .tags-toggle{display:block}
-  .lb-tags.collapsed span:nth-child(n+4){display:none}
-}
 /* Extra-large view: opens with the whole photo in view, then zooms */
 .lb-xl,#xl button,#xl-note{font-family:var(--body);font-size:.8rem;background:rgba(253,245,234,.92);
   color:#1d1712;border:1px solid rgba(29,23,18,.3)}
@@ -173,35 +163,13 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
 #xl-note{position:absolute;left:16px;top:16px;padding:9px 14px}
 #xl-note:empty{display:none}
 @media(prefers-reduced-motion:reduce){#xl.ease img{transition:none}}
-/* Metadata sidebar sections */
+/* Details beside the photo */
 .lb-section{border-top:1px solid var(--line);padding-top:16px}
-.lb-section-label{font-family:var(--body);font-size:0.72rem;
-  color:var(--dimmer);margin-bottom:10px}
-/* Animal / subject */
-.lb-animal-type{display:inline-block;font-family:var(--body);font-size:0.75rem;
-  padding:3px 10px;border:1px solid var(--line-strong);color:var(--dim);
-  border-radius:30px;margin-bottom:10px}
-.lb-animal-type.is-bird{color:var(--accent-ink);border-color:var(--accent-ink);background:rgba(204,247,63,.08)}
-/* Bird ID */
-.lb-common-name{font-family:var(--disp);font-weight:520;font-size:1.15rem;letter-spacing:-.015em;
-  line-height:1.1;font-variation-settings:"opsz" 24}
-.lb-scientific-name{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;color:var(--dim);
-  font-style:italic;margin-top:4px}
-.lb-confidence-row{display:flex;align-items:center;gap:10px;margin-top:10px}
-.lb-confidence-pct{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
-  color:var(--accent-ink);min-width:36px}
-.lb-confidence-bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-.lb-confidence-fill{height:100%;background:var(--accent-ink);border-radius:2px;transition:width .5s ease}
-.lb-field-marks{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.lb-field-mark{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;padding:3px 9px;
-  background:rgba(204,247,63,.08);border:1px solid rgba(204,247,63,.3);color:var(--accent-ink);border-radius:2px}
-.lb-bird-sub{font-family:var(--body);font-size:0.8rem;
-  color:var(--dim);margin-top:8px}
-/* Details grid */
-.lb-details{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-family:var(--mono);
-  font-size:.62rem;letter-spacing:.06em}
-.lb-detail-key{color:var(--dimmer);white-space:nowrap}
-.lb-detail-val{color:var(--fg)}
+.lb-section-label{font-size:.78rem;color:var(--dim);margin-bottom:8px}
+.lb-sci{font-style:italic;font-size:.92rem;color:var(--dim);margin-top:3px}
+.lb-sure{font-size:.83rem;color:var(--dim);margin-top:8px}
+.lb-details{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:.88rem;line-height:1.5}
+.lb-detail-key{color:var(--dim)}
 .lb-close{position:absolute;top:16px;right:16px;z-index:10;width:36px;height:36px;
   border:none;background:var(--surface);border:1px solid var(--line-strong);
   font-size:1.1rem;cursor:pointer;color:var(--fg);display:flex;align-items:center;justify-content:center;
@@ -215,8 +183,10 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
 .lb-prev{left:12px}
 .lb-next{right:12px}
 @media(max-width:720px){
-  .lb-inner{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-height:95vh}
-  .lb-info{border-left:none;border-top:1px solid var(--line);max-height:200px}
+  .lightbox{padding:0}
+  .lb-inner{display:block;height:100%;max-height:none;overflow-y:auto}
+  .lb-img-wrap{height:62vh;height:62dvh;flex:none}
+  .lb-info{border-left:none;overflow:visible}
 }
 </style>
 </head>
@@ -245,96 +215,66 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
 
 <div class="controls">
   <div class="search-wrap">
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/>
     </svg>
-    <input type="text" id="search" placeholder="Search species, season, location&hellip;" autocomplete="off">
+    <input type="search" id="search" placeholder="Search" aria-label="Search photos" autocomplete="off">
   </div>
   <div class="view-toggle">
-    <button data-view="masonry" class="active">Masonry</button>
-    <button data-view="grid">Grid</button>
+    <button data-view="masonry" class="active" aria-pressed="true">Masonry</button>
+    <button data-view="grid" aria-pressed="false">Grid</button>
   </div>
-  <div class="sort-wrap">
-    <select id="sort-key" class="sort-select" aria-label="Sort by">
-      <option value="date_taken">Date</option>
-      <option value="title">Title</option>
+  <label class="size">Size <input type="range" id="zoom-sl" class="zoom-sl"></label>
+  <div class="filters" id="filters"></div>
+</div>
+
+<div class="arrange">
+  <label><span>Arrange by </span><select id="sort-key" class="sort-select" aria-label="Arrange by">
+    <option value="month">Month</option>
+    <option value="subject">Subject</option>
+    <option value="title">Title</option>
+    <optgroup label="Color">
       <option value="red">Red</option>
       <option value="green">Green</option>
       <option value="blue">Blue</option>
       <option value="brightness">Brightness</option>
-    </select>
-    <button id="sort-dir" class="sort-dir" title="Toggle order">↓</button>
-  </div>
-  <div class="zoom-wrap">
-    <span class="zoom-icon">⊞</span>
-    <input type="range" id="zoom-sl" class="zoom-sl" min="120" max="500" step="20" value="220">
-    <span class="zoom-icon">⊟</span>
-  </div>
-  <div class="filters" id="filters"></div>
-  <span class="count-label" id="count-label"></span>
+    </optgroup>
+  </select></label>
+  <button id="sort-dir" class="sort-dir" aria-label="Reverse the order" title="Reverse the order">&darr;</button>
+  <select id="jump" class="sort-select" aria-label="Jump to"></select>
+  <span class="count-label" id="count-label" role="status"></span>
 </div>
 
-<div class="gallery-wrap">
-  <div id="gallery-main"></div>
-</div>
+<div class="gallery-wrap" id="gallery-main"></div>
 
 <!-- Lightbox -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
   <button class="lb-close" id="lb-close" aria-label="Close">&times;</button>
   <div class="lb-inner">
-    <div class="lb-img-wrap">
-      <div class="lb-placeholder" id="lb-placeholder"></div>
-      <img id="lb-img" src="" alt="">
-      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&larr;</button>
-      <button class="lb-nav lb-next" id="lb-next" aria-label="Next">&rarr;</button>
-      <button class="lb-xl" id="lb-xl" hidden>View extra large</button>
+    <div class="lb-left">
+      <div class="lb-img-wrap">
+        <img id="lb-img" alt="">
+        <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&larr;</button>
+        <button class="lb-nav lb-next" id="lb-next" aria-label="Next">&rarr;</button>
+        <button class="lb-xl" id="lb-xl" hidden>View extra large</button>
+      </div>
+      <div class="lb-strip" id="lb-strip"></div>
     </div>
     <div class="lb-info">
-      <!-- Photo title -->
-      <div class="lb-title" id="lb-title"></div>
-
-      <!-- Animal / subject identification -->
-      <div class="lb-section" id="lb-subject-section">
-        <div class="lb-section-label">Subject</div>
-        <div id="lb-animal-type" class="lb-animal-type"></div>
-        <!-- Bird-specific fields (hidden when not a bird) -->
-        <div id="lb-bird-detail">
-          <div class="lb-common-name" id="lb-common-name"></div>
-          <div class="lb-scientific-name" id="lb-scientific-name"></div>
-          <div class="lb-confidence-row" id="lb-confidence-row">
-            <span class="lb-confidence-pct" id="lb-confidence-pct"></span>
-            <div class="lb-confidence-bar"><div class="lb-confidence-fill" id="lb-confidence-fill" style="width:0"></div></div>
-          </div>
-          <div class="lb-field-marks" id="lb-field-marks"></div>
-          <div class="lb-bird-sub" id="lb-bird-sub"></div>
-        </div>
+      <div>
+        <h2 class="lb-title" id="lb-title"></h2>
+        <div class="lb-sci" id="lb-sci"></div>
+        <div class="lb-sure" id="lb-sure"></div>
       </div>
-
-      <!-- Photo details -->
-      <div class="lb-section">
-        <div class="lb-section-label">Details</div>
-        <div class="lb-details" id="lb-details"></div>
-      </div>
-
-      <!-- Camera / EXIF -->
-      <div class="lb-section" id="lb-camera-section">
-        <div class="lb-section-label">Camera</div>
-        <div class="lb-details" id="lb-camera-details"></div>
-      </div>
-
-      <!-- Dominant colors -->
+      <div class="lb-section" id="lb-details"></div>
+      <div class="lb-section" id="lb-camera"></div>
       <div class="lb-section">
         <div class="lb-section-label">Colors</div>
         <div class="lb-colors" id="lb-colors"></div>
       </div>
-
-      <!-- CLIP tags with confidence -->
-      <div class="lb-section">
-        <div class="tags-label-row">
-          <div class="lb-section-label">Tags</div>
-          <button class="tags-toggle" id="tags-toggle">show all</button>
-        </div>
-        <div class="lb-tags collapsed" id="lb-tags"></div>
+      <div class="lb-section" id="lb-tags-section">
+        <div class="lb-section-label">Tags</div>
+        <div class="lb-tags" id="lb-tags"></div>
       </div>
     </div>
   </div>
@@ -352,382 +292,337 @@ figure.g-item{cursor:pointer;position:relative;overflow:hidden}
 </dialog>
 
 <script>
-// Placeholder: colored box using dominant color.
-// fixedHeight: CSS string like '220px' — forces that height (for plates/grid).
-// Without fixedHeight, uses the stored ratio for a natural-aspect container.
-function placeholderEl(photo, fixedHeight) {
-  const d = document.createElement('div');
-  d.className = 'photo-fill';
-  d.style.background = (photo.dominant_colors && photo.dominant_colors[0]) || '#e8d7c4';
-  d.style.position = 'relative';
-  d.style.overflow = 'hidden';
-  if (fixedHeight) {
-    d.style.height = fixedHeight;
-  } else {
-    // Natural aspect ratio via padding-top trick (ratio = width/height)
-    const ratio = photo.ratio || (photo.aspect === 'portrait' ? 0.75 : photo.aspect === 'square' ? 1.0 : 1.5);
-    d.style.height = '0';
-    d.style.paddingTop = (100 / ratio).toFixed(2) + '%';
-  }
-  if (photo.id) {
-    const img = document.createElement('img');
-    img.loading = 'lazy';
-    PHOTOS.tile(img, photo.id, 800, '(max-width: 680px) 90vw, 260px');
-    img.alt = photo.title;
-    img.style.position = 'absolute';
-    img.style.inset = '0';
-    img.style.width = '100%';
-    img.style.height = '100%';
-    img.style.objectFit = 'cover';
-    img.style.opacity = '0';
-    img.style.transition = 'opacity .5s';
-    img.onload = () => { img.style.opacity = '1'; };
-    d.appendChild(img);
-  }
-  return d;
-}
+const $ = id => document.getElementById(id);
+const SUBJECTS = ['Birds', 'Mammals', 'Insects and spiders', 'Water life', 'Plants', 'Landscapes', 'City', 'Other'];
+const phone = matchMedia('(max-width: 680px)').matches;
+const slider = $('zoom-sl');
+[slider.min, slider.max, slider.step, slider.value] = phone ? [90, 350, 10, 150] : [120, 500, 20, 240];
 
-// ============================================================
-// State
-// ============================================================
-let allPhotos = [];
-let filteredPhotos = [];
-let currentView = 'masonry';
-let activeFilter = null;
-let lbIndex = 0;
+let photos = [];
+let tiles = [];        // what's on the page, in order. Each is a stack: [the one on top, ...the rest]
+let layout = 'masonry';
+let filter = '';
+let reversed = false;
+let open = null;       // { tile, photo } while a photo is open
 
-// ============================================================
-// Load
-// ============================================================
+const make = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text != null) el.textContent = text;
+  return el;
+};
+const shortId = p => p.id.replace('portfolio/', '');
+const photoHash = p => '#' + encodeURIComponent(shortId(p));
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
 async function loadPhotos() {
   try {
     const [r] = await Promise.all([fetch('data/photos-web.json'), PHOTOS.ready]);
-    allPhotos = await r.json();
-  } catch(e) {
-    console.warn('Could not load data/photos.json', e);
-    document.getElementById('gallery-main').innerHTML =
-      '<div class="empty-state">Run a local server (Live Server) to load photos.json<br>Or add photos via process.py and push to GitHub</div>';
+    photos = await r.json();
+  } catch (e) {
+    console.warn('Could not load the photos', e);
+    $('gallery-main').replaceChildren(make('div', 'empty-state', 'The photos didn\u2019t load. Try refreshing.'));
     return;
   }
+  for (const p of photos) {
+    p.subject = p.subject || 'Other';
+    p.words = [p.title, p.species, p.scientific_name, p.subject, p.season, monthName(p), p.camera, ...(p.tags || [])].join(' ').toLowerCase();
+  }
   buildFilters();
-  applyFilters();
+  show();
   openFromHash();
 }
 
 // ============================================================
-// Filters
+// Choosing and ordering
 // ============================================================
+function monthName(p) {
+  if (!p.date_taken) return 'No date';
+  const [y, m] = p.date_taken.split('-');
+  return new Date(y, m - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
 function buildFilters() {
-  const seasons = [...new Set(allPhotos.map(p => p.season).filter(Boolean))];
-  const container = document.getElementById('filters');
-  container.innerHTML = '';
-  seasons.sort().forEach(s => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.textContent = s;
-    b.dataset.filter = s;
-    b.addEventListener('click', () => {
-      if (activeFilter === s) { activeFilter = null; b.classList.remove('active'); }
-      else {
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        activeFilter = s; b.classList.add('active');
-      }
-      applyFilters();
-    });
-    container.appendChild(b);
-  });
-}
-
-// ============================================================
-// Sorting
-// ============================================================
-let sortKey = 'date_taken';
-let sortDir = 'desc';
-let colMinWidth = 220;
-
-function parseDominant(hex) {
-  if (!hex || hex.length !== 7) return {r:0,g:0,b:0,total:1};
-  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-  return {r, g, b, total: r + g + b + 1};
-}
-
-function getSortVal(photo, key) {
-  const c = photo.dominant_colors && photo.dominant_colors[0];
-  const {r,g,b,total} = parseDominant(c);
-  switch (key) {
-    case 'date_taken': return photo.date_taken ? new Date(photo.date_taken).getTime() : 0;
-    case 'title':      return (photo.title || '').toLowerCase();
-    case 'red':        return r / total;          // dominance ratio, not raw intensity
-    case 'green':      return g / total;
-    case 'blue':       return b / total;
-    case 'brightness': return (0.299*r + 0.587*g + 0.114*b) / 255;
-    default: return 0;
+  const count = test => stack(photos.filter(test)).length;
+  const options = [['', 'All', () => true]];
+  if (photos.some(p => p.favorite)) options.push(['favorite', 'Favorites', p => p.favorite]);
+  for (const s of SUBJECTS) options.push([s, s, p => p.subject === s]);
+  for (const [value, label, test] of options) {
+    const n = count(test);
+    if (!n) continue;
+    const b = make('button', 'chip', label);
+    b.append(make('span', '', n));
+    b.onclick = () => { filter = value; mark(); show(); };
+    b.dataset.value = value;
+    $('filters').append(b);
   }
-}
-
-function sortPhotos(arr) {
-  return [...arr].sort((a, b) => {
-    const av = getSortVal(a, sortKey), bv = getSortVal(b, sortKey);
-    const cmp = typeof av === 'string' ? av.localeCompare(bv) : (av - bv);
-    return sortDir === 'asc' ? cmp : -cmp;
+  const mark = () => document.querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.value === filter);
+    c.setAttribute('aria-pressed', c.dataset.value === filter);
   });
+  mark();
 }
 
-document.getElementById('sort-key').addEventListener('change', e => { sortKey = e.target.value; applyFilters(); });
-document.getElementById('sort-dir').addEventListener('click', () => {
-  sortDir = sortDir === 'desc' ? 'asc' : 'desc';
-  document.getElementById('sort-dir').classList.toggle('asc', sortDir === 'asc');
-  applyFilters();
-});
-document.getElementById('zoom-sl').addEventListener('input', e => {
-  colMinWidth = parseInt(e.target.value);
-  renderView();
-});
-let _resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(_resizeTimer);
-  _resizeTimer = setTimeout(renderView, 120);
-});
-
-function applyFilters() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  filteredPhotos = allPhotos.filter(p => {
-    const matchFilter = !activeFilter || p.season === activeFilter;
-    if (!matchFilter) return false;
-    if (!q) return true;
-    const haystack = [p.title, p.species, p.category, p.location, p.season, ...(p.tags||[])].join(' ').toLowerCase();
-    return q.split(' ').every(word => haystack.includes(word));
-  });
-  filteredPhotos = sortPhotos(filteredPhotos);
-  document.getElementById('count-label').textContent = filteredPhotos.length + ' photo' + (filteredPhotos.length !== 1 ? 's' : '');
-  renderView();
-}
-
-// ============================================================
-// Render
-// ============================================================
-function renderView() {
-  const main = document.getElementById('gallery-main');
-  if (filteredPhotos.length === 0) {
-    main.innerHTML = '<div class="empty-state">No photos match your search</div>';
-    return;
+// Shots from one burst become one tile, with the best one on top
+function stack(list) {
+  const stacks = new Map();
+  for (const p of list) {
+    const key = p.stack || p.id;
+    if (!stacks.has(key)) stacks.set(key, []);
+    stacks.get(key).push(p);
   }
-  if (currentView === 'masonry') renderMasonry(main);
-  else renderGrid(main);
-}
-
-function makeCaption(photo) {
-  const fig = document.createElement('figcaption');
-  fig.innerHTML = '<div class="cap-t">' + photo.title + '</div>' +
-    '<div class="cap-m">' + [photo.location, photo.season].filter(Boolean).join(' &middot; ') + '</div>';
-  return fig;
-}
-
-function attachClick(el, index) {
-  el.addEventListener('click', () => openLightbox(index));
-}
-
-function renderMasonry(main) {
-  const wrap = document.createElement('div');
-  wrap.className = 'masonry-grid';
-  filteredPhotos.forEach((photo, i) => {
-    const ratio = photo.ratio || (photo.aspect === 'portrait' ? 0.75 : photo.aspect === 'square' ? 1.0 : 1.5);
-    const fig = document.createElement('figure');
-    fig.className = 'm-item';
-    fig.dataset.ratio = ratio;
-    fig.appendChild(placeholderEl(photo));
-    fig.appendChild(makeCaption(photo));
-    attachClick(fig, i);
-    wrap.appendChild(fig);
+  return [...stacks].map(([key, all]) => {
+    all.sort((a, b) => (a.date_taken || '').localeCompare(b.date_taken || ''));
+    return { top: all.find(p => p.id === key) || all[0], all };
   });
-  main.innerHTML = '';
-  main.appendChild(wrap);
-  layoutMasonry(wrap);
 }
 
-function layoutMasonry(wrap) {
-  const W = wrap.parentElement ? wrap.parentElement.clientWidth : 900;
-  const GAP = 16;
-  const ncols = Math.max(1, Math.floor((W + GAP) / (colMinWidth + GAP)));
-  const colW = Math.floor((W - (ncols - 1) * GAP) / ncols);
-  const heights = new Array(ncols).fill(0);
-  Array.from(wrap.children).forEach(item => {
-    const col = heights.indexOf(Math.min(...heights));
-    const ratio = parseFloat(item.dataset.ratio) || 1.5;
-    const itemH = Math.round(colW / ratio);
-    item.style.left  = (col * (colW + GAP)) + 'px';
-    item.style.top   = heights[col] + 'px';
-    item.style.width = colW + 'px';
-    heights[col] += itemH + GAP;
-  });
-  wrap.style.height = (Math.max(...heights) - GAP) + 'px';
+function colorValue(p, key) {
+  const hex = (p.dominant_colors || [])[0] || '#000000';
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  if (key === 'brightness') return .299 * r + .587 * g + .114 * b;
+  return { red: r, green: g, blue: b }[key] / (r + g + b + 1);      // how much of the color it is, not how bright
 }
 
-function renderGrid(main) {
-  const grid = document.createElement('div');
-  grid.className = 'grid-gallery';
-  grid.style.gridTemplateColumns = 'repeat(auto-fill,minmax(' + colMinWidth + 'px,1fr))';
-  filteredPhotos.forEach((photo, i) => {
-    const fig = document.createElement('figure');
-    fig.className = 'g-item';
-    const fill = placeholderEl(photo, Math.round(colMinWidth * 1.1) + 'px');
-    fig.appendChild(fill);
-    fig.appendChild(makeCaption(photo));
-    attachClick(fig, i);
-    grid.appendChild(fig);
-  });
-  main.innerHTML = '';
-  main.appendChild(grid);
+const newestFirst = (a, b) => (b.top.date_taken || '').localeCompare(a.top.date_taken || '');
+const ORDER = {
+  month: newestFirst,
+  subject: (a, b) => SUBJECTS.indexOf(a.top.subject) - SUBJECTS.indexOf(b.top.subject)
+    || (a.top.title || '').localeCompare(b.top.title || '') || newestFirst(a, b),
+  title: (a, b) => (a.top.title || '').localeCompare(b.top.title || '') || newestFirst(a, b),
+};
+for (const c of ['red', 'green', 'blue', 'brightness']) ORDER[c] = (a, b) => colorValue(b.top, c) - colorValue(a.top, c);
+const GROUP = { month: monthName, subject: p => p.subject };
+
+function show() {
+  const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const key = $('sort-key').value;
+  const found = photos.filter(p => (!filter || (filter === 'favorite' ? p.favorite : p.subject === filter))
+    && words.every(w => p.words.includes(w)));
+  tiles = stack(found).sort(ORDER[key]);
+  if (reversed) tiles.reverse();
+  if (key === 'month') tiles = [...tiles.filter(t => t.top.date_taken), ...tiles.filter(t => !t.top.date_taken)];
+  $('count-label').textContent = plural(found.length, 'photo');
+  draw(key);
 }
 
 // ============================================================
-// Lightbox
+// Drawing
 // ============================================================
-function openLightbox(index) {
-  lbIndex = index;
-  updateLightbox();
-  document.getElementById('lightbox').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-  history.replaceState(null, '', location.pathname + location.search);
-}
-
-// The open photo is kept in the address, so the homepage (or anyone) can link to it
-const photoHash = p => '#' + encodeURIComponent(p.id.replace('portfolio/', ''));
-function openFromHash() {
-  if (location.hash.length < 2) return;
-  const i = filteredPhotos.findIndex(p => p.id && photoHash(p) === location.hash);
-  if (i >= 0) openLightbox(i);
-}
-window.addEventListener('hashchange', openFromHash);
-
-function updateLightbox() {
-  const photo = filteredPhotos[lbIndex];
-  if (photo.id) history.replaceState(null, '', photoHash(photo));
-
-  // Title
-  document.getElementById('lb-title').textContent = photo.title;
-
-  // Subject section
-  const isBird    = photo.category === 'birds';
-  const hasAnimal = photo.animal || photo.species;
-  const subjectEl = document.getElementById('lb-subject-section');
-  subjectEl.style.display = hasAnimal ? '' : 'none';
-
-  if (hasAnimal) {
-    const typeEl = document.getElementById('lb-animal-type');
-    typeEl.textContent = photo.category || 'wildlife';
-    typeEl.className = 'lb-animal-type' + (isBird ? ' is-bird' : '');
-
-    // Species name (common) — for all wildlife
-    document.getElementById('lb-common-name').textContent = photo.species || photo.animal || '';
-
-    // Scientific name — birds only
-    document.getElementById('lb-scientific-name').textContent = isBird ? (photo.scientific_name || '') : '';
-
-    // Confidence — show for any wildlife with a species ID
-    const conf = photo.species_confidence || photo.bird_confidence || 0;
-    const showConf = conf > 0 && (photo.species || photo.animal);
-    const confRow = document.getElementById('lb-confidence-row');
-    confRow.style.display = showConf ? '' : 'none';
-    document.getElementById('lb-confidence-pct').textContent  = conf + '%';
-    document.getElementById('lb-confidence-fill').style.width = conf + '%';
-
-    // Field marks + age/sex/behavior — birds only
-    const birdDetailEl = document.getElementById('lb-bird-detail');
-    if (isBird && (photo.field_marks?.length || photo.age_sex)) {
-      birdDetailEl.style.display = '';
-      document.getElementById('lb-field-marks').innerHTML =
-        (photo.field_marks || []).map(m => '<span class="lb-field-mark">' + m + '</span>').join('');
-      const sub = [photo.age_sex, photo.behavior].filter(s => s && s !== 'unknown').join(' · ');
-      document.getElementById('lb-bird-sub').textContent = sub;
-    } else {
-      birdDetailEl.style.display = 'none';
+function draw(key) {
+  const main = $('gallery-main');
+  main.replaceChildren();
+  const jump = $('jump');
+  jump.replaceChildren(new Option('Jump to', ''));
+  const groups = new Map();
+  for (const t of tiles) {
+    const name = GROUP[key] ? GROUP[key](t.top) : '';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(t);
+  }
+  let n = 0;
+  for (const [name, list] of groups) {
+    const section = make('section', 'group');
+    if (name) {
+      const h = make('h2', '', name);
+      h.append(make('span', '', plural(list.reduce((sum, t) => sum + t.all.length, 0), 'photo')));
+      section.append(h);
+      section.id = 'group-' + n;
+      jump.add(new Option(name, section.id));
+      n++;
     }
+    const wrap = make('div', 'tiles ' + layout);
+    list.forEach(t => wrap.append(tileEl(t)));
+    section.append(wrap);
+    main.append(section);
   }
+  jump.hidden = n < 2;
+  if (!tiles.length) main.append(make('div', 'empty-state', 'No photos match'));
+  arrange();
+}
 
-  // Details grid
-  const rows = [
-    ['Location', photo.location],
-    ['Season',   photo.season],
-    ['Type',     photo.category],
-  ].filter(([, v]) => v);
-  document.getElementById('lb-details').innerHTML = rows
-    .map(([k, v]) => `<span class="lb-detail-key">${k}</span><span class="lb-detail-val">${v}</span>`)
-    .join('');
-
-  // Camera EXIF
-  const exifRows = [
-    ['Camera',   photo.camera],
-    ['Lens',     photo.lens],
-    ['Shutter',  photo.shutter],
-    ['Aperture', photo.aperture],
-    ['ISO',      photo.iso],
-    ['Focal',    photo.focal_length],
-  ].filter(([, v]) => v);
-  const cameraSec = document.getElementById('lb-camera-section');
-  cameraSec.style.display = exifRows.length ? '' : 'none';
-  document.getElementById('lb-camera-details').innerHTML = exifRows
-    .map(([k, v]) => `<span class="lb-detail-key">${k}</span><span class="lb-detail-val">${v}</span>`)
-    .join('');
-
-  // Colors
-  const colors = document.getElementById('lb-colors');
-  colors.innerHTML = '';
-  (photo.dominant_colors || []).forEach(c => {
-    const s = document.createElement('div');
-    s.className = 'swatch';
-    s.style.background = c;
-    s.title = c;
-    colors.appendChild(s);
+function tileEl(t) {
+  const p = t.top;
+  const a = make('a', 'tile');
+  a.href = photoHash(p);
+  a.style.background = (p.dominant_colors || [])[0] || '#e8d7c4';
+  a.dataset.ratio = p.ratio || 1.5;
+  const img = make('img');
+  img.loading = 'lazy';
+  img.alt = p.title || '';
+  a.append(img, make('span', 'cap', p.title || ''));
+  if (t.all.length > 1) {
+    const many = make('span', 'many', t.all.length);
+    many.title = plural(t.all.length, 'photo');
+    a.append(many);
+  }
+  a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;      // let the browser open a new tab
+    e.preventDefault();
+    openPhoto(t, p);
   });
+  a.fill = size => PHOTOS.tile(img, p.id, 800, size);
+  return a;
+}
 
-  // Reset tags collapsed state on each photo
-  document.getElementById('lb-tags').classList.add('collapsed');
-  document.getElementById('tags-toggle').textContent = 'show all';
-
-  // Tags with score percentages
-  const tags = document.getElementById('lb-tags');
-  tags.innerHTML = (photo.tags || []).map((t, i) => {
-    const pct = photo.tag_scores && photo.tag_scores[i] != null
-      ? '<em>' + Math.round(photo.tag_scores[i]) + '%</em>' : '';
-    return '<span>' + t + pct + '</span>';
-  }).join('');
-
-  // Image
-  const img = document.getElementById('lb-img');
-  const ph  = document.getElementById('lb-placeholder');
-  ph.style.background = (photo.dominant_colors && photo.dominant_colors[0]) || '#e8d7c4';
-  if (photo.id) {
-    img.style.opacity = '0';
-    img.src = PHOTOS.url(photo.id, 1600);
-    img.alt = photo.title;
-    img.onload = () => { img.style.opacity = '1'; ph.style.display = 'none'; };
-    img.style.display = 'block';
-  } else {
-    img.style.display = 'none';
+// Put the tiles in columns. Runs again when the size or the window changes.
+function arrange() {
+  const room = $('gallery-main').clientWidth - 2 * parseFloat(getComputedStyle($('gallery-main')).paddingLeft);
+  const gap = phone ? 8 : 14;
+  const columns = Math.max(1, Math.floor((room + gap) / (+slider.value + gap)));
+  const width = (room - (columns - 1) * gap) / columns;
+  const size = Math.ceil(width) + 'px';
+  for (const wrap of document.querySelectorAll('.tiles')) {
+    const ends = new Array(columns).fill(0);
+    if (layout === 'grid') Object.assign(wrap.style, { gridTemplateColumns: `repeat(${columns},1fr)`, gap: gap + 'px' });
+    for (const a of wrap.children) {
+      if (a.size !== size) { a.size = size; a.fill(size); }
+      if (layout === 'grid') { a.style.aspectRatio = 1; continue; }
+      const c = ends.indexOf(Math.min(...ends)), h = width / a.dataset.ratio;
+      Object.assign(a.style, { left: c * (width + gap) + 'px', top: ends[c] + 'px', width: width + 'px', height: h + 'px' });
+      ends[c] += h + gap;
+    }
+    if (layout === 'masonry') wrap.style.height = Math.max(...ends) - gap + 'px';
   }
-  const xlBtn = document.getElementById('lb-xl');
+}
+
+$('search').addEventListener('input', show);
+$('sort-key').addEventListener('change', show);
+$('sort-dir').addEventListener('click', () => {
+  reversed = !reversed;
+  $('sort-dir').textContent = reversed ? '\u2191' : '\u2193';
+  show();
+});
+$('jump').addEventListener('change', e => {
+  const section = $(e.target.value);
+  e.target.value = '';
+  if (section) section.scrollIntoView();
+});
+slider.addEventListener('input', arrange);
+let lastWidth = innerWidth, resizing;
+addEventListener('resize', () => {
+  if (innerWidth === lastWidth) return;                    // phones do this when the address bar hides
+  lastWidth = innerWidth;
+  clearTimeout(resizing);
+  resizing = setTimeout(arrange, 120);
+});
+document.querySelectorAll('.view-toggle button').forEach(btn => btn.addEventListener('click', () => {
+  layout = btn.dataset.view;
+  document.querySelectorAll('.view-toggle button').forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-pressed', b === btn);
+  });
+  draw($('sort-key').value);
+}));
+
+// ============================================================
+// One photo, opened
+// ============================================================
+let cameFrom = null;
+function openPhoto(tile, photo) {
+  if (!open) cameFrom = document.activeElement;
+  const sameTile = open && open.tile === tile;
+  open = { tile, photo };
+  history.replaceState(null, '', photoHash(photo));        // so this photo can be linked to
+  $('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  const strip = $('lb-strip');
+  strip.hidden = tile.all.length < 2;
+  if (!sameTile) {
+    strip.replaceChildren(...(strip.hidden ? [] : tile.all).map((p, i) => {
+      const b = make('button'), img = make('img');
+      b.setAttribute('aria-label', `Photo ${i + 1} of ${tile.all.length}`);
+      img.alt = '';
+      img.style.aspectRatio = p.ratio;
+      img.src = PHOTOS.url(p.id, 400);
+      b.append(img);
+      b.onclick = () => openPhoto(tile, p);
+      return b;
+    }));
+  }
+  [...strip.children].forEach((b, i) => b.setAttribute('aria-current', tile.all[i] === photo));
+  const current = strip.children[tile.all.indexOf(photo)];
+  if (current) strip.scrollLeft = current.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + current.offsetWidth / 2;
+
+  $('lb-title').textContent = photo.title || '';
+  $('lb-sci').textContent = photo.scientific_name || '';
+  $('lb-sure').textContent = photo.confidence ? `Identified by AI, ${photo.confidence}% sure` : '';
+  const date = photo.date_taken && new Date(photo.date_taken).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  details($('lb-details'), [['Taken', date], ['Season', photo.season], ['Subject', photo.subject]]);
+  details($('lb-camera'), [['Camera', photo.camera], ['Lens', photo.lens], ['Shutter', photo.shutter],
+    ['Aperture', photo.aperture], ['ISO', photo.iso], ['Focal length', photo.focal_length]]);
+  $('lb-colors').replaceChildren(...(photo.dominant_colors || []).map(c => {
+    const s = make('div', 'swatch');
+    s.style.background = s.title = c;
+    return s;
+  }));
+  $('lb-tags-section').hidden = !(photo.tags || []).length;
+  $('lb-tags').replaceChildren(...(photo.tags || []).map(t => make('span', '', t)));
+
+  const img = $('lb-img');
+  img.style.opacity = '0';
+  img.onload = () => { img.style.opacity = '1'; };
+  img.alt = photo.title || '';
+  img.src = PHOTOS.url(photo.id, 1600);
+
+  const xlBtn = $('lb-xl');
   xlBtn.hidden = true;
-  if (photo.id) PHOTOS.xl(photo.id).then(src => {
-    if (filteredPhotos[lbIndex] !== photo) return;   // moved on while it was checking
+  PHOTOS.xl(photo.id).then(src => {
+    if (!open || open.photo !== photo) return;             // moved on while it was checking
     xlBtn.dataset.src = src;
     xlBtn.hidden = !src;
   });
-  document.getElementById('lb-prev').style.display = lbIndex > 0 ? '' : 'none';
-  document.getElementById('lb-next').style.display = lbIndex < filteredPhotos.length - 1 ? '' : 'none';
+  const at = tiles.indexOf(tile);
+  $('lb-prev').style.display = at > 0 ? '' : 'none';
+  $('lb-next').style.display = at < tiles.length - 1 ? '' : 'none';
 }
+
+function details(box, rows) {
+  rows = rows.filter(([, v]) => v);
+  box.hidden = !rows.length;
+  const grid = make('div', 'lb-details');
+  for (const [k, v] of rows) grid.append(make('span', 'lb-detail-key', k), make('span', '', v));
+  box.replaceChildren(grid);
+}
+
+function step(by) {
+  const next = tiles[tiles.indexOf(open.tile) + by];
+  if (next) openPhoto(next, next.top);
+}
+function closePhoto() {
+  open = null;
+  $('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  if (cameFrom) cameFrom.focus({ preventScroll: true });
+}
+function openFromHash() {
+  if (location.hash.length < 2) return;
+  for (const t of tiles) {
+    const p = t.all.find(p => photoHash(p) === location.hash);
+    if (p) return openPhoto(t, p);
+  }
+}
+addEventListener('hashchange', openFromHash);
+
+$('lb-close').addEventListener('click', closePhoto);
+$('lb-prev').addEventListener('click', () => step(-1));
+$('lb-next').addEventListener('click', () => step(1));
+$('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closePhoto(); });
+document.addEventListener('keydown', e => {
+  if (!open || xl.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') closePhoto();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
 
 // ============================================================
 // Extra-large view
 // ============================================================
-const xl = document.getElementById('xl');
-const xlImg = document.getElementById('xl-img');
-const xlNote = document.getElementById('xl-note');
+const xl = $('xl');
+const xlImg = $('xl-img');
+const xlNote = $('xl-note');
 // w, h: the photo's size. s: zoom, in screen px per photo px. x, y: how far the
 // photo's centre is from the middle of the screen.
 const view = { w: 1, h: 1, s: 1, x: 0, y: 0 };
@@ -745,9 +640,9 @@ function drawXl(ease) {
   xl.classList.toggle('ease', !!ease);
   xl.classList.toggle('zoomed', !isFit());
   xlImg.style.transform = `translate(calc(-50% + ${view.x}px), calc(-50% + ${view.y}px)) scale(${view.s})`;
-  document.getElementById('xl-size').textContent = Math.round(view.s / fullZoom() * 100) + '%';
-  document.getElementById('xl-out').disabled = wasFit = isFit();
-  document.getElementById('xl-in').disabled = view.s >= maxZoom() * .999;
+  $('xl-size').textContent = Math.round(view.s / fullZoom() * 100) + '%';
+  $('xl-out').disabled = wasFit = isFit();
+  $('xl-in').disabled = view.s >= maxZoom() * .999;
 }
 // Zoom while keeping the spot at (px, py) still. Without a spot, zoom on the middle.
 function zoomXl(s, px = xl.clientWidth / 2, py = xl.clientHeight / 2, ease) {
@@ -766,8 +661,8 @@ function sizeXl(w, h) {
   xlImg.style.height = h + 'px';
 }
 
-document.getElementById('lb-xl').addEventListener('click', e => {
-  const btn = e.currentTarget, small = document.getElementById('lb-img');
+$('lb-xl').addEventListener('click', e => {
+  const btn = e.currentTarget, small = $('lb-img');
   // Until it arrives, the copy already on screen stands in for it
   const k = 4096 / Math.max(small.naturalWidth, small.naturalHeight, 1);
   sizeXl(small.naturalWidth * k || 4096, small.naturalHeight * k || 2731);
@@ -794,10 +689,10 @@ xl.addEventListener('close', () => {
   fingers.clear();
   xl.classList.remove('drag');
 });
-document.getElementById('xl-close').addEventListener('click', () => xl.close());
-document.getElementById('xl-in').addEventListener('click', () => zoomXl(view.s * 1.6, undefined, undefined, true));
-document.getElementById('xl-out').addEventListener('click', () => zoomXl(view.s / 1.6, undefined, undefined, true));
-document.getElementById('xl-size').addEventListener('click', () => toggleXl());
+$('xl-close').addEventListener('click', () => xl.close());
+$('xl-in').addEventListener('click', () => zoomXl(view.s * 1.6, undefined, undefined, true));
+$('xl-out').addEventListener('click', () => zoomXl(view.s / 1.6, undefined, undefined, true));
+$('xl-size').addEventListener('click', () => toggleXl());
 
 window.addEventListener('resize', () => {
   if (!xl.open) return;
@@ -865,39 +760,8 @@ xl.addEventListener('keydown', e => {
   e.preventDefault();
 });
 
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('tags-toggle').addEventListener('click', () => {
-  const tags = document.getElementById('lb-tags');
-  const collapsed = tags.classList.toggle('collapsed');
-  document.getElementById('tags-toggle').textContent = collapsed ? 'show all' : 'show less';
-});
-document.getElementById('lb-prev').addEventListener('click', () => { lbIndex--; updateLightbox(); });
-document.getElementById('lb-next').addEventListener('click', () => { lbIndex++; updateLightbox(); });
-document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightbox').classList.contains('open') || xl.open) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft'  && lbIndex > 0) { lbIndex--; updateLightbox(); }
-  if (e.key === 'ArrowRight' && lbIndex < filteredPhotos.length - 1) { lbIndex++; updateLightbox(); }
-});
-
-// ============================================================
-// View toggle
-// ============================================================
-document.querySelectorAll('.view-toggle button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentView = btn.dataset.view;
-    renderView();
-  });
-});
-
-// Search
-document.getElementById('search').addEventListener('input', applyFilters);
-
 // Clock
-const clk = document.getElementById('clock');
+const clk = $('clock');
 const tick = () => { clk.textContent = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) + ' EST'; };
 tick(); setInterval(tick, 30000);
 

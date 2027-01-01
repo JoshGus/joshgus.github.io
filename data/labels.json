@@ -1,0 +1,9570 @@
+{
+"00A20552-7599-49F9-AB15-338EADE88576_1_105_c_vewqsd": {
+"subject": "Landscapes",
+"title": "Rays of Sun"
+},
+"00D9F4A0-1850-4766-ADEC-243A301716C6_1_105_c_be2noj": {
+"subject": "Birds",
+"title": "European starling",
+"species": "European starling",
+"scientific_name": "Sturnus vulgaris",
+"confidence": 96,
+"tags": [],
+"box": [
+0.6408,
+0.4248,
+0.7043,
+0.6128
+]
+},
+"01005311-240D-414A-BD32-28487DAF434A_1_105_c_b3ha6i": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 84,
+"tags": [],
+"box": [
+0.3951,
+0.3822,
+0.551,
+0.5884
+]
+},
+"010AAC32-6084-4B6B-BA3F-26CE373DE098_1_105_c_jx3zq1": {
+"subject": "Landscapes",
+"title": "Cloudy Sunset"
+},
+"01469ECB-6914-411C-82F2-692EB5A609D5_1_105_c_vozwmr": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.6471,
+0.638,
+0.7758,
+0.7135
+]
+},
+"017CDA0B-3BBD-4B31-963A-7CEA28124785_1_105_c_ws3yho": {
+"subject": "Birds",
+"title": "Baltimore oriole",
+"species": "Baltimore oriole",
+"scientific_name": "Icterus galbula",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3857,
+0.3351,
+0.7282,
+0.8029
+]
+},
+"020A2002-8388-4353-A2FE-A7D230DEC408_1_105_c_ffolmd": {
+"subject": "Water life",
+"title": "Common garter snake",
+"species": "Common garter snake",
+"scientific_name": "Thamnophis sirtalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4745,
+0.449,
+0.5387,
+0.568
+]
+},
+"04153CFB-BF30-4C9A-87C3-6B9987FF819C_1_105_c_wwjcln": {
+"subject": "Mammals",
+"title": "Dromedary camel",
+"species": "Dromedary camel",
+"scientific_name": "Camelus dromedarius",
+"confidence": 93,
+"tags": [],
+"box": [
+0.0042,
+0.0082,
+0.9945,
+0.9917
+]
+},
+"041BA3D1-FDF1-494A-B87F-1F0CFE488683_1_105_c_lqwrno": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4957,
+0.4829,
+0.5321,
+0.5455
+]
+},
+"04344B24-FAEA-4DF5-BB36-3E09134C790F_1_105_c_pd4o0z": {
+"subject": "Birds",
+"title": "Baltimore oriole",
+"species": "Baltimore oriole",
+"scientific_name": "Icterus galbula",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2326,
+0.4237,
+0.6967,
+0.6973
+]
+},
+"04719971-B189-45B7-BA3D-B4364E5B0417_1_105_c_lrngh1": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2345,
+0.1581,
+0.7536,
+0.5197
+]
+},
+"04976F13-60B0-44FC-BFB0-84D194F7FECF_1_105_c_a4bvbz": {
+"subject": "Insects and spiders",
+"title": "Meadowhawk",
+"species": "Meadowhawk",
+"scientific_name": "Sympetrum",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.3852,
+0.4527,
+0.6023,
+0.5757
+]
+},
+"04BA1CC1-67D9-4EA6-B117-B8446F9D29F5_1_105_c_fyz3re": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0048,
+0.2235,
+0.8941,
+0.9929
+]
+},
+"04BD7864-2805-4E7A-9187-DF594659DE5D_1_105_c_golzfw": {
+"subject": "Birds",
+"title": "Downy woodpecker",
+"species": "Downy woodpecker",
+"scientific_name": "Dryobates pubescens",
+"confidence": 89,
+"tags": [],
+"box": [
+0.3844,
+0.1373,
+0.6157,
+0.5985
+]
+},
+"04EAEAEA-64C8-4E3C-9D44-6648142E4B9E_1_105_c_mldvyt": {
+"subject": "Birds",
+"title": "Red-winged blackbird",
+"species": "Red-winged blackbird",
+"scientific_name": "Agelaius phoeniceus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3893,
+0.3488,
+0.4463,
+0.5244
+]
+},
+"067B7766-57EF-438A-885C-1AE6C8233C42_1_105_c_dlvjlm": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.0585,
+0.0843,
+0.9944,
+0.9949
+]
+},
+"070A5C08-7FD6-4F96-BA81-01DDF3C84191_1_105_c_ldfzya": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 95,
+"tags": [],
+"box": [
+0.5446,
+0.5639,
+0.6097,
+0.6832
+]
+},
+"072AB311-01D2-46E6-89DB-BD5F8435C467_1_105_c_xfhf7q": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.225,
+0.3432,
+0.544,
+0.9884
+]
+},
+"077CCB7C-868C-42E6-981D-65B108471B4B_1_105_c_dmtijp": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.5024,
+0.4303,
+0.6272,
+0.4926
+]
+},
+"0782541F-CCAD-400D-9625-8E9627D65C36_1_105_c_fm06me": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4521,
+0.3612,
+0.5377,
+0.7057
+]
+},
+"0864819D-5318-4DAB-A280-A40448BC5A0E_1_105_c_la3ogq": {
+"subject": "Landscapes",
+"title": "Scenic View of Shore"
+},
+"087BA45D-2B53-4A15-8544-E6AB52193F84_1_105_c_dsrwo7": {
+"subject": "Landscapes",
+"title": "Creek and Rocks"
+},
+"087E695B-4C09-4AF5-BE51-2E1152162C44_1_105_c_gvcnuc": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4368,
+0.2526,
+0.6515,
+0.7021
+]
+},
+"0905A3B3-2765-4F23-9EDD-4672F0A6D02A_1_105_c_ndtwr7": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5109,
+0.5689,
+0.5987,
+0.6657
+]
+},
+"0928ADD7-7722-4CA9-B8FE-94997EA889A4_1_105_c_kgkwfn": {
+"subject": "Insects and spiders",
+"title": "Spined micrathena",
+"species": "Spined micrathena",
+"scientific_name": "Micrathena gracilis",
+"confidence": 99,
+"tags": [
+"Spider"
+],
+"box": [
+0.267,
+0.1216,
+0.6891,
+0.747
+]
+},
+"0A007037-C6E3-41A4-A023-F0D5027FEF01_1_105_c_wp5pcu": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3646,
+0.2109,
+0.7418,
+0.8067
+]
+},
+"0AACCDC4-4497-422C-82BC-DD52AFDE42AE_1_105_c_lrbejn": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.0046,
+0.2452,
+0.9698,
+0.9924
+]
+},
+"0B029F85-7F79-4CCA-A206-FFC29DB8745F_1_105_c_qo3zqx": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 90,
+"tags": [],
+"box": [
+0.39,
+0.4226,
+0.5617,
+0.775
+]
+},
+"0BB359A7-36C1-4558-A279-65E37C60C327_1_105_c_v54who": {
+"subject": "Birds",
+"title": "Egret",
+"confidence": 99,
+"box": [
+0.3369,
+0.3893,
+0.5516,
+0.6211
+]
+},
+"0BBD4CA2-C3B4-47D8-B7D4-02966DE24E6E_1_105_c_w8fpzr": {
+"subject": "Other",
+"title": "Old Car Parked Grass"
+},
+"0CB0FEFE-FFFB-450E-89E8-B0DD1AB21B99_1_105_c_osdp7b": {
+"subject": "Water life",
+"title": "Red-bellied piranha",
+"species": "Red-bellied piranha",
+"scientific_name": "Pygocentrus nattereri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1505,
+0.2616,
+0.5214,
+0.79
+]
+},
+"0CD4AD3F-F5A8-4F44-A533-A9C0BE69D595_1_105_c_e80aiv": {
+"subject": "Insects and spiders",
+"title": "Funnel weaver",
+"species": "Funnel weaver",
+"scientific_name": "Agelenidae",
+"confidence": 79,
+"tags": [
+"Spider"
+],
+"box": [
+0.4587,
+0.373,
+0.5581,
+0.531
+]
+},
+"0D6827F4-D276-4412-81FE-40352CA65765_1_105_c_jhhbpy": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2417,
+0.1897,
+0.6741,
+0.9875
+]
+},
+"0E2DE343-3CEB-466A-980E-08B6009BF01B_4_5005_c_yf1d1x": {
+"subject": "Landscapes",
+"title": "Mountain View With Lake"
+},
+"0E477AA1-1272-434B-96C5-BCFBC62E9987_1_105_c_ewcatx": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1248,
+0.1995,
+0.5898,
+0.8647
+]
+},
+"0E76AF80-DA23-4DE1-B69B-49C3A198CEB2_1_105_c_aj7ffs": {
+"subject": "City",
+"title": "Power Lines Against Sunset Sky"
+},
+"0ED1F267-6913-499C-BAFF-62391E24943E_1_105_c_l09sne": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 95,
+"tags": [],
+"box": [
+0.2937,
+0.315,
+0.6545,
+0.5835
+]
+},
+"0ED53CB8-D52B-4571-93CA-42BB0FA16B31_1_105_c_tsvj7p": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4107,
+0.4961,
+0.7032,
+0.8196
+]
+},
+"0EDD54B4-246F-492A-B71D-8381D7C77691_1_105_c_sot6vv": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2977,
+0.4492,
+0.7216,
+0.7611
+]
+},
+"0F6153A1-49D0-4B7C-A7AE-C5DBBB3EDF59_1_105_c_b2ttzz": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4249,
+0.3615,
+0.6036,
+0.6051
+]
+},
+"0F86370F-7156-4FB8-99FF-A0DB7F85623D_1_105_c_izwae1": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3123,
+0.1503,
+0.8564,
+0.8081
+]
+},
+"0F958E9E-17D5-4ED9-92D6-624B9AA772B1_1_105_c_jntbrm": {
+"subject": "Insects and spiders",
+"title": "Thick-headed fly",
+"species": "Thick-headed fly",
+"scientific_name": "Conopidae",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4262,
+0.3672,
+0.5583,
+0.5784
+]
+},
+"0FECA427-B4F5-4F89-B474-406288AD99A1_1_105_c_rir4nj": {
+"subject": "Landscapes",
+"title": "Moon over dark sky"
+},
+"0FEFEA1C-6535-47FE-B009-FBC9AC359C46_1_105_c_a2h0aa": {
+"subject": "Other",
+"title": "Jet in Clouds"
+},
+"1048A7CD-AB42-43BE-B055-9046BF9EB9F1_1_105_c_hnnqgj": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0813,
+0.1818,
+0.6985,
+0.992
+]
+},
+"104A9082-0FC0-45DD-AE16-AD784D6A3FF1_1_105_c_cx8iyb": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3872,
+0.3764,
+0.8245,
+0.8437
+]
+},
+"10D4542B-D96D-4BFD-BF27-45005DBF1157_1_105_c_mk1ndx": {
+"subject": "Insects and spiders",
+"title": "Tussock moth caterpillar",
+"species": "Tussock moth caterpillar",
+"scientific_name": "Halysidota tessellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1185,
+0.0661,
+0.6982,
+0.9316
+]
+},
+"10F3A9E7-4BB7-4BB9-ABC5-D597D0382537_1_105_c_sptmwe": {
+"subject": "Water life",
+"title": "Garden eel",
+"species": "Garden eel",
+"scientific_name": "Heteroconger hassi",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4059,
+0.4527,
+0.5474,
+0.9483
+]
+},
+"1112DB00-8CB6-4707-A5EB-8C44B04B9DF8_1_105_c_poeiht": {
+"subject": "Landscapes",
+"title": "Lake and Pond Reflection"
+},
+"111FCC38-4507-4225-BAED-7C9376D82F81_1_105_c_v77dvf": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4125,
+0.3885,
+0.604,
+0.6168
+]
+},
+"1131831B-C68B-4DB8-8E22-31100C09AE7E_1_105_c_szcslv": {
+"subject": "Insects and spiders",
+"title": "Spined micrathena",
+"species": "Spined micrathena",
+"scientific_name": "Micrathena gracilis",
+"confidence": 99,
+"tags": [
+"Spider"
+],
+"box": [
+0.3221,
+0.2562,
+0.5923,
+0.7528
+]
+},
+"11A7287E-9FD7-4EAA-980C-EC616AF2A3C5_1_105_c_yzeb0t": {
+"subject": "Insects and spiders",
+"title": "Harvestman",
+"species": "Harvestman",
+"scientific_name": "Opiliones",
+"confidence": 98,
+"tags": [],
+"box": [
+0.1196,
+0.0077,
+0.7801,
+0.6286
+]
+},
+"1231D49B-2EFD-44AE-B089-85561A69057C_1_105_c_y9iorb": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 82,
+"tags": [
+"Duck"
+],
+"box": [
+0.1185,
+0.3293,
+0.8573,
+0.7825
+]
+},
+"125D353C-5F1D-4CE6-8EFC-70B39782A4DF_1_105_c_twz32s": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5283,
+0.4827,
+0.5896,
+0.5665
+]
+},
+"126A667B-84EE-4F83-80D0-1C6BD1FA10D2_1_105_c_y20u6r": {
+"subject": "Birds",
+"title": "Great egret",
+"species": "Great egret",
+"scientific_name": "Ardea alba",
+"confidence": 85,
+"tags": [],
+"box": [
+0.4848,
+0.4437,
+0.5413,
+0.4955
+]
+},
+"12CDB347-70EB-4728-B747-80E17FCD5928_4_5005_c_acccoz": {
+"subject": "Landscapes",
+"title": "Stars Above Mountain Rocks"
+},
+"12DB2F92-9A58-4B37-A957-E170179ABBF5_1_105_c_qnwqnz": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4391,
+0.4192,
+0.5145,
+0.4843
+]
+},
+"1346CAB2-3B60-4F33-8003-4AFDD9AD9CE5_1_105_c_uthodc": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4236,
+0.4538,
+0.5562,
+0.607
+]
+},
+"13D2156F-1D26-4B12-AF5D-C0B037A9E6BB_1_105_c_esx8fd": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.1316,
+0.136,
+0.7467,
+0.9925
+]
+},
+"13F0DCEC-A31D-4415-81A4-37BC46C816B2_1_105_c_e6haoq": {
+"subject": "Birds",
+"title": "Black swan",
+"species": "Black swan",
+"scientific_name": "Cygnus atratus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3855,
+0.299,
+0.6205,
+0.6449
+]
+},
+"141F7C0D-C1AB-4C26-A270-331E206F652C_1_105_c_pq3utz": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 94,
+"tags": [],
+"box": [
+0.3548,
+0.1681,
+0.6526,
+0.8883
+]
+},
+"14672D98-359B-452B-BB78-33F01A8B510E_1_105_c_uveih0": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4211,
+0.4067,
+0.5334,
+0.6277
+]
+},
+"14C4B108-5E19-4A46-938E-CA9062E58ED7_1_105_c_wjtlyq": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5717,
+0.3915,
+0.7794,
+0.7459
+]
+},
+"15356A3E-25FA-4803-8370-76EE822A14B4_1_105_c_yesshu": {
+"subject": "Landscapes",
+"title": "Cliff View with Ocean and Shore"
+},
+"1565FDA1-D935-4D14-95C4-DC688D31083F_1_105_c_ho6k0z": {
+"subject": "Birds",
+"title": "Black swan",
+"species": "Black swan",
+"scientific_name": "Cygnus atratus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2334,
+0.3704,
+0.7032,
+0.6567
+]
+},
+"15BC3FA3-046E-440F-A0E1-EF38C9E6D00B_1_105_c_mtpm5t": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4731,
+0.2675,
+0.6351,
+0.6324
+]
+},
+"15EF51EC-AAD0-43A5-BF7C-38C3E0EC7F2E_1_105_c_zzh8ij": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3682,
+0.1935,
+0.7546,
+0.739
+]
+},
+"16B6AF45-E431-4A9A-9065-AB72ACBB3504_1_105_c_kk6efy": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4389,
+0.4297,
+0.5756,
+0.5333
+]
+},
+"16DCF3B6-7FB5-4134-82E7-6B5E3F168296_1_105_c_cjzerl": {
+"subject": "Plants",
+"title": "Bus on Road"
+},
+"176E1351-8E6D-4791-8E40-AED0F6F88BB6_1_105_c_ztsolp": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5052,
+0.38,
+0.6036,
+0.7153
+]
+},
+"177E7F54-AF39-42C3-9A4D-006120126425_1_105_c_o5a3gj": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.231,
+0.2744,
+0.9899,
+0.5841
+]
+},
+"17A538B7-FADD-4552-9567-250D56ADF237_1_105_c_gi4a93": {
+"subject": "Insects and spiders",
+"title": "Flesh fly",
+"species": "Flesh fly",
+"scientific_name": "Sarcophagidae",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3951,
+0.4615,
+0.5126,
+0.5945
+]
+},
+"17FC34CC-077C-4AB2-8D27-BDAFCF6719AA_4_5005_c_tzrmrm": {
+"subject": "Plants",
+"title": "Water lily",
+"species": "Water lily",
+"scientific_name": "Nymphaea",
+"confidence": 99,
+"tags": []
+},
+"185C1C80-1FBD-4B77-8244-C5C8E682E3F3_1_105_c_z4en11": {
+"subject": "Landscapes",
+"title": "Tall Rocky Cliff with Trees"
+},
+"19E04FF0-F3A9-4665-8BAA-0D8D8098CDF2_1_105_c_dbs1mp": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 96,
+"tags": [],
+"box": [
+0.3858,
+0.3473,
+0.4869,
+0.5663
+]
+},
+"1AE8B02C-6A4B-49EB-8780-546C8E7C5C25_1_105_c_evrp9k": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3387,
+0.4351,
+0.6971,
+0.7692
+]
+},
+"1AF239D3-6CA4-450E-964D-6E33DFB12637_1_105_c_lazuvd": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4551,
+0.3521,
+0.5358,
+0.4536
+]
+},
+"1AFF3715-9A9E-41CF-8595-BA8D252351CA_1_105_c_topnzi": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4956,
+0.4585,
+0.5303,
+0.4898
+]
+},
+"1BADCBE2-6F9C-48CC-8F65-A4580C44DC0D_1_105_c_gmbmmw": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.319,
+0.4053,
+0.5116,
+0.7668
+]
+},
+"1BF3A374-3A87-41E5-8F5A-D17DA87B5692_1_105_c_qvxzzj": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 99,
+"box": [
+0.4355,
+0.4392,
+0.5407,
+0.5093
+]
+},
+"1C1532DC-6B80-4EE5-A0D9-DE49FBD5BF57_1_105_c_wijm87": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1883,
+0.206,
+0.8232,
+0.7953
+]
+},
+"1C2030DD-29DE-45EB-9703-5B573BE9F42C_1_105_c_iodt6r": {
+"subject": "Plants",
+"title": "Raspberry",
+"species": "Raspberry",
+"scientific_name": "Rubus",
+"confidence": 99,
+"tags": []
+},
+"1D28E01B-E5C9-4878-BE80-F8A3091B9C83_1_105_c_kalw7z": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 98,
+"tags": [],
+"box": [
+0.0742,
+0.2973,
+0.2625,
+0.5571
+]
+},
+"1D46CFF7-ECF7-473F-A285-B802A2D27F52_1_105_c_xgdleb": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 94,
+"tags": [],
+"box": [
+0.4727,
+0.371,
+0.5841,
+0.9938
+]
+},
+"1D80C7DC-0347-4960-8232-0C89F8890E3C_1_105_c_jlpky6": {
+"subject": "Landscapes",
+"title": "Lake View from Island"
+},
+"1DA17E51-790A-4062-8AF3-B1000587AC29_1_105_c_qbxqly": {
+"subject": "Plants",
+"title": "Moth on Leaf"
+},
+"1DA98DD9-5960-4DB2-A4F6-A0E42EA3B75E_1_105_c_i2okfb": {
+"subject": "Landscapes",
+"title": "Forest Scene with Red Leaves"
+},
+"1DE2C3C0-FFCD-4A1A-9B6F-F31B97CD5637_1_105_c_elihl3": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4761,
+0.4518,
+0.6376,
+0.6843
+]
+},
+"1E29315C-8DC6-445E-804B-A1D09B4C9D45_1_105_c_spdkmv": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2271,
+0.1153,
+0.7266,
+0.7503
+]
+},
+"1EA710C3-1841-47BB-B72C-A2D2AC7E6951_1_105_c_djmvob": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 94,
+"tags": [],
+"box": [
+0.289,
+0.3837,
+0.5327,
+0.7795
+]
+},
+"1EA9DA6B-09AF-43BC-85C9-243B2377A5E7_1_105_c_qdxhu2": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.476,
+0.302,
+0.5751,
+0.6399
+]
+},
+"1F6912B6-7EE5-4CDB-9EB1-986E4F6A7BF9_1_105_c_uuvxbg": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5003,
+0.4253,
+0.9958,
+0.682
+]
+},
+"1F963C00-BC72-404D-A243-22DB5F2943B1_1_105_c_yt9y43": {
+"subject": "Birds",
+"title": "Heron",
+"confidence": 70,
+"box": [
+0.4246,
+0.4319,
+0.5698,
+0.5874
+]
+},
+"1FB83FD8-9C00-4E68-A2D1-44FDFC1DE3F4_1_105_c_dpyubx": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.304,
+0.3811,
+0.4776,
+0.5749
+]
+},
+"20304C56-997C-43FC-BB7D-8B556E02B851_1_105_c_kcqaki": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.257,
+0.3843,
+0.3541,
+0.5252
+]
+},
+"2055B66C-8ADE-4FCE-82B7-2FAE09F36AA2_1_105_c_ojafgt": {
+"subject": "Birds",
+"title": "Eurasian collared dove",
+"species": "Eurasian collared dove",
+"scientific_name": "Streptopelia decaocto",
+"confidence": 84,
+"tags": [],
+"box": [
+0.412,
+0.3816,
+0.4908,
+0.4691
+]
+},
+"207FBB9B-A6D7-495A-98AC-449C9FCC080C_1_105_c_losj8a": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3643,
+0.4192,
+0.521,
+0.631
+]
+},
+"20960E61-79F8-4F20-96E7-48B8BCB04436_1_105_c_kjqqui": {
+"subject": "Mammals",
+"title": "Dromedary camel",
+"species": "Dromedary camel",
+"scientific_name": "Camelus dromedarius",
+"confidence": 73,
+"tags": [],
+"box": [
+0.0043,
+0.3194,
+0.9962,
+0.9907
+]
+},
+"20B48C2A-4462-435E-AA66-7B8F26FCA0B8_1_105_c_ucoq5o": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 92,
+"tags": [],
+"box": [
+0.5197,
+0.2489,
+0.7178,
+0.6338
+]
+},
+"212B9280-0439-488E-822C-D3D325535E75_1_105_c_lxhtnu": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2776,
+0.3155,
+0.6202,
+0.9104
+]
+},
+"21EDD51A-C18D-43D2-942A-EB25A01EBF35_4_5005_c_lupus7": {
+"subject": "Landscapes",
+"title": "Stars in Sky, Rocks Below"
+},
+"223FD042-DAFC-4E69-A883-44CC4FF76547_1_105_c_rztkmq": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3684,
+0.3011,
+0.4709,
+0.42
+]
+},
+"22BA423D-F41B-411A-9D0D-7778B60C8385_1_105_c_oy7rbi": {
+"subject": "Insects and spiders",
+"title": "Hoverfly",
+"species": "Hoverfly",
+"scientific_name": "Syrphidae",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3495,
+0.1873,
+0.7155,
+0.5768
+]
+},
+"22DAC6EB-1B20-47DE-9896-617AB909FA00_4_5005_c_iod7oj": {
+"subject": "Landscapes",
+"title": "Ducks in River"
+},
+"22F98B07-0964-451A-B3AA-25138E743FB7_1_105_c_gde7oe": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 91,
+"tags": [],
+"box": [
+0.6689,
+0.3271,
+0.9375,
+0.724
+]
+},
+"2393645E-8159-4266-BD79-9B4AA1526001_1_105_c_qe3hzg": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.476,
+0.3638,
+0.5223,
+0.4989
+]
+},
+"23C775FB-65C1-48BE-9721-AA83F6BCFC7E_1_105_c_z3x5yu": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4017,
+0.1433,
+0.6603,
+0.9336
+]
+},
+"2422721B-0952-49D6-BE38-DADA2871D8E7_1_105_c_xn4sla": {
+"subject": "City",
+"title": "Tower on Campus"
+},
+"2443E452-6919-4512-A7E5-00D3E3E48CC0_1_105_c_sy0hje": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4029,
+0.2909,
+0.6022,
+0.586
+]
+},
+"245FFB5C-50FB-4982-A56D-B09EA26E4C1A_1_105_c_junwzr": {
+"subject": "City",
+"title": "White Archway and Mosque"
+},
+"246F9A4B-554D-4997-9CEE-5F8436DDB793_1_105_c_qsjkqq": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3491,
+0.1847,
+0.9082,
+0.9873
+]
+},
+"24AFE91E-98C3-462F-99C4-9C833EACA664_1_105_c_t3zqs6": {
+"subject": "Birds",
+"title": "Heron",
+"confidence": 98,
+"box": [
+0.3681,
+0.3122,
+0.5176,
+0.5312
+]
+},
+"24E99CC9-9FC8-4877-BB73-9FE72C35A004_1_105_c_hndcja": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3591,
+0.1594,
+0.7269,
+0.9924
+]
+},
+"2510438E-7D57-4BE4-8726-AC5C1CE2570A_1_105_c_lpdj7g": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3241,
+0.1926,
+0.5907,
+0.6109
+]
+},
+"2587FE85-0F03-42F3-BB42-B8548FA654A9_1_105_c_mp7zhm": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4873,
+0.2665,
+0.6522,
+0.6666
+]
+},
+"25C45191-97F9-42B8-9988-D2992A46098B_1_105_c_oovyee": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.3721,
+0.4654,
+0.604,
+0.61
+]
+},
+"262E8650-FE7F-4AE0-9385-62BE7BE7AE44_1_105_c_nodrtp": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2004,
+0.2716,
+0.6355,
+0.7935
+]
+},
+"26B2F1AB-8166-4B0C-89EF-3E9D28CD248B_1_105_c_qbjkdw": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 74,
+"tags": [],
+"box": [
+0.4194,
+0.6741,
+0.5094,
+0.7236
+]
+},
+"27342DF8-DF9A-4A1E-BE20-DDBC613D8D5B_1_105_c_giz7zg": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.331,
+0.4088,
+0.549,
+0.6414
+]
+},
+"273D4C78-C5CE-4967-8B05-B0E80E616373_1_105_c_yyizwg": {
+"subject": "Insects and spiders",
+"title": "Banded hairstreak",
+"species": "Banded hairstreak",
+"scientific_name": "Satyrium calanus",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.3633,
+0.1649,
+0.5486,
+0.498
+]
+},
+"2831A39E-0B29-4C95-B6C9-C631D6400C6B_1_105_c_yein42": {
+"subject": "Landscapes",
+"title": "Cliff near Water"
+},
+"286D2E2D-1DDF-4E31-BFCC-47CE5FCB1ADA_4_5005_c_jhkqbq": {
+"subject": "Mammals",
+"title": "Humpback dolphin",
+"species": "Humpback dolphin",
+"scientific_name": "Sousa plumbea",
+"confidence": 93,
+"tags": [],
+"box": [
+0.3452,
+0.3386,
+0.5426,
+0.6028
+]
+},
+"28EC92C4-C6EA-4E6F-96CB-50F59486C439_4_5005_c_uznv2n": {
+"subject": "Other",
+"title": "Bare Ground"
+},
+"2911D5DF-4777-4AEA-8AC4-B0F38F2F9881_1_105_c_dkkjtt": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3443,
+0.3464,
+0.5732,
+0.7814
+]
+},
+"2996B79C-9910-487F-9624-072B0B717146_1_105_c_fb1tjv": {
+"subject": "Water life",
+"title": "Snail",
+"species": "Snail",
+"scientific_name": "Stylommatophora",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3912,
+0.2851,
+0.6591,
+0.5612
+]
+},
+"299BBAD5-77B8-4A79-BA70-DF7B0B4858AA_1_105_c_ela4uz": {
+"subject": "Landscapes",
+"title": "Clouds in Sky"
+},
+"29E1A70D-142C-4C3F-8D17-3F62729481B2_1_105_c_rput3q": {
+"subject": "Insects and spiders",
+"title": "Fly",
+"confidence": 88,
+"box": [
+0.4559,
+0.3919,
+0.5535,
+0.5573
+]
+},
+"2BA45A66-FBA3-4573-8468-6097DD818848_1_105_c_tyx3gc": {
+"subject": "Other",
+"title": "Knight and Horse Statue"
+},
+"2BA46313-2B7C-40C5-85A5-84A56BD8415E_1_105_c_e5rvhm": {
+"subject": "Birds",
+"title": "Downy woodpecker",
+"species": "Downy woodpecker",
+"scientific_name": "Dryobates pubescens",
+"confidence": 74,
+"tags": [],
+"box": [
+0.4091,
+0.3183,
+0.5708,
+0.8038
+]
+},
+"2BE3F695-E316-49E0-AADB-F5CFC49BB0A9_1_105_c_nsavyc": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 97,
+"tags": [],
+"box": [
+0.3724,
+0.4156,
+0.7977,
+0.709
+]
+},
+"2BF80030-6966-4FAE-AD1D-938C7E0AD638_1_105_c_tkmqbj": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3579,
+0.3168,
+0.5526,
+0.6046
+]
+},
+"2C3222ED-F6DE-4CE0-8DA9-F46B5DF382FF_1_105_c_d4cput": {
+"subject": "Insects and spiders",
+"title": "Weevil",
+"species": "Weevil",
+"scientific_name": "Curculionidae",
+"confidence": 80,
+"tags": [
+"Beetle"
+],
+"box": [
+0.3837,
+0.4547,
+0.5993,
+0.6457
+]
+},
+"2C3FA8E8-7314-4C80-9BEC-EE64328798A1_1_105_c_sgcnde": {
+"subject": "Insects and spiders",
+"title": "Twelve-spotted skimmer",
+"species": "Twelve-spotted skimmer",
+"scientific_name": "Libellula pulchella",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.319,
+0.1135,
+0.789,
+0.6867
+]
+},
+"2C59F0E7-B7C7-44A1-9D37-1F8E9BCE6A5A_4_5005_c_cy4pv3": {
+"subject": "City",
+"title": "Stained Glass Ceiling"
+},
+"2C8D5988-315E-4410-B8FD-458FC87DF0BE_1_105_c_i34byq": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1886,
+0.1392,
+0.608,
+0.9198
+]
+},
+"2CBB0C10-B8BB-4869-A1CC-E5E1CF13102E_1_105_c_knytfv": {
+"subject": "Insects and spiders",
+"title": "Silver-spotted skipper",
+"species": "Silver-spotted skipper",
+"scientific_name": "Epargyreus clarus",
+"confidence": 98,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.3944,
+0.4623,
+0.5717,
+0.6871
+]
+},
+"2CCAF451-B8B8-4B64-8F8D-1A39695FBF63_1_105_c_iurali": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.3706,
+0.2631,
+0.4846,
+0.357
+]
+},
+"2DBC744C-46AF-479A-8AE2-ABEC6EC4B6B0_1_105_c_yn8vfu": {
+"subject": "Insects and spiders",
+"title": "Long-legged fly",
+"species": "Long-legged fly",
+"scientific_name": "Condylostylus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4535,
+0.1882,
+0.5938,
+0.4277
+]
+},
+"2E136FBB-5D87-46EC-A618-B997C55B607B_1_105_c_cnmsfj": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2087,
+0.4362,
+0.775,
+0.6922
+]
+},
+"2E1D05ED-56ED-46E1-8E53-8C055DA1EADF_1_105_c_auvizf": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5322,
+0.4276,
+0.5714,
+0.5251
+]
+},
+"2E49E77A-57CF-4CE1-9535-8AC8D83F510D_1_105_c_xqq0uz": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3628,
+0.4029,
+0.7039,
+0.8242
+]
+},
+"2F3BB538-96C2-4846-8C73-6FC2F8752656_1_105_c_ighqsp": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4182,
+0.2622,
+0.4926,
+0.3936
+]
+},
+"2FFFFB74-085A-4190-BB16-19EF89EBF336_1_105_c_x9zpvz": {
+"subject": "Insects and spiders",
+"title": "Long-legged fly",
+"species": "Long-legged fly",
+"scientific_name": "Condylostylus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4141,
+0.3063,
+0.5956,
+0.6038
+]
+},
+"308A2D69-360C-4195-9B2D-95CB56850F14_1_105_c_ggttca": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.46,
+0.3577,
+0.5826,
+0.6932
+]
+},
+"30E06697-6E9C-4F4E-BAFC-072E65863BF8_1_105_c_gsiqpt": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4057,
+0.4684,
+0.6507,
+0.8545
+]
+},
+"311976F7-E543-4FCA-B3B3-C8595CDA9970_1_105_c_qhjvh7": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3091,
+0.4085,
+0.7147,
+0.8432
+]
+},
+"3174290D-0F1A-4664-BB78-F4962DE5AD27_1_105_c_v4o9jx": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4499,
+0.4115,
+0.5726,
+0.4721
+]
+},
+"3185F0F0-9006-47F9-9DAF-BBBFF632C254_1_105_c_wpcm7a": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.507,
+0.2795,
+0.6241,
+0.4622
+]
+},
+"31FF322E-E3CA-43DA-8D15-BEE3FF42DABC_1_105_c_ldarmr": {
+"subject": "Birds",
+"title": "Egyptian goose",
+"species": "Egyptian goose",
+"scientific_name": "Alopochen aegyptiaca",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2953,
+0.5184,
+0.4826,
+0.6089
+]
+},
+"3204E044-0872-4686-82E0-EF43558F3E7E_1_105_c_dzqwgf": {
+"subject": "Other",
+"title": "Bus Stop at Night"
+},
+"320F84FB-31A0-47E7-8FE0-38A74D43E1B0_1_105_c_wiwiw5": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2527,
+0.0036,
+0.7694,
+0.9782
+]
+},
+"322A9428-1F26-42A6-9B49-D77D9FF4C462_1_105_c_xorhpj": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4762,
+0.3706,
+0.5598,
+0.4635
+]
+},
+"3234666C-F9C0-4EB6-BC10-F1AB9C8CBEB8_1_105_c_yyemhn": {
+"subject": "Plants",
+"title": "River with Rocks"
+},
+"33585753-A5D5-4F55-9388-DDDAA526B821_1_105_c_k57azd": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 88,
+"tags": [],
+"box": [
+0.5277,
+0.458,
+0.606,
+0.5536
+]
+},
+"338472C5-DECF-45CE-B060-79BC820E7B87_1_105_c_pqj8r2": {
+"subject": "Landscapes",
+"title": "Cliff with Lake View"
+},
+"33EC243B-FC6E-479F-9968-1C4648EBD369_1_105_c_acdf5p": {
+"subject": "Insects and spiders",
+"title": "Grasshopper",
+"species": "Grasshopper",
+"scientific_name": "Acrididae",
+"confidence": 92,
+"tags": [],
+"box": [
+0.4462,
+0.4005,
+0.549,
+0.681
+]
+},
+"344EFB67-5595-47DC-8CBE-51E6B48E596E_1_105_c_q9cn8t": {
+"subject": "Plants",
+"title": "Wild carrot",
+"species": "Wild carrot",
+"scientific_name": "Daucus carota",
+"confidence": 99,
+"tags": []
+},
+"34D0600A-C118-43D0-AE46-8124CF2B70BA_1_105_c_yvk3pw": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 99,
+"box": [
+0.3957,
+0.6482,
+0.569,
+0.7024
+]
+},
+"35114EDA-A63E-4A21-A68F-D2E839AD1C21_1_105_c_kz4auf": {
+"subject": "Water life",
+"title": "Hermit crab",
+"species": "Hermit crab",
+"scientific_name": "Paguroidea",
+"confidence": 72,
+"tags": [],
+"box": [
+0.4073,
+0.6192,
+0.5562,
+0.7283
+]
+},
+"3596B57E-6BBB-4CAC-A8D1-744386C2D65D_1_105_c_azr7na": {
+"subject": "Insects and spiders",
+"title": "Pearl crescent",
+"species": "Pearl crescent",
+"scientific_name": "Phyciodes tharos",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.339,
+0.4274,
+0.5755,
+0.5843
+]
+},
+"35C7A138-55DB-4064-9B2E-75127A7F3953_1_105_c_ixtfwy": {
+"subject": "Plants",
+"title": "Cactus",
+"species": "Cactus",
+"scientific_name": "Cactaceae",
+"confidence": 99,
+"tags": []
+},
+"3604E4CB-2E5B-4CD7-9E6D-0F23D356CAB5_1_105_c_ebbpyh": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4212,
+0.3588,
+0.5452,
+0.6486
+]
+},
+"362BE64C-F7F4-4CF5-9530-7E5DD93D123D_1_105_c_ehtapp": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0043,
+0.3735,
+0.726,
+0.8667
+]
+},
+"3665EE7B-7891-4E39-9861-C1DC7BDAA244_1_105_c_hscsmc": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4081,
+0.3316,
+0.6298,
+0.7677
+]
+},
+"368A98A1-5E72-4444-A088-97831E7732C1_1_105_c_olpxlv": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 97,
+"tags": [
+"Duck"
+],
+"box": [
+0.1014,
+0.5014,
+0.6751,
+0.8248
+]
+},
+"38322D7F-B1DE-4D6A-BC28-FAA02581F591_1_105_c_txou2e": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3209,
+0.2733,
+0.7578,
+0.5666
+]
+},
+"388BC41F-51BF-4028-964D-8388309909BB_1_105_c_klgycu": {
+"subject": "Birds",
+"title": "Black swan",
+"species": "Black swan",
+"scientific_name": "Cygnus atratus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1149,
+0.0988,
+0.6048,
+0.6521
+]
+},
+"38AED5A9-0F2B-489F-BAD7-2690FDC16423_1_105_c_brswbk": {
+"subject": "City",
+"title": "Penguins Walking"
+},
+"393AE61C-76CD-4B8D-9A5F-5DC9E6EFD2FA_1_105_c_xgg6yy": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4898,
+0.4526,
+0.5209,
+0.5446
+]
+},
+"394A94A0-25C1-4E0B-8B2E-B27946E38816_1_105_c_hhxge1": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4534,
+0.3148,
+0.5421,
+0.4409
+]
+},
+"39A1F5F9-939B-4FAA-A972-1717E7D67524_1_105_c_dbxlpt": {
+"subject": "Birds",
+"title": "Red-winged blackbird",
+"species": "Red-winged blackbird",
+"scientific_name": "Agelaius phoeniceus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4177,
+0.4199,
+0.5534,
+0.5818
+]
+},
+"39A6B9BC-27EA-454C-8ABD-2F72A3276D5A_1_105_c_wwaeji": {
+"subject": "Mammals",
+"title": "Humpback dolphin",
+"species": "Humpback dolphin",
+"scientific_name": "Sousa plumbea",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3576,
+0.3741,
+0.5117,
+0.574
+]
+},
+"39B4CC08-FBC4-4129-8A1D-C314EEC92C43_1_105_c_ss2mx2": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.3014,
+0.3683,
+0.575,
+0.7663
+]
+},
+"3AEBA5D9-BD46-4DFE-98A8-9E2B0D65988B_1_105_c_x9gpbk": {
+"subject": "Landscapes",
+"title": "Clouds in Sky"
+},
+"3AEFA1A8-25B6-44D8-825B-19D642F3F97E_1_105_c_q79mw3": {
+"subject": "City",
+"title": "Pipes with Graffiti"
+},
+"3B50C559-9BF9-41D5-9A9D-00141650B44C_1_105_c_jgura4": {
+"subject": "Landscapes",
+"title": "Sunset Over Sand Dune"
+},
+"3BD273E2-200A-498A-B1CB-E910A3698E21_1_105_c_yytlwt": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.3164,
+0.7098,
+0.3694,
+0.7963
+]
+},
+"3C2014A8-042A-47BA-9E32-0FEC5D108C5D_1_105_c_oxodta": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3618,
+0.4572,
+0.5391,
+0.8508
+]
+},
+"3C872201-6CFB-4E98-B883-CEDDBC9922AC_1_105_c_fccgyx": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 94,
+"tags": [],
+"box": [
+0.4291,
+0.4093,
+0.5615,
+0.633
+]
+},
+"3E16C46E-6BD8-4A9B-8D4B-7C475BD9DEE3_1_105_c_hmgk4j": {
+"subject": "Insects and spiders",
+"title": "Tussock moth caterpillar",
+"species": "Tussock moth caterpillar",
+"scientific_name": "Halysidota tessellaris",
+"confidence": 93,
+"tags": [],
+"box": [
+0.4222,
+0.3299,
+0.5841,
+0.5634
+]
+},
+"3E29BEA7-3970-4979-AFBF-50AC80550B36_1_105_c_wjrxea": {
+"subject": "Birds",
+"title": "Rose-ringed parakeet",
+"species": "Rose-ringed parakeet",
+"scientific_name": "Psittacula krameri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4459,
+0.5117,
+0.517,
+0.782
+]
+},
+"3E7BBACA-BA92-49F9-8103-9FE7A8C114B2_1_105_c_chu9rf": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3384,
+0.1931,
+0.9117,
+0.9856
+]
+},
+"3E7FFDA1-0DD1-492A-BEA3-CA05360213AA_1_105_c_otf0vc": {
+"subject": "Insects and spiders",
+"title": "Nursery web spider",
+"species": "Nursery web spider",
+"scientific_name": "Pisaurina mira",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3617,
+0.3491,
+0.5947,
+0.6113
+]
+},
+"3EB22659-8FAD-4CFF-999B-4DFF05E37DDC_1_105_c_rxv7ew": {
+"subject": "Other",
+"title": "Airplanes in Sky"
+},
+"3ED5D04D-703B-4668-BFE2-8565CBCC54DD_1_105_c_spzkro": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1581,
+0.2418,
+0.7602,
+0.5722
+]
+},
+"3F071661-74DB-4D8A-87C2-DB8B943BD0C9_4_5005_c_jndwkn": {
+"subject": "Other",
+"title": "Empty Sand Box"
+},
+"3F463E63-0164-4B3D-B76D-6BDAF25414C8_1_105_c_hhhatk": {
+"subject": "Insects and spiders",
+"title": "Long-jawed orb weaver",
+"species": "Long-jawed orb weaver",
+"scientific_name": "Tetragnatha",
+"confidence": 83,
+"tags": [
+"Spider"
+],
+"box": [
+0.4331,
+0.4795,
+0.6437,
+0.6169
+]
+},
+"3FE54417-E1BC-47F3-A701-6966B4552F4C_1_105_c_zgaht9": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1855,
+0.2897,
+0.5525,
+0.9622
+]
+},
+"3FEA7B6E-D2CD-47AC-B791-162D95CD424A_1_105_c_jxqxzv": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.4481,
+0.2851,
+0.8928,
+0.5994
+]
+},
+"405F7EB7-22D9-4902-B0A0-B6CA5E992881_1_105_c_nut7bm": {
+"subject": "Plants",
+"title": "Moss",
+"species": "Moss",
+"scientific_name": "Bryophyta",
+"confidence": 99,
+"tags": []
+},
+"406E34D0-199E-44AB-A714-41B19781DF4D_1_105_c_qjwcle": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.433,
+0.413,
+0.5602,
+0.9597
+]
+},
+"40BD405C-6931-46D9-B073-0E03FA7BB959_1_105_c_mebghy": {
+"subject": "Birds",
+"title": "Red-winged blackbird",
+"species": "Red-winged blackbird",
+"scientific_name": "Agelaius phoeniceus",
+"confidence": 85,
+"tags": [],
+"box": [
+0.3852,
+0.4143,
+0.4543,
+0.5822
+]
+},
+"40C19F30-BCFF-4E26-8E26-7BFF90044795_1_105_c_s0hnmn": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2966,
+0.2511,
+0.5999,
+0.8062
+]
+},
+"40C3883D-4463-4380-90AD-BB1D849B0B6B_1_105_c_gdvbts": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3348,
+0.3585,
+0.4947,
+0.5256
+]
+},
+"416AE81C-56A8-41FF-BA48-DE1D574941E7_1_105_c_gad4zo": {
+"subject": "Insects and spiders",
+"title": "Dancer damselfly",
+"species": "Dancer damselfly",
+"scientific_name": "Argia",
+"confidence": 89,
+"tags": [],
+"box": [
+0.3069,
+0.4072,
+0.5561,
+0.6267
+]
+},
+"418E776F-4BBC-4862-AAEB-29A5F8B6D65B_1_105_c_b9utb8": {
+"subject": "Insects and spiders",
+"title": "Firefly",
+"species": "Firefly",
+"scientific_name": "Lampyridae",
+"confidence": 99,
+"tags": [
+"Beetle"
+],
+"box": [
+0.363,
+0.4311,
+0.5527,
+0.7962
+]
+},
+"4190FB5C-F908-4EAD-99D2-627D60D9E35A_1_105_c_k1nbkv": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 91,
+"tags": [],
+"box": [
+0.313,
+0.0284,
+0.6929,
+0.8232
+]
+},
+"4231C63A-8230-4F8F-9CFD-CF3437B06496_1_105_c_ul5bzo": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2807,
+0.4954,
+0.5557,
+0.7159
+]
+},
+"436BE470-373F-4A29-85A7-33A578BF54DB_1_105_c_d4ldgc": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.395,
+0.3406,
+0.7814,
+0.6317
+]
+},
+"442977AC-CFB5-4D6F-A304-E265DDB07CAC_1_105_c_fhu9ns": {
+"subject": "Landscapes",
+"title": "Rocky Cliff by Ocean"
+},
+"44915E04-8454-492D-9BC0-50725A794E8D_1_105_c_pkbrw6": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4365,
+0.3029,
+0.8612,
+0.7207
+]
+},
+"44A02809-6FC4-4B46-8BB9-AC97C7FA85C8_1_105_c_jaijee": {
+"subject": "Plants",
+"title": "Tree with Hole and Squirrel"
+},
+"44A84751-15C1-462D-9ADB-5B23095C8AAC_1_105_c_pr00vh": {
+"subject": "Birds",
+"title": "Black-winged stilt",
+"species": "Black-winged stilt",
+"scientific_name": "Himantopus himantopus",
+"confidence": 99,
+"tags": [
+"Shorebird"
+],
+"box": [
+0.4023,
+0.381,
+0.6641,
+0.7031
+]
+},
+"44F063D2-5910-47DA-BB2B-B1E564E0FAB3_1_105_c_e53ihe": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4098,
+0.325,
+0.7299,
+0.5919
+]
+},
+"4500D8A4-03A7-4BD2-8D7C-6F245A32F75D_1_105_c_c3miv0": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 93,
+"tags": [],
+"box": [
+0.3376,
+0.3417,
+0.4359,
+0.5243
+]
+},
+"456CE834-F7B3-4BD1-9E2A-FAB915A48BBE_1_105_c_sz99aj": {
+"subject": "Birds",
+"title": "Egret",
+"confidence": 99,
+"box": [
+0.4164,
+0.3788,
+0.6068,
+0.5778
+]
+},
+"459FAB64-003F-4E55-B725-7401DBDD9BD9_1_105_c_xfxmv6": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4547,
+0.4504,
+0.5556,
+0.61
+]
+},
+"4650727E-DE8B-4C1F-9E32-7233954E7FD9_1_105_c_pd8bfi": {
+"subject": "Other",
+"title": "Jets in Sky"
+},
+"46891571-4424-4FE8-B63A-2AE12BFC928A_1_105_c_creapa": {
+"subject": "Insects and spiders",
+"title": "Nursery web spider",
+"species": "Nursery web spider",
+"scientific_name": "Pisaurina mira",
+"confidence": 70,
+"tags": [],
+"box": [
+0.4613,
+0.4099,
+0.5855,
+0.527
+]
+},
+"46A38699-17E3-46A6-ACEA-012A756DAE75_1_105_c_yohreh": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.1142,
+0.3979,
+0.2073,
+0.4732
+]
+},
+"46DB9FF5-0CC1-46D9-84DA-852F5BB31096_1_105_c_sy7sy4": {
+"subject": "Birds",
+"title": "Downy woodpecker",
+"species": "Downy woodpecker",
+"scientific_name": "Dryobates pubescens",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4894,
+0.3358,
+0.6732,
+0.9139
+]
+},
+"471C911E-C6F3-4F30-BA88-70A77EC89F9E_1_105_c_p8igol": {
+"subject": "City",
+"title": "Geodesic Dome Roofed Building"
+},
+"47612569-0C33-4A35-81B8-6B74524C8E37_1_105_c_wgycge": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4081,
+0.2711,
+0.5146,
+0.5179
+]
+},
+"4766589A-B3E4-454A-9BA8-69D86F2AF3E2_1_105_c_prnl93": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.431,
+0.2054,
+0.5815,
+0.5156
+]
+},
+"479D80E8-D337-4BC5-83DA-03A9BA1DAE93_1_105_c_cv1qjj": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2806,
+0.0659,
+0.7188,
+0.9471
+]
+},
+"47EE184A-FB60-4926-B75B-56F4017833A6_1_105_c_un4xro": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1914,
+0.2199,
+0.9808,
+0.8754
+]
+},
+"480E94E8-0E25-4AC2-9E2E-3D398D6DF991_1_105_c_azcj89": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4312,
+0.0829,
+0.5691,
+0.2947
+]
+},
+"4855C777-43BD-4DA6-B647-F93DA50B5C7C_1_105_c_edi0ft": {
+"subject": "Birds",
+"title": "Greater flamingo",
+"species": "Greater flamingo",
+"scientific_name": "Phoenicopterus roseus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.28,
+0.4281,
+0.5826,
+0.75
+]
+},
+"48992888-2580-49BB-B644-AEF6E3A3E9A6_1_105_c_hhnuie": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 89,
+"box": [
+0.6207,
+0.5857,
+0.6994,
+0.7903
+]
+},
+"49103237-7F84-4394-AC98-18DFEF35BFF8_1_102_o_nmragt": {
+"subject": "Mammals",
+"title": "Dog",
+"species": "Dog",
+"scientific_name": "Canis lupus familiaris",
+"confidence": 98,
+"tags": [],
+"box": [
+0.1334,
+0.2748,
+0.7013,
+0.7075
+]
+},
+"498476CF-A343-4200-9DF0-0863477DB598_4_5005_c_c6zsli": {
+"subject": "Mammals",
+"title": "Dolphin",
+"confidence": 99,
+"box": [
+0.5085,
+0.4171,
+0.5935,
+0.4899
+]
+},
+"499450CD-25B6-420C-B10E-E859F97C28AF_1_105_c_nxnc1u": {
+"subject": "Insects and spiders",
+"title": "Sheet weaver",
+"species": "Sheet weaver",
+"scientific_name": "Linyphiidae",
+"confidence": 96,
+"tags": [
+"Spider"
+],
+"box": [
+0.4209,
+0.3871,
+0.5802,
+0.5146
+]
+},
+"49A6AFE8-1C13-46D2-A423-F500622CA38A_1_105_c_amamfp": {
+"subject": "Water life",
+"title": "Mantis shrimp",
+"species": "Mantis shrimp",
+"scientific_name": "Odontodactylus scyllarus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4913,
+0.4179,
+0.6337,
+0.6006
+]
+},
+"49B5956F-B9CA-4DC9-A468-0889F1D87CAB_1_105_c_hbffuz": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4122,
+0.3771,
+0.712,
+0.8656
+]
+},
+"4A503897-2BB6-4DC0-B73F-178DE2897161_1_105_c_mhexrx": {
+"subject": "Landscapes",
+"title": "Clouds in Sky"
+},
+"4A755A77-9CE3-4484-912F-3D4101F56F27_1_105_c_shupma": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.0038,
+0.2349,
+0.6797,
+0.9927
+]
+},
+"4A79E8BE-91DF-4028-944C-9413890BD7EF_1_105_c_irsynk": {
+"subject": "Insects and spiders",
+"title": "Orb weaver",
+"species": "Orb weaver",
+"scientific_name": "Araneidae",
+"confidence": 86,
+"tags": [
+"Spider"
+],
+"box": [
+0.4696,
+0.4565,
+0.514,
+0.5503
+]
+},
+"4BFEC313-2893-4510-BE21-DF952D9D6793_1_105_c_xsouux": {
+"subject": "City",
+"title": "Mosque Entrance"
+},
+"4C44B0AF-2D19-4761-B9E8-D89FB6700B82_4_5005_c_fqcdn6": {
+"subject": "Landscapes",
+"title": "Starry Sky and Rocky Landscape"
+},
+"4CD7293D-4FBF-4FF6-836B-5F7D50AC4AC9_1_105_c_vt85fx": {
+"subject": "City",
+"title": "Construction Crane"
+},
+"4CF7B45C-F8FB-4BF0-A018-A33AB1966525_1_105_c_oyrmgt": {
+"subject": "Birds",
+"title": "Little egret",
+"species": "Little egret",
+"scientific_name": "Egretta garzetta",
+"confidence": 97,
+"tags": [],
+"box": [
+0.5013,
+0.285,
+0.703,
+0.532
+]
+},
+"4DF90965-7C48-41B3-BC75-01EC46F9C49C_4_5005_c_qgjnos": {
+"subject": "Other",
+"title": "Sand on Ground"
+},
+"4E6F70C0-7036-4D11-A7F5-CB35BC1747F5_1_105_c_utghly": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4024,
+0.3629,
+0.7323,
+0.6688
+]
+},
+"4EEEF5EF-A7B0-40C5-A2FB-50A49E442DC0_1_105_c_tq39uc": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4624,
+0.4743,
+0.5436,
+0.6037
+]
+},
+"50754C65-8F2F-4C75-B5D2-A28E863121ED_1_105_c_sf4bsh": {
+"subject": "Birds",
+"title": "Great egret",
+"species": "Great egret",
+"scientific_name": "Ardea alba",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4771,
+0.1928,
+0.7584,
+0.605
+]
+},
+"51210A45-589B-4492-BA0A-8A3CC02B01EE_1_105_c_ipmajq": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 98,
+"box": [
+0.5068,
+0.4576,
+0.5347,
+0.5363
+]
+},
+"514EC31E-416A-4A0C-8149-8F4F2669B83F_1_105_c_xplq7b": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3545,
+0.1194,
+0.6848,
+0.794
+]
+},
+"51BFD78E-83F8-4372-9FBF-A42CD565BE00_4_5005_c_mcl1up": {
+"subject": "Landscapes",
+"title": "Night Sky Over Mountains"
+},
+"51DDB49D-B585-4C9D-85F2-57392293F814_1_105_c_w4el28": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4552,
+0.4159,
+0.5386,
+0.5047
+]
+},
+"52178AFB-7EB5-437E-AE57-3340E56ADCE3_1_105_c_wuebbv": {
+"subject": "Insects and spiders",
+"title": "Planthopper",
+"species": "Planthopper",
+"scientific_name": "Flatidae",
+"confidence": 85,
+"tags": [
+"Bug"
+],
+"box": [
+0.3509,
+0.389,
+0.5731,
+0.6085
+]
+},
+"526901E9-7E05-408D-91E7-BF44A5A3BA96_1_105_c_qf9oli": {
+"subject": "Landscapes",
+"title": "Sky and Sea"
+},
+"52B08EE5-363C-4645-BB22-0AC7CE8E48C5_1_105_c_vxridz": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.1422,
+0.3248,
+0.7377,
+0.8764
+]
+},
+"52C04784-745B-40D1-AAAB-A52A1374E062_1_105_c_xnyedy": {
+"subject": "Birds",
+"title": "Little grebe",
+"species": "Little grebe",
+"scientific_name": "Tachybaptus ruficollis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3787,
+0.4265,
+0.4802,
+0.5346
+]
+},
+"533AFBFD-0DDA-4832-B654-7D8992FEB3CA_1_105_c_z5izq3": {
+"subject": "Insects and spiders",
+"title": "Orb weaver",
+"species": "Orb weaver",
+"scientific_name": "Araneidae",
+"confidence": 92,
+"tags": [
+"Spider"
+],
+"box": [
+0.2601,
+0.0169,
+0.7155,
+0.982
+]
+},
+"53544982-0C3D-404B-96BF-5923CD78F314_1_105_c_mcnxoe": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3956,
+0.4031,
+0.6042,
+0.5771
+]
+},
+"537A18D6-9395-4DB0-849A-9E816C7C62A8_1_105_c_pz2d2d": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 70,
+"tags": [],
+"box": [
+0.3256,
+0.4615,
+0.6518,
+0.6992
+]
+},
+"5399401C-5EAB-4A9C-8DC6-C539ECB050B0_1_105_c_aee8b9": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3337,
+0.1334,
+0.6541,
+0.7031
+]
+},
+"53EBBA4B-8F9C-4658-AFAF-66D1782069F4_1_105_c_z30ybu": {
+"subject": "Insects and spiders",
+"title": "Jumping spider",
+"species": "Jumping spider",
+"scientific_name": "Salticidae",
+"confidence": 99,
+"tags": [],
+"box": [
+0.405,
+0.1528,
+0.6015,
+0.6094
+]
+},
+"5483AF65-8F8B-45EB-93D9-C7AEA72F98FE_1_102_o_viqolj": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0755,
+0.266,
+0.7496,
+0.6332
+]
+},
+"55620397-B3C9-4C7E-ACDC-BCFCB7E71350_1_105_c_zcofcf": {
+"subject": "Insects and spiders",
+"title": "Hoverfly",
+"species": "Hoverfly",
+"scientific_name": "Syrphidae",
+"confidence": 89,
+"tags": [],
+"box": [
+0.3961,
+0.4294,
+0.5412,
+0.5549
+]
+},
+"55867BC0-2583-4DCB-8863-CBAA85EE8DEF_1_105_c_jw12zf": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 73,
+"tags": [],
+"box": [
+0.2681,
+0.7794,
+0.3718,
+0.8267
+]
+},
+"55C6725D-7CB3-4CE5-B7B3-3A83312C522F_4_5005_c_zp8mje": {
+"subject": "Landscapes",
+"title": "Night Sky Above Mountain"
+},
+"55F3F1F9-612E-4742-A794-8A5BAD6CA39B_1_105_c_bj222g": {
+"subject": "Birds",
+"title": "Black-winged stilt",
+"species": "Black-winged stilt",
+"scientific_name": "Himantopus himantopus",
+"confidence": 99,
+"tags": [
+"Shorebird"
+],
+"box": [
+0.4272,
+0.3379,
+0.7147,
+0.8754
+]
+},
+"5614F6D8-C93D-4120-9C71-A51700FD0776_1_105_c_ew1elm": {
+"subject": "Insects and spiders",
+"title": "Lady beetle",
+"species": "Lady beetle",
+"scientific_name": "Coccinellidae",
+"confidence": 82,
+"tags": [],
+"box": [
+0.4651,
+0.4396,
+0.5395,
+0.533
+]
+},
+"56311CCB-6C6B-4AD8-8AC0-0BADDB097C0A_1_105_c_mobrw0": {
+"subject": "Water life",
+"title": "Common garter snake",
+"species": "Common garter snake",
+"scientific_name": "Thamnophis sirtalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4285,
+0.5011,
+0.7149,
+0.6424
+]
+},
+"56DCEDBE-AA92-4B19-8E92-50123D0A77BE_1_105_c_gvogqk": {
+"subject": "Landscapes",
+"title": "Rocky Cliff over Lake"
+},
+"56FD2520-B5CC-4657-A4D4-4DD984827535_1_105_c_xckioz": {
+"subject": "Plants",
+"title": "Flower in Bushes"
+},
+"57196A28-513E-4EAF-A93F-3DE66FEF6099_1_105_c_lbk2f2": {
+"subject": "Birds",
+"title": "House sparrow",
+"species": "House sparrow",
+"scientific_name": "Passer domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3939,
+0.3054,
+0.6062,
+0.7165
+]
+},
+"574A7840-A392-4AC4-96C1-8691ADA118C2_1_105_c_usvkex": {
+"subject": "Other",
+"title": "Vintage Car"
+},
+"58E78103-B19D-4A1B-B002-9C59FCA4D68E_1_105_c_qhlvon": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 97,
+"tags": [
+"Duck"
+],
+"box": [
+0.2907,
+0.3107,
+0.7443,
+0.6415
+]
+},
+"592A7194-C82B-4101-BD0F-EEFBE9354C75_1_105_c_abudzt": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 91,
+"tags": [],
+"box": [
+0.4834,
+0.3613,
+0.5574,
+0.5
+]
+},
+"596E2DE5-8161-4930-95E2-E3D642418820_1_105_c_sxsgsh": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3731,
+0.3764,
+0.5214,
+0.6245
+]
+},
+"59CE9871-87AE-4CB4-B224-3D53A8BAFA41_1_105_c_jrfb1s": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3769,
+0.341,
+0.5846,
+0.6198
+]
+},
+"5A1D9E7A-4BF3-41E4-8300-2435B2C47AB0_1_105_c_kldhpp": {
+"subject": "City",
+"title": "Tall Tower on Campus"
+},
+"5A2C29AE-7B54-42EE-943E-3CDB30414E17_1_105_c_jrrwso": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 94,
+"tags": [],
+"box": [
+0.2855,
+0.0653,
+0.5785,
+0.7891
+]
+},
+"5A6CEBB2-E931-4A4C-A631-06E97402F66F_1_105_c_ocunej": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4224,
+0.3453,
+0.5842,
+0.5574
+]
+},
+"5BFA32E8-2186-4A33-B034-A453B7151A03_1_105_c_xuuyd3": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 92,
+"tags": [],
+"box": [
+0.3677,
+0.6418,
+0.7102,
+0.8766
+]
+},
+"5C2D88E9-7089-4D9B-A834-E4B92D06CC75_1_105_c_rcdcuy": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 99,
+"tags": [
+"Duck"
+],
+"box": [
+0.2535,
+0.1608,
+0.6701,
+0.8389
+]
+},
+"5C551BB2-7627-41DD-9B72-A4497586DE52_1_105_c_tfjrp3": {
+"subject": "Insects and spiders",
+"title": "Hoverfly",
+"species": "Hoverfly",
+"scientific_name": "Syrphidae",
+"confidence": 73,
+"tags": [],
+"box": [
+0.4183,
+0.4277,
+0.4742,
+0.535
+]
+},
+"5C5848DD-D5BC-4345-8863-CA05B6C0E06E_1_105_c_fm0k8p": {
+"subject": "Birds",
+"title": "Rose-ringed parakeet",
+"species": "Rose-ringed parakeet",
+"scientific_name": "Psittacula krameri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4641,
+0.3852,
+0.5623,
+0.5042
+]
+},
+"5CA6FCCE-97CD-4D0D-A2F8-55E0EED6CB49_1_105_c_flgjmh": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 99,
+"box": [
+0.2756,
+0.389,
+0.5246,
+0.5699
+]
+},
+"5CBAFB46-F2C9-485A-A2C9-1180402FD623_1_105_c_xp1po1": {
+"subject": "Birds",
+"title": "Hawk",
+"confidence": 75,
+"box": [
+0.5957,
+0.4873,
+0.6804,
+0.5951
+]
+},
+"5CC4A5E2-24AE-49FE-BE56-8895AB6CC2DB_4_5005_c_si6cu4": {
+"subject": "Plants",
+"title": "Succulent",
+"species": "Succulent",
+"scientific_name": "Crassulaceae",
+"confidence": 98,
+"tags": []
+},
+"5CE93753-A756-4767-A04E-6EB19006E860_1_105_c_g0icvh": {
+"subject": "Insects and spiders",
+"title": "Long-legged fly",
+"species": "Long-legged fly",
+"scientific_name": "Condylostylus",
+"confidence": 74,
+"tags": [],
+"box": [
+0.4963,
+0.4636,
+0.5125,
+0.509
+]
+},
+"5D279988-8879-4516-982C-4DAA0A2A673A_1_105_c_o2mauq": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3294,
+0.0641,
+0.6889,
+0.8994
+]
+},
+"5D60EC82-07F7-4C05-BC9A-E9DFBB6FBC6E_1_105_c_okvfys": {
+"subject": "Birds",
+"title": "Egyptian goose",
+"species": "Egyptian goose",
+"scientific_name": "Alopochen aegyptiaca",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3526,
+0.4571,
+0.5421,
+0.5425
+]
+},
+"5D7800D3-5940-4880-8E02-B2A39F42B6A7_1_105_c_styrkx": {
+"subject": "Mammals",
+"title": "Dog",
+"species": "Dog",
+"scientific_name": "Canis lupus familiaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2855,
+0.2275,
+0.9582,
+0.9008
+]
+},
+"5EAD2F08-319A-479E-A64D-B139C5C7580F_1_105_c_uqx1nj": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4053,
+0.2838,
+0.8022,
+0.8222
+]
+},
+"5EB76E4A-14EA-402F-8862-D920DA2ED558_1_105_c_mga8jp": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3851,
+0.2554,
+0.7486,
+0.9925
+]
+},
+"5EC10338-47F6-4DAC-BC1C-059B27914E90_1_105_c_futdgh": {
+"subject": "Insects and spiders",
+"title": "Banded hairstreak",
+"species": "Banded hairstreak",
+"scientific_name": "Satyrium calanus",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.3583,
+0.3921,
+0.5351,
+0.6713
+]
+},
+"5F1E81AD-60E5-4259-8F28-3C71C5446ED5_1_105_c_aqyknd": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.4195,
+0.309,
+0.5061,
+0.5309
+]
+},
+"5F203AB3-9E97-4A2B-9B86-BFCCCB9DD482_1_105_c_oo1vsh": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2462,
+0.2727,
+0.6442,
+0.7988
+]
+},
+"600923EB-93B1-4D0D-8C26-DC0ECDB3084A_1_105_c_qdvgkd": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4639,
+0.4369,
+0.5403,
+0.5423
+]
+},
+"6187F4D1-23CF-405E-B8ED-1F1ED802CA08_1_105_c_ea0kzr": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4251,
+0.4597,
+0.5327,
+0.5954
+]
+},
+"619DEF2D-D9D3-4E46-9ACE-63553670A83B_1_105_c_zydph6": {
+"subject": "Birds",
+"title": "Rose-ringed parakeet",
+"species": "Rose-ringed parakeet",
+"scientific_name": "Psittacula krameri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2099,
+0.5552,
+0.5742,
+0.7537
+]
+},
+"6247D4A3-AAF2-47CA-9C77-FDB7247683A7_1_105_c_sxf2w8": {
+"subject": "Water life",
+"title": "Mantis shrimp",
+"species": "Mantis shrimp",
+"scientific_name": "Odontodactylus scyllarus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4492,
+0.4198,
+0.6612,
+0.6476
+]
+},
+"62877B55-67A3-4197-93BB-4F8EFC1F417F_1_105_c_zwn8im": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2698,
+0.4341,
+0.6212,
+0.5962
+]
+},
+"62CA3757-1473-4D61-A007-253BEB7E8729_1_105_c_enbiyb": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2768,
+0.4721,
+0.4283,
+0.6491
+]
+},
+"62D98870-891F-463B-86E3-1DE165D4C764_1_105_c_qplnxn": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 99,
+"tags": [
+"Falcon"
+],
+"box": [
+0.3848,
+0.4669,
+0.4819,
+0.6731
+]
+},
+"634B9281-FC20-4E3B-B83B-C52EE9AC3699_1_105_c_eohlw1": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4296,
+0.5501,
+0.8576,
+0.7134
+]
+},
+"63A43F80-B729-4E66-A2A2-86AB1D7B46B3_1_105_c_rfyjb1": {
+"subject": "Birds",
+"title": "Warbler",
+"confidence": 76,
+"box": [
+0.2117,
+0.3055,
+0.485,
+0.6188
+]
+},
+"63F5883E-E504-4569-84BB-8BABD8C441BF_1_201_a_ztropm": {
+"subject": "Water life",
+"title": "Mantis shrimp",
+"species": "Mantis shrimp",
+"scientific_name": "Odontodactylus scyllarus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3488,
+0.3489,
+0.651,
+0.625
+]
+},
+"642FB3F7-6CDE-426C-A8CD-BE41F9E0C28A_1_105_c_chtmcv": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3985,
+0.1455,
+0.6586,
+0.9876
+]
+},
+"6437C160-88A9-489A-9F05-4EED33D7FB68_1_105_c_gfnjt7": {
+"subject": "Other",
+"title": "Car Parked Near Trees"
+},
+"644F085B-2437-4E30-843D-42DD70B2788F_1_105_c_s5sefe": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2694,
+0.2425,
+0.4387,
+0.4904
+]
+},
+"6502D8BC-939D-4518-9FEC-5DAA23CA650D_1_105_c_dw41eg": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 93,
+"tags": [],
+"box": [
+0.5548,
+0.2165,
+0.7658,
+0.6382
+]
+},
+"650B76A4-0A51-4D3A-AEF9-F47EC56191C4_1_105_c_az8b5k": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3113,
+0.1589,
+0.8027,
+0.8785
+]
+},
+"6563C3E5-8F19-4ECF-A35F-03B4BD4FC193_1_105_c_fcwthc": {
+"subject": "Other",
+"title": "Old Car on Roadside"
+},
+"6591DAC9-5182-43EC-AE4F-0DFBBA3C5325_1_105_c_uibeim": {
+"subject": "Mammals",
+"title": "Mammal",
+"box": [
+0.4659,
+0.3937,
+0.534,
+0.5156
+]
+},
+"65966599-6F99-44E8-8DE9-F35D209ED1F1_1_105_c_edy4ez": {
+"subject": "Insects and spiders",
+"title": "Tussock moth caterpillar",
+"species": "Tussock moth caterpillar",
+"scientific_name": "Halysidota tessellaris",
+"confidence": 96,
+"tags": [],
+"box": [
+0.371,
+0.2978,
+0.5628,
+0.6172
+]
+},
+"6596DC92-092B-4D9E-BB60-557F38B2BA18_1_105_c_vmslmo": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2458,
+0.336,
+0.556,
+0.6264
+]
+},
+"661B7D8A-B9FC-4DB2-A38A-8CBD6CD868C7_1_105_c_axosug": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2709,
+0.3216,
+0.5688,
+0.6678
+]
+},
+"665249CF-05F8-4151-A9AF-9C3B7D1E0267_1_105_c_anh1qn": {
+"subject": "Birds",
+"title": "Red-winged blackbird",
+"species": "Red-winged blackbird",
+"scientific_name": "Agelaius phoeniceus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.7329,
+0.4655,
+0.8827,
+0.665
+]
+},
+"6665197A-24A6-41DB-9544-F7A180019B48_1_105_c_j28nuj": {
+"subject": "Birds",
+"title": "Warbler",
+"confidence": 80,
+"box": [
+0.432,
+0.2038,
+0.6558,
+0.5069
+]
+},
+"669047A4-A609-4C18-9512-A8F4B6B58351_1_105_c_d7zayi": {
+"subject": "Insects and spiders",
+"title": "Lady beetle",
+"species": "Lady beetle",
+"scientific_name": "Coccinellidae",
+"confidence": 88,
+"tags": [],
+"box": [
+0.4878,
+0.4701,
+0.5096,
+0.5153
+]
+},
+"66D78FCA-AB98-453A-82CF-AEFC5C85DF25_1_105_c_db4m4m": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3057,
+0.1634,
+0.5873,
+0.6767
+]
+},
+"68090053-7DFD-4999-A82B-91FC2F21CDB9_1_105_c_maenum": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 98,
+"tags": [],
+"box": [
+0.434,
+0.2114,
+0.5464,
+0.8325
+]
+},
+"68937DBD-67F1-4AA3-8695-E498E5BCAEB0_1_105_c_okjxtd": {
+"subject": "Landscapes",
+"title": "Sand Dunes at Sunset"
+},
+"69AD00CD-CA98-4973-8ED7-CD1093BF2DB8_1_105_c_h1jobx": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4229,
+0.2341,
+0.5216,
+0.5725
+]
+},
+"6ADC8C1D-4A31-42ED-BF71-C12D6306C0A2_4_5005_c_ahpyua": {
+"subject": "Landscapes",
+"title": "Starry Night Sky"
+},
+"6B2C9A69-E922-4F58-AC2A-C281B03AEDCC_1_105_c_q1kffp": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.4198,
+0.3101,
+0.5716,
+0.5997
+]
+},
+"6B9CE305-46E9-4967-9035-0E3DA00DFEC9_1_105_c_fupxqk": {
+"subject": "Landscapes",
+"title": "Blue Lake Shore"
+},
+"6D7C3B38-E1D6-46AC-B9C9-CCD977A24033_1_105_c_r4bjh1": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.3803,
+0.5244,
+0.4825,
+0.6004
+]
+},
+"6E2283F8-9518-45C9-83AF-B2D581C321FC_1_105_c_qjwny2": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 87,
+"tags": [
+"Duck"
+],
+"box": [
+0.4394,
+0.4648,
+0.6142,
+0.5692
+]
+},
+"6EA4B13D-D7DB-475A-9A77-CE22551A8DAE_1_105_c_aqwjns": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.305,
+0.1097,
+0.6027,
+0.6213
+]
+},
+"6EC633F8-C4CA-4D22-B9D9-7CEFCEDCF3C1_1_105_c_oa6apa": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3268,
+0.1696,
+0.3865,
+0.226
+]
+},
+"6F57DAB6-ECC0-4B4C-8A3B-0E344254C56B_1_105_c_uq2cic": {
+"subject": "Insects and spiders",
+"title": "Beetle",
+"confidence": 99,
+"box": [
+0.3978,
+0.4534,
+0.5312,
+0.5954
+]
+},
+"6FF55D3E-659B-44B5-8CBB-CA1399230BB4_1_105_c_gkovk8": {
+"subject": "City",
+"title": "Boats on River"
+},
+"7018F1A5-D48B-4ADD-B1DB-2B36227652FE_1_105_c_nlqcmx": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 89,
+"tags": [
+"Duck"
+],
+"box": [
+0.3043,
+0.1427,
+0.7319,
+0.9904
+]
+},
+"7027F8D9-ED36-40A2-A44D-345546FBB3D9_1_105_c_b70qsp": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4233,
+0.3589,
+0.5882,
+0.5674
+]
+},
+"70A11174-878A-4E0A-B9C5-EB5D6D43D980_1_105_c_hneaza": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.319,
+0.1621,
+0.7627,
+0.8934
+]
+},
+"70A3C46B-1269-4DE4-A119-BA71A71CD7C1_1_105_c_hmuosr": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2908,
+0.3011,
+0.6373,
+0.6454
+]
+},
+"70D0D089-19CC-475D-8868-998316BBC230_1_105_c_bklriv": {
+"subject": "Landscapes",
+"title": "Person in Park"
+},
+"712E27C5-4543-43D8-AE0A-325C4EFF47FE_1_105_c_k0nteq": {
+"subject": "City",
+"title": "Sunset by Pond"
+},
+"7172859A-9BF0-48DE-8A9A-B999B3DB8F6C_1_105_c_vepxbc": {
+"subject": "Other",
+"title": "Potted Plant on Window Sill"
+},
+"7275837B-FF68-447F-9B27-3BA937CEEF7F_1_105_c_twognx": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4876,
+0.5019,
+0.5116,
+0.5286
+]
+},
+"72B08FFF-E94E-44CD-A46B-3F6669056990_1_105_c_xsuwdn": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4943,
+0.4872,
+0.6519,
+0.7748
+]
+},
+"72DB820C-90D4-4A83-9BC1-3D19C8B57324_1_105_c_ovrs4l": {
+"subject": "Other",
+"title": "Seagulls on Statue"
+},
+"7300D4FC-30C2-431A-91E1-AAACAC3F4113_1_105_c_jnrdap": {
+"subject": "Other",
+"title": "Clock on Wall"
+},
+"73382AF9-6A27-48D5-803C-845636B182D7_1_105_c_jclsrh": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2702,
+0.2715,
+0.5618,
+0.7592
+]
+},
+"73A53CC6-50A5-4071-9618-E4D474FD9509_1_105_c_bclbl5": {
+"subject": "Other",
+"title": "Empty Bus Station"
+},
+"740295EB-1117-4C4C-961A-D3DBBECA07D9_1_105_c_lp0cxl": {
+"subject": "City",
+"title": "Mosque through Arched Doorway"
+},
+"743BDCE7-2FC6-4C7D-A65A-6E2B95622D6C_1_105_c_hjqubt": {
+"subject": "Birds",
+"title": "Eastern kingbird",
+"species": "Eastern kingbird",
+"scientific_name": "Tyrannus tyrannus",
+"confidence": 70,
+"tags": [
+"Flycatcher"
+],
+"box": [
+0.7567,
+0.4313,
+0.8266,
+0.5406
+]
+},
+"74570555-FFFA-48CF-BC93-E52EE31979B4_1_105_c_rrju5m": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.5288,
+0.2777,
+0.72,
+0.5317
+]
+},
+"74B9C6BC-CD57-4943-885D-0A6DAC1354F3_1_105_c_kdpibz": {
+"subject": "Birds",
+"title": "Baltimore oriole",
+"species": "Baltimore oriole",
+"scientific_name": "Icterus galbula",
+"confidence": 98,
+"tags": [],
+"box": [
+0.5069,
+0.3635,
+0.5732,
+0.6175
+]
+},
+"7530A6D0-1B40-478E-BEAE-FCFCA7414D5B_1_105_c_gej4d9": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.408,
+0.2485,
+0.5312,
+0.4246
+]
+},
+"7565B6D6-1B37-4288-B5CB-C716E1E0DD5F_1_105_c_urmwer": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4071,
+0.3759,
+0.5162,
+0.5994
+]
+},
+"765D587F-A070-4E54-B302-57B49EE5B2C9_1_105_c_piitic": {
+"subject": "Insects and spiders",
+"title": "Twelve-spotted skimmer",
+"species": "Twelve-spotted skimmer",
+"scientific_name": "Libellula pulchella",
+"confidence": 98,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.4038,
+0.3268,
+0.5978,
+0.7271
+]
+},
+"76C18521-F351-42AB-9E28-0876FB869D6D_1_105_c_miafnt": {
+"subject": "Plants",
+"title": "Trees and Bushes"
+},
+"7784C281-56E3-4C1E-AAB5-FA2807E57DC7_1_105_c_tgq6n2": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2182,
+0.0811,
+0.7463,
+0.9342
+]
+},
+"77E554EC-BB78-4A52-B6F0-A1111FDCFE82_1_105_c_xucprm": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2159,
+0.0029,
+0.6116,
+0.9596
+]
+},
+"77EC8212-52E1-4441-921E-F5E96D48BAE3_1_105_c_baeom3": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4871,
+0.3956,
+0.9356,
+0.7189
+]
+},
+"78BFF312-3F9A-45B3-BB68-C689B8BFE0CC_4_5005_c_sujsps": {
+"subject": "Plants",
+"title": "Red ginger",
+"species": "Red ginger",
+"scientific_name": "Alpinia purpurata",
+"confidence": 99,
+"tags": []
+},
+"78F1A6DD-266C-4E8F-B3CC-8499088945AB_1_105_c_pnerpv": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.451,
+0.3942,
+0.5348,
+0.5781
+]
+},
+"793448C9-AE4A-4898-83E5-C443BE931796_1_105_c_sydc9e": {
+"subject": "Birds",
+"title": "Rose-ringed parakeet",
+"species": "Rose-ringed parakeet",
+"scientific_name": "Psittacula krameri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1808,
+0.5187,
+0.5372,
+0.71
+]
+},
+"793DD4BA-CCFD-42E2-8BF7-1A6E23386F0B_1_105_c_ktjtvj": {
+"subject": "Landscapes",
+"title": "Sky and Clouds"
+},
+"7A39B4EC-8417-4080-8C63-AF30DEA1B08B_1_105_c_a9ggve": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.449,
+0.4809,
+0.5495,
+0.8216
+]
+},
+"7A5224CD-85BB-4AAF-AF0D-880A3267E12E_1_105_c_t1vt6z": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4195,
+0.2545,
+0.6398,
+0.6066
+]
+},
+"7AC146E8-C819-454D-A66B-C70D7ED9356E_1_105_c_rjdypa": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3318,
+0.4086,
+0.5489,
+0.6416
+]
+},
+"7ACF36B8-C9AA-45F9-9E5B-C3B1661903C0_1_105_c_h8kiw3": {
+"subject": "Insects and spiders",
+"title": "Damselfly",
+"confidence": 99,
+"box": [
+0.3995,
+0.4296,
+0.8347,
+0.6181
+]
+},
+"7B63D004-187A-4BC6-AA08-A8741C61B2B0_1_105_c_uhyiwl": {
+"subject": "Insects and spiders",
+"title": "Katydid",
+"species": "Katydid",
+"scientific_name": "Tettigoniidae",
+"confidence": 99,
+"tags": [
+"Grasshopper"
+],
+"box": [
+0.4687,
+0.4542,
+0.5789,
+0.5605
+]
+},
+"7BB2AA01-6804-420C-9071-A63EC514DE04_1_105_c_pm2ajx": {
+"subject": "Insects and spiders",
+"title": "Hoverfly",
+"species": "Hoverfly",
+"scientific_name": "Syrphidae",
+"confidence": 78,
+"tags": [],
+"box": [
+0.4364,
+0.4569,
+0.5384,
+0.548
+]
+},
+"7C5EC240-AA71-4716-8ED7-9F363DA6242E_1_105_c_jqi3wj": {
+"subject": "Insects and spiders",
+"title": "Twelve-spotted skimmer",
+"species": "Twelve-spotted skimmer",
+"scientific_name": "Libellula pulchella",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.3144,
+0.2187,
+0.84,
+0.7726
+]
+},
+"7C72D9CF-745B-45E2-908F-DA81158AA8DE_1_105_c_y9oxlx": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3288,
+0.0138,
+0.6693,
+0.8275
+]
+},
+"7C9D5506-5D93-44AB-9160-DA3D5695EA3D_1_105_c_hn6sox": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1495,
+0.2963,
+0.6611,
+0.898
+]
+},
+"7CA3ED52-C7CE-40A8-876F-A710DA89F495_1_105_c_beuco0": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.7812,
+0.5688,
+0.9167,
+0.9003
+]
+},
+"7CBC66A8-93DD-4AF2-81C9-C041844F73BC_1_105_c_scyrea": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 99,
+"tags": [
+"Duck"
+],
+"box": [
+0.287,
+0.4462,
+0.6831,
+0.7407
+]
+},
+"7CD36533-0A09-4488-99D3-29FDB73118C4_1_105_c_bxht6c": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.486,
+0.3391,
+0.6509,
+0.753
+]
+},
+"7D10A885-3A21-431C-B371-A49C97D7966E_1_102_o_m4ecaq": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2951,
+0.1167,
+0.8126,
+0.8767
+]
+},
+"7D7D98BC-5CB5-41B3-9A17-2AD977E46C51_1_105_c_u1w6yu": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5002,
+0.4257,
+0.9958,
+0.6734
+]
+},
+"7DAEDDE0-003D-4C48-8FE0-D7E593564740_1_105_c_iwyvfr": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4041,
+0.3418,
+0.7365,
+0.6773
+]
+},
+"7DD1FA7C-7B63-4EF2-BA89-A21F480E6E74_1_105_c_bs0vth": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3581,
+0.2941,
+0.7641,
+0.8613
+]
+},
+"7E4E6876-D4AF-4C36-AAB9-ECD82204770B_1_105_c_ves5az": {
+"subject": "Insects and spiders",
+"title": "Fly",
+"confidence": 86,
+"box": [
+0.4661,
+0.3489,
+0.5231,
+0.4521
+]
+},
+"7E6DB344-326D-44DE-8D4A-49E57608F481_1_105_c_fqqwaw": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 94,
+"tags": [],
+"box": [
+0.4128,
+0.4182,
+0.5563,
+0.5963
+]
+},
+"7E8B245D-8A27-4F44-BA73-7C8DF28D3931_1_105_c_bath0m": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4128,
+0.3648,
+0.5196,
+0.5519
+]
+},
+"7ECFF70A-9803-41E5-BD94-ACE42EE5C1D7_1_105_c_uqp6lz": {
+"subject": "Birds",
+"title": "Red-winged blackbird",
+"species": "Red-winged blackbird",
+"scientific_name": "Agelaius phoeniceus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1374,
+0.2154,
+0.6775,
+0.63
+]
+},
+"7F98659A-CF3C-4B4E-BE48-B97C8611F301_1_105_c_yishih": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 72,
+"tags": [],
+"box": [
+0.0022,
+0.1367,
+0.6707,
+0.7233
+]
+},
+"7FA18496-CEB5-41F4-B88D-53DCCC723287_1_105_c_bgxt8v": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.004,
+0.1887,
+0.6797,
+0.7695
+]
+},
+"7FEC2FD1-8075-4E07-90EF-913C896C936B_1_105_c_pwueie": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4451,
+0.3349,
+0.5575,
+0.874
+]
+},
+"8006E753-5949-4DA1-B722-95B03FB45A0F_1_105_c_anulen": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0794,
+0.2645,
+0.4626,
+0.5956
+]
+},
+"80078463-B435-42CA-A3A3-B9F40032B3BA_1_105_c_nx51yg": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3601,
+0.4122,
+0.6141,
+0.5967
+]
+},
+"810C1C24-1A13-4F03-9FD0-270DBA8658AD_1_105_c_zhi3gy": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2917,
+0.2508,
+0.5797,
+0.5329
+]
+},
+"8145B83F-0AC6-4C64-AC33-84A16A7AA522_1_105_c_berfco": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4034,
+0.139,
+0.7201,
+0.9882
+]
+},
+"81695767-86A1-48FB-9CA6-9E154F15BBB4_1_105_c_xrqsjo": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2222,
+0.3803,
+0.5413,
+0.7336
+]
+},
+"8184B3EA-1E69-4E5A-B1DA-0E7CA5E2B618_1_105_c_bv1w8v": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3658,
+0.3709,
+0.5631,
+0.6569
+]
+},
+"8262B028-BD18-4163-8C63-ED89335E2FFE_1_105_c_lu8caj": {
+"subject": "Birds",
+"title": "Egyptian goose",
+"species": "Egyptian goose",
+"scientific_name": "Alopochen aegyptiaca",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4428,
+0.396,
+0.6942,
+0.8424
+]
+},
+"82827537-18AF-4E51-BF0A-C872582A8BB2_1_105_c_n9ntju": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4547,
+0.3505,
+0.5544,
+0.4301
+]
+},
+"83536909-85C7-4E1B-B582-7FB852CCD682_1_105_c_vfar3h": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4579,
+0.1537,
+0.9609,
+0.5762
+]
+},
+"83FCC346-3D35-49B3-B96F-BE04C068643F_1_105_c_wrhtsb": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4575,
+0.4595,
+0.7144,
+0.6704
+]
+},
+"849C12E8-ECAF-4F4D-BCE4-5D1313792FF5_1_105_c_rfezaf": {
+"subject": "Insects and spiders",
+"title": "Fly",
+"confidence": 96,
+"box": [
+0.4438,
+0.4498,
+0.5674,
+0.7131
+]
+},
+"84AF5CBE-ABD9-48DB-9E18-84E327491755_1_105_c_r457su": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4071,
+0.283,
+0.6826,
+0.6514
+]
+},
+"84E0C3BB-08F5-4AC7-AC09-3D2255AC97E3_1_105_c_khgwho": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4247,
+0.2966,
+0.5772,
+0.6089
+]
+},
+"84FC0102-B04E-4BF6-A521-1AA05CA44631_1_105_c_ontxea": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 98,
+"tags": [],
+"box": [
+0.2671,
+0.4373,
+0.6398,
+0.5961
+]
+},
+"85C4BFA0-92C1-4DEB-91DD-17A5AD213F59_1_105_c_iu9hag": {
+"subject": "Insects and spiders",
+"title": "Orb weaver",
+"species": "Orb weaver",
+"scientific_name": "Araneidae",
+"confidence": 77,
+"tags": [
+"Spider"
+],
+"box": [
+0.4929,
+0.5172,
+0.5182,
+0.5585
+]
+},
+"85E4C04D-016F-4BC6-AE99-6417C226150B_1_105_c_dzfa0w": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4307,
+0.2756,
+0.6567,
+0.6887
+]
+},
+"85FBEB72-7570-4934-806A-94EBA8BDB48E_1_105_c_t8v1re": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3858,
+0.0867,
+0.7147,
+0.9899
+]
+},
+"8639EFA6-62BB-4BE5-8FA2-90471F864AEB_4_5005_c_wt84ui": {
+"subject": "Plants",
+"title": "Fig tree",
+"species": "Fig tree",
+"scientific_name": "Ficus",
+"confidence": 87,
+"tags": []
+},
+"86414133-CD23-4F17-8281-90B6A3C30A4C_1_201_a_xfnody": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1986,
+0.1715,
+0.4397,
+0.8633
+]
+},
+"87513D59-3A55-4118-BAD2-5917F8DEEBB1_1_102_a_dksfr8": {
+"subject": "Water life",
+"title": "Discus",
+"species": "Discus",
+"scientific_name": "Symphysodon aequifasciatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0604,
+0.1649,
+0.9261,
+0.8656
+]
+},
+"877BE85E-E9E3-4521-A5C2-0FF9EB1663BE_1_105_c_xew6qm": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2148,
+0.3578,
+0.8727,
+0.7286
+]
+},
+"8781104E-5F20-4A9F-921E-60F1445BB931_1_105_c_qpskoi": {
+"subject": "Water life",
+"title": "Hermit crab",
+"species": "Hermit crab",
+"scientific_name": "Paguroidea",
+"confidence": 91,
+"tags": [],
+"box": [
+0.3625,
+0.5226,
+0.5302,
+0.6615
+]
+},
+"87949A8E-32FA-4EF3-B5DF-5214A42497BC_1_105_c_dxnldh": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 87,
+"tags": [],
+"box": [
+0.6176,
+0.5529,
+0.997,
+0.8159
+]
+},
+"879F58D8-C027-4984-905C-C2B30B90AF7C_1_105_c_zdkhxa": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 87,
+"tags": [],
+"box": [
+0.4423,
+0.3682,
+0.7556,
+0.754
+]
+},
+"87AEBA37-6E9B-44FD-94E1-653A20AA31E2_1_105_c_pdvxuu": {
+"subject": "Insects and spiders",
+"title": "Lady beetle",
+"species": "Lady beetle",
+"scientific_name": "Coccinellidae",
+"confidence": 93,
+"tags": [],
+"box": [
+0.4643,
+0.4589,
+0.5,
+0.5283
+]
+},
+"87D13B7A-01FA-434B-9400-8A00BF7D58F4_1_105_c_a5yfty": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4413,
+0.3171,
+0.5437,
+0.4103
+]
+},
+"87FFEC99-90B0-4A50-B3E1-17EA704FC572_1_105_c_qpesvz": {
+"subject": "Birds",
+"title": "Red-bellied woodpecker",
+"species": "Red-bellied woodpecker",
+"scientific_name": "Melanerpes carolinus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2595,
+0.3285,
+0.427,
+0.7379
+]
+},
+"88F3A30F-7F3C-447C-9BD3-399C15E16C83_1_105_c_b6ekgr": {
+"subject": "Mammals",
+"title": "Dog",
+"species": "Dog",
+"scientific_name": "Canis lupus familiaris",
+"confidence": 96,
+"tags": [],
+"box": [
+0.1117,
+0.3263,
+0.5144,
+0.6377
+]
+},
+"8903E435-5BF2-47C3-8399-DAD6AC54E9E6_1_105_c_uvcdlc": {
+"subject": "Insects and spiders",
+"title": "Northern paper wasp",
+"species": "Northern paper wasp",
+"scientific_name": "Polistes fuscatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.438,
+0.2225,
+0.6452,
+0.5212
+]
+},
+"892D4CE5-F034-44B0-BEAA-2E972381DB00_1_105_c_dircer": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4002,
+0.3641,
+0.5302,
+0.8176
+]
+},
+"8941D77F-AF4E-4159-97BC-671C1315D0EF_1_105_c_kxrfnk": {
+"subject": "Insects and spiders",
+"title": "Fly",
+"confidence": 95,
+"box": [
+0.427,
+0.3838,
+0.5235,
+0.5083
+]
+},
+"89C39239-75B5-41AB-84D0-3D48AA9E6997_1_105_c_ls2vou": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1079,
+0.1617,
+0.8434,
+0.7782
+]
+},
+"8A83D344-0771-4FC9-8032-CA42A37A3D80_1_102_a_iyspux": {
+"subject": "Plants",
+"title": "Succulent",
+"species": "Succulent",
+"scientific_name": "Crassulaceae",
+"confidence": 98,
+"tags": []
+},
+"8B540626-3827-45FD-A77F-A36990ADC5F1_1_105_c_jeccdc": {
+"subject": "Birds",
+"title": "Red-bellied woodpecker",
+"species": "Red-bellied woodpecker",
+"scientific_name": "Melanerpes carolinus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3387,
+0.4954,
+0.5346,
+0.6713
+]
+},
+"8B89E4C6-0B4B-4C58-98D1-5637AB43AC49_1_105_c_ltyrxk": {
+"subject": "Plants",
+"title": "Moss",
+"species": "Moss",
+"scientific_name": "Bryophyta",
+"confidence": 95,
+"tags": []
+},
+"8BC27A22-D429-4D43-A65C-98EF249FB7F0_1_105_c_kfyswi": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3006,
+0.4087,
+0.54,
+0.6399
+]
+},
+"8C522BCD-306C-4B57-9453-22E46457005C_1_105_c_c71hfu": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4464,
+0.3889,
+0.5627,
+0.8462
+]
+},
+"8C9B921B-80A5-438C-95F4-94A0C31459B2_1_105_c_vq4f7k": {
+"subject": "Insects and spiders",
+"title": "Banded hairstreak",
+"species": "Banded hairstreak",
+"scientific_name": "Satyrium calanus",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.4018,
+0.1926,
+0.6009,
+0.5328
+]
+},
+"8D8BBAD1-EE17-44E0-A5C9-4B3186C73960_1_105_c_ig1igt": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 97,
+"tags": [],
+"box": [
+0.4353,
+0.4575,
+0.494,
+0.5379
+]
+},
+"8DC0597B-2313-4C49-BC7F-9D9BE3B00F06_1_105_c_gf05ld": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4108,
+0.3405,
+0.6817,
+0.7402
+]
+},
+"8E8D1421-0F05-449A-96F1-B183CAA14E93_1_105_c_zz7tjo": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.317,
+0.2249,
+0.7529,
+0.7047
+]
+},
+"8EBB910B-489A-4FA4-A0E4-1634EB8AF516_1_105_c_pjsucf": {
+"subject": "Insects and spiders",
+"title": "Common eastern bumble bee",
+"species": "Common eastern bumble bee",
+"scientific_name": "Bombus impatiens",
+"confidence": 98,
+"tags": [],
+"box": [
+0.5015,
+0.3287,
+0.7624,
+0.6354
+]
+},
+"8ED5C3CA-EA80-4628-9A99-93508E798215_1_105_c_znlvjs": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 99,
+"box": [
+0.4356,
+0.5002,
+0.5598,
+0.5827
+]
+},
+"8EE5ACE6-D345-4771-A9D3-6E063B930CFE_1_105_c_pqlsur": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 92,
+"tags": [],
+"box": [
+0.3944,
+0.4146,
+0.5341,
+0.5972
+]
+},
+"8F057CE7-69E5-4158-863E-68ACE23B6FC9_1_105_c_nhh1yq": {
+"subject": "Insects and spiders",
+"title": "Japanese beetle",
+"species": "Japanese beetle",
+"scientific_name": "Popillia japonica",
+"confidence": 99,
+"tags": [],
+"box": [
+0.312,
+0.0994,
+0.7453,
+0.9397
+]
+},
+"8F0DC9B9-8035-47AE-87B4-FE71C70E3BE5_1_105_c_lhauf7": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 87,
+"tags": [],
+"box": [
+0.4116,
+0.3413,
+0.5066,
+0.5484
+]
+},
+"90C82F3F-B275-4240-B25A-1CE375EBF9AD_1_105_c_zmquz8": {
+"subject": "Water life",
+"title": "Leather coral",
+"species": "Leather coral",
+"scientific_name": "Sarcophyton",
+"confidence": 71,
+"tags": [],
+"box": [
+0.0035,
+0.0021,
+0.8972,
+0.9941
+]
+},
+"916DFAB3-BB15-49D3-9A50-17608DAAF919_1_105_c_lulbd4": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4253,
+0.3016,
+0.9978,
+0.8
+]
+},
+"91B54B26-6BD5-41F8-99AB-473ACBA5FBBF_4_5005_c_vl2u2t": {
+"subject": "Landscapes",
+"title": "Starry Sky Over Mountains"
+},
+"91E1DB72-085D-4FF7-9CB5-64699ED05D13_1_105_c_xaukar": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.2914,
+0.3373,
+0.6152,
+0.9049
+]
+},
+"91E856FB-B92E-4F51-8856-AD694DEC1FCF_1_105_c_xtt1nu": {
+"subject": "Birds",
+"title": "Swan",
+"confidence": 99,
+"box": [
+0.4386,
+0.3894,
+0.5731,
+0.594
+]
+},
+"921A8BC4-F3B4-4886-BE6A-80D20459A1A9_1_105_c_b5fxy0": {
+"subject": "Mammals",
+"title": "Dog",
+"species": "Dog",
+"scientific_name": "Canis lupus familiaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4183,
+0.1282,
+0.7036,
+0.5266
+]
+},
+"9346EF7E-B8BF-4E74-9BA0-F7BBA9C623AA_1_105_c_jhhzvh": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 99,
+"box": [
+0.421,
+0.447,
+0.5218,
+0.5427
+]
+},
+"9373D815-267E-4282-828F-6BCB86AFEDA9_1_105_c_hmkzxw": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3355,
+0.1507,
+0.6602,
+0.7227
+]
+},
+"93B2669F-F292-403E-AE06-20F74AB0CBEE_1_105_c_tyll0y": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.1226,
+0.171,
+0.6676,
+0.5455
+]
+},
+"93C830B2-5EED-40A8-99A5-DC9987384BB0_1_105_c_e4ol0w": {
+"subject": "Landscapes",
+"title": "Sunset Over City Skyline"
+},
+"93FDD2C4-7547-4675-BF90-2AD32C5AD093_1_105_c_griejj": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.5153,
+0.4578,
+0.5381,
+0.4914
+]
+},
+"940ECD5F-FBD1-4339-B36B-1981AA1AC59D_1_105_c_enxajg": {
+"subject": "Landscapes",
+"title": "Tall Pine Tree by River"
+},
+"9420F532-8EA2-43D0-B6B3-199CB590635D_1_105_c_swh9oh": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 88,
+"tags": [],
+"box": [
+0.4113,
+0.4144,
+0.7413,
+0.8053
+]
+},
+"9448B050-9E33-4276-BCB1-5249C4AFFF1D_1_105_c_r9nx7t": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 91,
+"tags": [],
+"box": [
+0.3908,
+0.3449,
+0.6831,
+0.6197
+]
+},
+"94778F43-1552-4E39-BEBE-E844A550C9B7_1_105_c_qpfwcg": {
+"subject": "Landscapes",
+"title": "Building Near Trees"
+},
+"94BC6403-0529-4641-88A3-5273EA0B5773_1_105_c_aelkgy": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1516,
+0.0658,
+0.6866,
+0.8716
+]
+},
+"94D1C5A5-9E04-4A15-B1B7-BFA1C2D24E55_1_105_c_dtjknn": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3152,
+0.233,
+0.6738,
+0.6229
+]
+},
+"970C1D53-C573-4ECF-B979-EE22FE02288E_1_105_c_jrvepu": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4967,
+0.4523,
+0.5803,
+0.5323
+]
+},
+"97127397-EC5B-4B51-8804-6A2351ED781F_1_102_o_q7g9pd": {
+"subject": "Insects and spiders",
+"title": "Orb weaver",
+"species": "Orb weaver",
+"scientific_name": "Araneidae",
+"confidence": 91,
+"tags": [
+"Spider"
+],
+"box": [
+0.2595,
+0.0179,
+0.7166,
+0.9829
+]
+},
+"974DF46A-B7AF-4DF3-9CAA-41EA1291D19A_1_105_c_jc60il": {
+"subject": "Water life",
+"title": "Clownfish",
+"species": "Clownfish",
+"scientific_name": "Amphiprion ocellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2911,
+0.472,
+0.5678,
+0.696
+]
+},
+"977FF16C-4FFD-486A-8CEC-72B12C4C78E9_1_105_c_t5tp0e": {
+"subject": "Birds",
+"title": "Egyptian goose",
+"species": "Egyptian goose",
+"scientific_name": "Alopochen aegyptiaca",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3754,
+0.4649,
+0.5747,
+0.557
+]
+},
+"981A1C18-DD91-4BDA-B6C7-AEC0793699B1_1_105_c_zbcv64": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3052,
+0.0863,
+0.8587,
+0.8103
+]
+},
+"9882A08C-6CBD-4CF9-B096-CF14FA859A2D_1_105_c_z1msnu": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4199,
+0.308,
+0.5065,
+0.5306
+]
+},
+"98B5591F-4485-4C9D-A2E4-20072920696D_1_102_o_rflqgx": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4096,
+0.3763,
+0.7121,
+0.8741
+]
+},
+"98E15E66-5A73-4A6C-BC26-CD4092651353_1_105_c_szowco": {
+"subject": "Water life",
+"title": "Electric blue hap",
+"species": "Electric blue hap",
+"scientific_name": "Sciaenochromis fryeri",
+"confidence": 99,
+"tags": [
+"Cichlid"
+],
+"box": [
+0.1274,
+0.355,
+0.6507,
+0.7259
+]
+},
+"992097B3-F870-43B0-8FD7-30C58EDA3D43_1_105_c_nolyzf": {
+"subject": "Birds",
+"title": "Greater flamingo",
+"species": "Greater flamingo",
+"scientific_name": "Phoenicopterus roseus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3372,
+0.3278,
+0.5419,
+0.7299
+]
+},
+"997D9E14-35A9-4952-9EC5-C1A16F78ACE3_1_105_c_a4ztnp": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5214,
+0.4471,
+0.5764,
+0.5322
+]
+},
+"99A711A9-95C5-4857-816D-DBFF55667AD7_1_105_c_gnzaez": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2199,
+0.29,
+0.645,
+0.7567
+]
+},
+"99D78279-6AC8-4410-B063-F07F34F35A87_1_105_c_odkklw": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3704,
+0.4459,
+0.527,
+0.7017
+]
+},
+"9A09841F-B247-4FDC-AAD0-0DADD96DF604_1_105_c_nhicwo": {
+"subject": "Insects and spiders",
+"title": "Banded hairstreak",
+"species": "Banded hairstreak",
+"scientific_name": "Satyrium calanus",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.4209,
+0.2937,
+0.5621,
+0.5101
+]
+},
+"9A16E79C-C3A9-41D0-9EE3-F56947A692F7_1_105_c_ejecnd": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2644,
+0.0453,
+0.5603,
+0.7936
+]
+},
+"9A62BF41-19C2-4BF7-B10A-7548F0CFB882_1_105_c_svhnua": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5118,
+0.3886,
+0.7052,
+0.7448
+]
+},
+"9A6B7B32-4EF2-441F-9F9D-D726E030BB3E_1_105_c_ffubom": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3717,
+0.2441,
+0.7431,
+0.8213
+]
+},
+"9A85954B-F2E7-4065-AF4A-A4BBC3BCA070_1_105_c_dliz2g": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4488,
+0.308,
+0.5982,
+0.6549
+]
+},
+"9B075E3F-CE85-4D36-9853-FD248EBE5E31_1_105_c_tfzv8s": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 97,
+"tags": [],
+"box": [
+0.0024,
+0.3614,
+0.3805,
+0.8504
+]
+},
+"9B106F6E-0D78-4BDA-A268-CCA8614F9480_1_105_c_pp7o3p": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4496,
+0.4809,
+0.5487,
+0.8138
+]
+},
+"9C5094AA-13B5-463C-8D8D-9D03EBD05BCB_1_105_c_wkw2lr": {
+"subject": "Insects and spiders",
+"title": "Bug",
+"confidence": 84,
+"box": [
+0.3532,
+0.1682,
+0.5848,
+0.5706
+]
+},
+"9C70EDA7-063B-4F4E-9497-32E17385C027_1_201_a_zpbxfb": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5363,
+0.1888,
+0.8139,
+0.8743
+]
+},
+"9C7369BD-D230-414D-8EF0-9C6251C25CEF_1_105_c_whrijz": {
+"subject": "Other",
+"title": "Jets Flying Through Blue Sky"
+},
+"9CAC421F-20E1-40BC-918D-BDEB03450087_1_105_c_nvmest": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3802,
+0.3419,
+0.5336,
+0.5894
+]
+},
+"9CF22E30-DDEB-486F-B2EF-7C1D99B5C98C_1_105_c_cjuqnu": {
+"subject": "Insects and spiders",
+"title": "Japanese beetle",
+"species": "Japanese beetle",
+"scientific_name": "Popillia japonica",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3792,
+0.406,
+0.5491,
+0.5678
+]
+},
+"9DB894F3-611E-4BD2-A69C-8318A0B92814_1_105_c_jmweg6": {
+"subject": "Insects and spiders",
+"title": "Banded hairstreak",
+"species": "Banded hairstreak",
+"scientific_name": "Satyrium calanus",
+"confidence": 99,
+"tags": [
+"Butterfly"
+],
+"box": [
+0.3415,
+0.1379,
+0.6056,
+0.5976
+]
+},
+"9EB911F5-755F-43C9-A4D7-F045729DBAE6_1_105_c_cyzchr": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.1915,
+0.5053,
+0.4129,
+0.795
+]
+},
+"9EDD2768-CD16-49C2-A054-B03A57AE452E_1_102_a_ruk2fh": {
+"subject": "Plants",
+"title": "Cactus",
+"species": "Cactus",
+"scientific_name": "Cactaceae",
+"confidence": 98,
+"tags": []
+},
+"9F2C22DE-91B1-4ECA-927A-9D528911FCA4_1_105_c_l0zmfn": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4769,
+0.4282,
+0.6312,
+0.5952
+]
+},
+"9F2C574B-AFB0-4E62-810E-5DAE0806DDE5_1_105_c_bxocxe": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4207,
+0.2392,
+0.5543,
+0.7082
+]
+},
+"9F4E190E-A187-47E1-BD34-891606AA8D5E_1_105_c_prl6q4": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 78,
+"tags": [
+"Duck"
+],
+"box": [
+0.4526,
+0.1882,
+0.9965,
+0.6457
+]
+},
+"9F9477DA-9E78-488E-9E16-6A03E5FA15ED_1_105_c_yu2mhi": {
+"subject": "Insects and spiders",
+"title": "Meadowhawk",
+"species": "Meadowhawk",
+"scientific_name": "Sympetrum",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.3398,
+0.4039,
+0.6972,
+0.7507
+]
+},
+"9FCAA27C-FB63-46FC-A660-6C2141426935_1_105_c_qxsodf": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 90,
+"tags": [],
+"box": [
+0.182,
+0.1857,
+0.5359,
+0.6779
+]
+},
+"A041410B-F06A-470C-BDC2-44FD1876CDD6_1_105_c_wvyihu": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5025,
+0.5149,
+0.5897,
+0.6246
+]
+},
+"A17C305B-3E25-48FC-8F52-858224DBFB92_1_105_c_ttp9qa": {
+"subject": "Birds",
+"title": "American robin",
+"species": "American robin",
+"scientific_name": "Turdus migratorius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4264,
+0.3446,
+0.4965,
+0.46
+]
+},
+"A186262B-6EA8-469E-A805-2BDEE4433E59_1_105_c_y55syk": {
+"subject": "Birds",
+"title": "Black-winged stilt",
+"species": "Black-winged stilt",
+"scientific_name": "Himantopus himantopus",
+"confidence": 99,
+"tags": [
+"Shorebird"
+],
+"box": [
+0.4272,
+0.4077,
+0.6825,
+0.7261
+]
+},
+"A1A53861-C856-4C7D-8903-3055E8832F7F_1_102_o_dpvofw": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 92,
+"tags": [],
+"box": [
+0.4429,
+0.3824,
+0.7084,
+0.6495
+]
+},
+"A22933EF-E70E-4E4D-829A-CBDAD75D3FE3_4_5005_c_p9zcwy": {
+"subject": "Mammals",
+"title": "Goat",
+"species": "Goat",
+"scientific_name": "Capra hircus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5561,
+0.6304,
+0.828,
+0.7983
+]
+},
+"A2C318F5-A68B-4F4B-90CA-1581B52A6C92_1_105_c_hsnvn0": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2427,
+0.3298,
+0.6053,
+0.8555
+]
+},
+"A313F240-8FA7-4F3C-8F05-FC976154AA2B_1_102_o_rphven": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2141,
+0.1555,
+0.8658,
+0.8732
+]
+},
+"A393AFF5-8618-4CDB-B19F-97A25ABD2657_1_105_c_mz3ktu": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4452,
+0.4962,
+0.5284,
+0.5543
+]
+},
+"A3C78FDF-5C80-4B60-ABCF-3726AFB02E6D_1_105_c_q6hit7": {
+"subject": "City",
+"title": "Sun and Buildings at Sunrise"
+},
+"A4103736-45FB-4C0F-818A-6CBDC195E986_1_105_c_ippfkc": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3292,
+0.2223,
+0.5969,
+0.7597
+]
+},
+"A45E5408-FEDA-4D27-9B39-44C40081F834_1_105_c_jsdtzx": {
+"subject": "Birds",
+"title": "Red-bellied woodpecker",
+"species": "Red-bellied woodpecker",
+"scientific_name": "Melanerpes carolinus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5139,
+0.2678,
+0.6676,
+0.7296
+]
+},
+"A49F3237-49BA-442C-82D4-DCC02441DF9B_1_105_c_h22io5": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 90,
+"tags": [],
+"box": [
+0.532,
+0.2267,
+0.7633,
+0.6501
+]
+},
+"A4FAAE48-F61F-420B-AE75-15EE8E526F15_1_105_c_pwhfqt": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.333,
+0.3005,
+0.7601,
+0.5932
+]
+},
+"A5241D0D-C2BE-4197-B424-6EACD3F8412E_1_105_c_gopa6q": {
+"subject": "Landscapes",
+"title": "Cliffs by Ocean"
+},
+"A53A8F21-B37A-41B7-BD9C-A5AFF6C361FD_1_105_c_dko61g": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 97,
+"tags": [
+"Duck"
+],
+"box": [
+0.3912,
+0.3961,
+0.7126,
+0.6845
+]
+},
+"A555A9C2-293E-46F1-91DF-A8A91F8953AE_1_105_c_g4itjw": {
+"subject": "Insects and spiders",
+"title": "Bee",
+"confidence": 90,
+"box": [
+0.4144,
+0.4341,
+0.57,
+0.6024
+]
+},
+"A5801513-CCE4-4AE0-BD86-388898036D32_1_105_c_tthrku": {
+"subject": "Water life",
+"title": "Crayfish",
+"species": "Crayfish",
+"scientific_name": "Cambaridae",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2627,
+0.0051,
+0.9759,
+0.9927
+]
+},
+"A5B88B49-F4C0-4276-947C-FE7554C5C993_1_105_c_xsihay": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4176,
+0.2047,
+0.5161,
+0.537
+]
+},
+"A7225357-A424-456F-9C3C-34384694FF43_1_105_c_nvu5ax": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4309,
+0.4264,
+0.5519,
+0.6676
+]
+},
+"A7605572-17F9-46DC-AE2C-6C98F6066293_1_105_c_zyumub": {
+"subject": "Birds",
+"title": "Rose-ringed parakeet",
+"species": "Rose-ringed parakeet",
+"scientific_name": "Psittacula krameri",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2948,
+0.5733,
+0.5422,
+0.7486
+]
+},
+"A770E2C4-696B-457F-85B1-994532280D3E_roamch": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2647,
+0.2386,
+0.4379,
+0.4904
+]
+},
+"A7AC82DB-C26A-4DFF-93A3-6F12D73CD1A8_1_105_c_x0q9bz": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 81,
+"tags": [],
+"box": [
+0.3648,
+0.3572,
+0.5975,
+0.9362
+]
+},
+"A7D69D70-398F-4E23-8F04-7EC5B34E4FE0_1_105_c_k3wntr": {
+"subject": "Birds",
+"title": "Laughing dove",
+"species": "Laughing dove",
+"scientific_name": "Spilopelia senegalensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4331,
+0.3287,
+0.5038,
+0.4803
+]
+},
+"A81AFF3F-840A-43D8-8B49-ED2F694ADA4B_1_105_c_cthtl6": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 97,
+"tags": [],
+"box": [
+0.3951,
+0.3517,
+0.5386,
+0.6574
+]
+},
+"A88F230A-350E-479D-B576-186143CB2DA7_1_105_c_lznr1o": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.2287,
+0.1912,
+0.6347,
+0.8852
+]
+},
+"A8A31F0B-28D5-4A9D-8E1C-DF93EDDF7399_1_105_c_atlnrk": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.5193,
+0.2801,
+0.7577,
+0.7599
+]
+},
+"A8B262A7-7D82-427E-9AEF-065C92248473_1_105_c_tvqvmz": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 95,
+"tags": [],
+"box": [
+0.4532,
+0.3863,
+0.6103,
+0.6991
+]
+},
+"A91580E2-E776-44E2-B38E-063CDFB119CD_1_105_c_rafmvs": {
+"subject": "Other",
+"title": "Shoes Hanging"
+},
+"A94AC764-15A8-4DBD-ABDC-083F16F424B5_1_105_c_rgjzgi": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 99,
+"tags": [],
+"box": [
+0.467,
+0.3248,
+0.5876,
+0.5967
+]
+},
+"A95EBA3B-8586-4597-B618-5A6E1C47D8F1_1_105_c_hckvnj": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5288,
+0.4105,
+0.7884,
+0.6268
+]
+},
+"A97B05F4-1B2A-4913-857C-54D47FCACF74_1_105_c_mjf4z2": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 94,
+"tags": [],
+"box": [
+0.428,
+0.3006,
+0.6088,
+0.9286
+]
+},
+"A984765C-56EC-48BB-A9A2-5015C7EB7BF8_1_105_c_pvzazr": {
+"subject": "Insects and spiders",
+"title": "Fly",
+"confidence": 99,
+"box": [
+0.4562,
+0.3529,
+0.5601,
+0.592
+]
+},
+"AA78CE7C-35FA-4D01-816D-F1F2CCB7E0FE_1_105_c_voeyuv": {
+"subject": "Birds",
+"title": "Black-winged stilt",
+"species": "Black-winged stilt",
+"scientific_name": "Himantopus himantopus",
+"confidence": 99,
+"tags": [
+"Shorebird"
+],
+"box": [
+0.4438,
+0.3539,
+0.6945,
+0.8328
+]
+},
+"AA88DD4E-7B2D-490C-894A-D8F3318EA432_1_105_c_drijdo": {
+"subject": "Other",
+"title": "Patterned Vase with Arabic Script"
+},
+"AB20FEA0-F353-441A-B42E-7758870DA8C6_1_105_c_fwxvmu": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.3016,
+0.4682,
+0.4998,
+0.6847
+]
+},
+"AB492245-2983-4565-81B3-D96780212664_1_105_c_aabux2": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3946,
+0.3916,
+0.492,
+0.5434
+]
+},
+"AB4A6B10-E5B8-4C12-BA7F-499F21F5F5D8_1_105_c_spcpf5": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 99,
+"tags": [
+"Duck"
+],
+"box": [
+0.2776,
+0.4716,
+0.5426,
+0.6223
+]
+},
+"AC129CB9-F149-48D3-B695-AD587C671603_1_105_c_k7kgew": {
+"subject": "Mammals",
+"title": "Humpback dolphin",
+"species": "Humpback dolphin",
+"scientific_name": "Sousa plumbea",
+"confidence": 93,
+"tags": [],
+"box": [
+0.219,
+0.3266,
+0.3666,
+0.4766
+]
+},
+"AC3701BF-5B8D-45EB-9F4D-C0CF2099B372_1_105_c_e0sgy3": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3921,
+0.4267,
+0.5994,
+0.6259
+]
+},
+"AC859A1A-C7F6-4E22-BA3B-91CC42FB776A_1_105_c_drtjxh": {
+"subject": "Birds",
+"title": "European starling",
+"species": "European starling",
+"scientific_name": "Sturnus vulgaris",
+"confidence": 87,
+"tags": [],
+"box": [
+0.4756,
+0.5503,
+0.5763,
+0.7029
+]
+},
+"AC96C50B-896D-4284-A90C-BDBC18D35E3F_1_105_c_tkdjwf": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3828,
+0.2428,
+0.7753,
+0.7813
+]
+},
+"ACB584F7-A762-4DF0-8945-3E1B9FB55899_1_105_c_t7gtk1": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4113,
+0.5265,
+0.6392,
+0.7661
+]
+},
+"ACCCF07C-4028-4401-AFF7-717882C8AF9C_1_105_c_jyjqlh": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4344,
+0.331,
+0.5916,
+0.7991
+]
+},
+"ACDAD183-84A3-4335-8641-7D345D8E7C66_1_105_c_cueidl": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4196,
+0.4231,
+0.5083,
+0.5794
+]
+},
+"ACDAEE23-D031-4DDF-ADA8-5C69C415519B_1_105_c_u3xjdu": {
+"subject": "Water life",
+"title": "Fire in Field",
+"box": [
+0.2265,
+0.5059,
+0.2658,
+0.5956
+]
+},
+"AD2C01B3-74E5-47D2-BF5D-F011B3DE8495_1_105_c_sqmtzv": {
+"subject": "Birds",
+"title": "Great egret",
+"species": "Great egret",
+"scientific_name": "Ardea alba",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2677,
+0.3687,
+0.5776,
+0.6321
+]
+},
+"ADC447D0-05DA-4FCC-A12E-3FA6C6BD3980_1_105_c_ru4lay": {
+"subject": "Other",
+"title": "Bottle on Window Sill"
+},
+"ADE5B193-B4FA-463D-93BB-B8CB20643032_1_105_c_dbaqe4": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3219,
+0.3461,
+0.6103,
+0.8446
+]
+},
+"AE257E90-E9F4-4DA3-B289-9D217891E057_1_105_c_jczr8n": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 78,
+"tags": [],
+"box": [
+0.361,
+0.4096,
+0.5765,
+0.7438
+]
+},
+"AE3DC147-435B-4DA8-970C-06AE20A6AF4D_1_105_c_pi7qrt": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.3287,
+0.0297,
+0.6039,
+0.8062
+]
+},
+"AED94E5C-F022-41EA-8B97-ECF289393C63_1_105_c_az1jm0": {
+"subject": "Water life",
+"title": "Leather coral",
+"species": "Leather coral",
+"scientific_name": "Sarcophyton",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0035,
+0.0026,
+0.996,
+0.9929
+]
+},
+"AF8C37D2-C85F-4657-A7B8-B3D6E0FD83BD_1_105_c_sx75jy": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3758,
+0.3129,
+0.8039,
+0.7317
+]
+},
+"AFEC2EF6-B096-4BCD-A8CA-BF547DF1FB9A_1_105_c_ayacep": {
+"subject": "Insects and spiders",
+"title": "Widow skimmer",
+"species": "Widow skimmer",
+"scientific_name": "Libellula luctuosa",
+"confidence": 95,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.4331,
+0.5015,
+0.6017,
+0.7319
+]
+},
+"B060FBE1-1F46-4A53-9066-9126EB5D65CD_4_5005_c_vu9hxf": {
+"subject": "Other",
+"title": "Ball in the Air"
+},
+"B124C16E-0F37-4E90-9B35-36720A6DCC17_1_105_c_bma1hp": {
+"subject": "Birds",
+"title": "Orchard oriole",
+"species": "Orchard oriole",
+"scientific_name": "Icterus spurius",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3964,
+0.2639,
+0.6585,
+0.8116
+]
+},
+"B21715D2-BF65-4CFA-A5AF-2111E85738B3_1_105_c_w1mazx": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2476,
+0.3217,
+0.8264,
+0.902
+]
+},
+"B21CC4A5-FD07-440F-8817-BCDBD210F8CF_1_105_c_nrtbxe": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4423,
+0.5323,
+0.6436,
+0.8196
+]
+},
+"B28CBD91-3056-4C78-841C-4DD7171E5D0A_1_105_c_h3qvgw": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3157,
+0.4034,
+0.5115,
+0.7694
+]
+},
+"B354FA7C-C167-40BE-AAD2-66529F6F7DE0_1_105_c_yzslwx": {
+"subject": "Insects and spiders",
+"title": "Spined micrathena",
+"species": "Spined micrathena",
+"scientific_name": "Micrathena gracilis",
+"confidence": 99,
+"tags": [
+"Spider"
+],
+"box": [
+0.1797,
+0.2284,
+0.3725,
+0.6867
+]
+},
+"B3FC6FC4-DD10-49B0-A9F6-B9920E207921_ehhhtz": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4145,
+0.1978,
+0.5171,
+0.5384
+]
+},
+"B3FDDF8F-4459-48EF-85AF-05FC2B774FE0_1_105_c_pjlkxf": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4355,
+0.4261,
+0.5345,
+0.669
+]
+},
+"B4047399-21C7-4687-A498-ED5C0447B20A_1_105_c_xszanv": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 99,
+"tags": [
+"Falcon"
+],
+"box": [
+0.5569,
+0.4242,
+0.6632,
+0.6266
+]
+},
+"B453A5A5-5D09-4FB2-9234-89889EBE086F_1_105_c_g0vwiw": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5293,
+0.3064,
+0.9548,
+0.647
+]
+},
+"B4710B7A-2CB0-43E4-9F6D-62C593006328_4_5005_c_netdmb": {
+"subject": "Other",
+"title": "Concrete Pavement"
+},
+"B4A1864A-BE77-4377-912E-C830742274D6_1_105_c_tkkg7n": {
+"subject": "Insects and spiders",
+"title": "Jumping spider",
+"species": "Jumping spider",
+"scientific_name": "Salticidae",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4536,
+0.1599,
+0.646,
+0.5995
+]
+},
+"B4F0E6AA-D4B3-41F0-8B57-D78EEE5F84E0_1_105_c_bm5nwe": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3802,
+0.3072,
+0.6665,
+0.8291
+]
+},
+"B56BA0DA-B7EE-45AF-9F63-2E9A78FC5D60_1_105_c_s7djew": {
+"subject": "Insects and spiders",
+"title": "Lacewing larva",
+"species": "Lacewing larva",
+"scientific_name": "Chrysopidae",
+"confidence": 97,
+"tags": [
+"Bug"
+],
+"box": [
+0.2493,
+0.1328,
+0.5977,
+0.5467
+]
+},
+"B57500FA-4718-4095-B623-3B455AD6E241_1_105_c_tptix8": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3939,
+0.3618,
+0.6839,
+0.655
+]
+},
+"B592BAD4-34A0-48E5-93C8-20C34E1A3455_1_105_c_u8euov": {
+"subject": "Water life",
+"title": "Mantis shrimp",
+"species": "Mantis shrimp",
+"scientific_name": "Odontodactylus scyllarus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4604,
+0.4149,
+0.6653,
+0.641
+]
+},
+"B5AC5B8A-5BB6-4A4D-9B16-2C631F3525FD_1_105_c_xllxtg": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3705,
+0.2362,
+0.5828,
+0.7406
+]
+},
+"B5E82F44-A874-4DE7-8660-FA169EAE4FFE_1_105_c_olavex": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4257,
+0.3703,
+0.6789,
+0.8034
+]
+},
+"B64F1A69-9ADE-4AC3-B599-547F61DF4E0D_1_105_c_ojm0se": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 96,
+"tags": [
+"Duck"
+],
+"box": [
+0.2948,
+0.3081,
+0.6601,
+0.6303
+]
+},
+"B67374FF-2D95-4675-B707-0F12BF49BA5B_1_105_c_jiltsf": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.3466,
+0.2843,
+0.6163,
+0.6513
+]
+},
+"B67FA1A9-A74C-471F-BB77-7C7C2CD59F79_1_105_c_wphq8i": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2204,
+0.2514,
+0.5529,
+0.6695
+]
+},
+"B6A65BC6-CA91-4950-8A6F-6AF5E5AEA155_1_105_c_vgqdin": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4446,
+0.161,
+0.5514,
+0.3255
+]
+},
+"B73AB33D-8CC5-4008-9D20-5DE7549C1A38_1_105_c_x03cs0": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3814,
+0.2414,
+0.7802,
+0.7836
+]
+},
+"B73B8FF1-0B46-426C-80C7-F02ECDAC2B46_1_105_c_j1x6as": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4391,
+0.4459,
+0.55,
+0.5278
+]
+},
+"B73D7C09-4D84-4504-BDA8-21E70F375049_1_105_c_pqahox": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 93,
+"tags": [],
+"box": [
+0.3786,
+0.1408,
+0.678,
+0.8596
+]
+},
+"B79C5902-4062-4692-94D0-E2C152B55342_1_105_c_smmjr1": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 94,
+"tags": [],
+"box": [
+0.3509,
+0.2872,
+0.6461,
+0.6728
+]
+},
+"B96A8A99-1E4A-44F8-8C4C-AA3FFEA8C94E_1_105_c_jipat8": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3608,
+0.2189,
+0.7155,
+0.7964
+]
+},
+"B96F2658-15B1-4BA5-B735-AB5592445423_1_105_c_uzicsu": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.3358,
+0.0088,
+0.6698,
+0.965
+]
+},
+"B98D1466-D7AA-45EB-917C-664628799AB6_1_105_c_n2m4k4": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4843,
+0.3374,
+0.9979,
+0.7994
+]
+},
+"B9B69CD5-4E1F-49DA-81A6-896682FBB36E_1_105_c_hjzstd": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0054,
+0.3764,
+0.5981,
+0.7049
+]
+},
+"BB5E9603-8F42-41D2-AC44-58111A4B333A_1_105_c_qyc71o": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.3241,
+0.5109,
+0.3853,
+0.6497
+]
+},
+"BB60E446-893A-4934-86F6-58F4257BB8D8_1_105_c_bo7s2z": {
+"subject": "Birds",
+"title": "Duck",
+"confidence": 99,
+"box": [
+0.3695,
+0.254,
+0.5504,
+0.5991
+]
+},
+"BB88471D-3DB6-4FD5-BBE3-CEFB6D2B931C_1_105_c_z0xphm": {
+"subject": "Other",
+"title": "Airplanes in Sky"
+},
+"BBBFB016-C17D-4FEA-A155-5E05B72FFE23_1_105_c_dnps1d": {
+"subject": "Insects and spiders",
+"title": "Flesh fly",
+"species": "Flesh fly",
+"scientific_name": "Sarcophagidae",
+"confidence": 88,
+"tags": [],
+"box": [
+0.4182,
+0.4022,
+0.5449,
+0.5866
+]
+},
+"BBD91185-F812-498B-B1E4-733B32E17E07_1_105_c_puqasw": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 94,
+"tags": [],
+"box": [
+0.2567,
+0.2733,
+0.5042,
+0.7008
+]
+},
+"BBD970AD-E7F3-429A-A1B6-A681A692886F_1_105_c_wyuk8y": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4029,
+0.3812,
+0.6318,
+0.9648
+]
+},
+"BBE9E81A-018B-4C6F-82CB-9CBF459D24DE_1_105_c_veouob": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 99,
+"tags": [
+"Falcon"
+],
+"box": [
+0.4373,
+0.1743,
+0.5356,
+0.4004
+]
+},
+"BC48AD8E-F7D2-497A-B5B6-754F5FA927C3_1_105_c_rqlso1": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3539,
+0.4744,
+0.5199,
+0.5578
+]
+},
+"BC7B458D-C6E8-41E6-ADBD-D3DDEDBA93C1_1_105_c_pd9i9b": {
+"subject": "Plants",
+"title": "Trees with Fallen Leaves"
+},
+"BCD28D55-13FB-4A49-BEC9-9DF2B107D6EF_1_105_c_msljhz": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4316,
+0.4927,
+0.5321,
+0.5403
+]
+},
+"BD36815C-2713-48CA-B783-DF665FBC5CBF_1_102_o_suh9yf": {
+"subject": "Birds",
+"title": "Common myna",
+"species": "Common myna",
+"scientific_name": "Acridotheres tristis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.3326,
+0.2144,
+0.673,
+0.9846
+]
+},
+"BD436371-404C-47B7-9FFD-A11BFFBE3851_1_105_c_eea6il": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.2509,
+0.2227,
+0.7675,
+0.8059
+]
+},
+"BD5B1668-6831-49B2-BBF7-EF626E7B79B8_1_105_c_jsucjr": {
+"subject": "City",
+"title": "Cherry Picker Crane"
+},
+"BDA04D0A-567C-4B42-B1C7-BD3FCCB2211C_1_105_c_d3tnod": {
+"subject": "Insects and spiders",
+"title": "Spined micrathena",
+"species": "Spined micrathena",
+"scientific_name": "Micrathena gracilis",
+"confidence": 99,
+"tags": [
+"Spider"
+],
+"box": [
+0.408,
+0.2388,
+0.6067,
+0.5465
+]
+},
+"BDC40F7D-519E-4FAC-93A8-F2AD4F119DB0_1_105_c_zgpsju": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4095,
+0.1721,
+0.5821,
+0.6062
+]
+},
+"BDEF4448-A9B6-4D52-94A3-823614ED962F_1_105_c_tcaoci": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 99,
+"tags": [],
+"box": [
+0.133,
+0.3345,
+0.8023,
+0.6344
+]
+},
+"BDF14A1D-3AA7-4B3C-A34C-8D4A7112DF80_1_105_c_tjpnti": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3505,
+0.1531,
+0.6735,
+0.7194
+]
+},
+"BEB2BB1E-8C5B-486D-B056-35B4CC8FBDF5_1_105_c_a8drcp": {
+"subject": "Insects and spiders",
+"title": "Nursery web spider",
+"species": "Nursery web spider",
+"scientific_name": "Pisaurina mira",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4376,
+0.3902,
+0.5731,
+0.6421
+]
+},
+"BF423F2E-C4CF-470D-8155-41A37034F859_1_105_c_cnrlxl": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4012,
+0.353,
+0.5925,
+0.6014
+]
+},
+"BF5BCC79-BB42-494B-B934-F0095C499D1D_1_105_c_ncplzt": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4799,
+0.4581,
+0.559,
+0.6787
+]
+},
+"BF7F81F4-30A0-4861-B3A0-48DF02BD1A39_1_105_c_f4m8dc": {
+"subject": "City",
+"title": "Under Construction Skyscraper"
+},
+"C00A1AF4-EDB4-41AB-AFCB-937F8930BC01_1_105_c_my9fll": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 91,
+"tags": [],
+"box": [
+0.4695,
+0.3818,
+0.5966,
+0.4937
+]
+},
+"C0201F9A-FE93-44C3-9E78-83849A6726AC_1_105_c_tx3jys": {
+"subject": "Plants",
+"title": "Cactus",
+"species": "Cactus",
+"scientific_name": "Cactaceae",
+"confidence": 88,
+"tags": []
+},
+"C09A58E7-E6FB-49BF-805E-6B487C4A1572_1_105_c_ybyttl": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 80,
+"tags": [],
+"box": [
+0.59,
+0.4263,
+0.7115,
+0.5589
+]
+},
+"C0AE1A79-AF61-458D-B8E0-89DA2FE248E8_1_105_c_hgzyl1": {
+"subject": "Water life",
+"title": "Mantis shrimp",
+"species": "Mantis shrimp",
+"scientific_name": "Odontodactylus scyllarus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4617,
+0.4136,
+0.6442,
+0.6307
+]
+},
+"C0D27AC5-EDBE-463A-8166-8DE9DE0F3832_1_105_c_k79ajd": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3241,
+0.1398,
+0.6618,
+0.5393
+]
+},
+"C1993B01-491B-487B-BAD2-DBDF7EC729FC_1_105_c_pq2yis": {
+"subject": "Birds",
+"title": "Red-bellied woodpecker",
+"species": "Red-bellied woodpecker",
+"scientific_name": "Melanerpes carolinus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2668,
+0.3666,
+0.4313,
+0.8037
+]
+},
+"C1C343A7-5E01-47CD-948B-13FE748D7C6F_1_105_c_rxliqm": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4127,
+0.3895,
+0.573,
+0.564
+]
+},
+"C1D634BD-B5A6-4503-B25D-16A5505ED3EA_1_105_c_ixe3xr": {
+"subject": "Insects and spiders",
+"title": "Northern paper wasp",
+"species": "Northern paper wasp",
+"scientific_name": "Polistes fuscatus",
+"confidence": 94,
+"tags": [],
+"box": [
+0.3564,
+0.0283,
+0.54,
+0.3301
+]
+},
+"C1EB3917-22D9-4E11-9B48-C45C337DA172_1_105_c_g8ybit": {
+"subject": "Water life",
+"title": "Crayfish",
+"species": "Crayfish",
+"scientific_name": "Cambaridae",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0048,
+0.0045,
+0.9944,
+0.9931
+]
+},
+"C1FD770C-EC28-4709-9CE9-B5DFDAC4061A_1_105_c_t0owu2": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3347,
+0.4551,
+0.5479,
+0.6292
+]
+},
+"C2A1F20A-A65D-4FAA-8EBF-C0E036F5F1A1_1_105_c_japqzg": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.1661,
+0.5472,
+0.6658,
+0.9415
+]
+},
+"C2DD91C4-0EC5-4DBD-94FC-84D792867933_1_105_c_bpvdzb": {
+"subject": "Mammals",
+"title": "Arabian gazelle",
+"species": "Arabian gazelle",
+"scientific_name": "Gazella arabica",
+"confidence": 90,
+"tags": [],
+"box": [
+0.4085,
+0.3808,
+0.5758,
+0.5714
+]
+},
+"C2DF5DEB-6582-4EB8-BFD9-7C88BC8451E2_1_105_c_yxgceu": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4551,
+0.6346,
+0.6123,
+0.8054
+]
+},
+"C3738AF5-02AF-40B5-9EFC-CB22153DA4CA_1_105_c_ova9we": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 87,
+"tags": [],
+"box": [
+0.2709,
+0.2306,
+0.6944,
+0.7511
+]
+},
+"C3834D36-46D9-4974-A0D8-DF945870A94F_1_105_c_kuid1n": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4352,
+0.3123,
+0.7551,
+0.7537
+]
+},
+"C3DFFC53-A841-4922-BA9F-8077F6E39035_1_105_c_w2n3nr": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 80,
+"tags": [],
+"box": [
+0.1489,
+0.0298,
+0.3049,
+0.2882
+]
+},
+"C4FE058E-B965-460F-8F09-E444C1AA8C13_1_105_c_bf9n0d": {
+"subject": "City",
+"title": "Crane Construction Equipment"
+},
+"C5010FB0-6006-4764-8C85-7DC64D89450F_1_105_c_tfreke": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 96,
+"tags": [],
+"box": [
+0.2656,
+0.3969,
+0.4319,
+0.6029
+]
+},
+"C50DFB58-DD87-475B-9A40-3DFC86D851AC_1_105_c_uios2g": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4858,
+0.3405,
+0.649,
+0.7484
+]
+},
+"C530468C-555F-40BC-B4A5-2005A6E9CD84_1_105_c_fsj8so": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3652,
+0.4144,
+0.4556,
+0.6645
+]
+},
+"C584543B-DB67-4EED-8587-C5606371BA20_1_105_c_n9qcig": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4426,
+0.3832,
+0.7069,
+0.6504
+]
+},
+"C58FF779-7AD5-4D17-B5DE-371DB800C95E_1_105_c_vb4x5f": {
+"subject": "Insects and spiders",
+"title": "Jumping spider",
+"species": "Jumping spider",
+"scientific_name": "Salticidae",
+"confidence": 93,
+"tags": [],
+"box": [
+0.3964,
+0.2059,
+0.5227,
+0.519
+]
+},
+"C5AC5EEF-D860-4771-9592-90A916439B7B_1_105_c_djns1p": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.5198,
+0.3746,
+0.5835,
+0.4335
+]
+},
+"C5C42D2A-0EB5-4D99-9E02-36F7280E5D32_1_105_c_ef0174": {
+"subject": "Water life",
+"title": "Red lionfish",
+"species": "Red lionfish",
+"scientific_name": "Pterois volitans",
+"confidence": 91,
+"tags": [],
+"box": [
+0.2581,
+0.1076,
+0.82,
+0.6871
+]
+},
+"C6DC61E4-A3AD-4462-871B-2AD46E4C3C8D_1_105_c_sjzxdt": {
+"subject": "Plants",
+"title": "Boxes by Fence"
+},
+"C7921022-672C-4809-AC7D-98B2B58D3BF9_1_105_c_byvdl8": {
+"subject": "Insects and spiders",
+"title": "Harvestman",
+"species": "Harvestman",
+"scientific_name": "Opiliones",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0941,
+0.0082,
+0.7063,
+0.6056
+]
+},
+"C7929D1B-72BD-4877-A4AD-E46AA506E48E_1_105_c_rqowpc": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 97,
+"tags": [],
+"box": [
+0.4422,
+0.5112,
+0.5771,
+0.8355
+]
+},
+"C7D7650E-B357-4368-9B9D-C26DA456E8E9_1_105_c_dizntv": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4677,
+0.2682,
+0.7547,
+0.8783
+]
+},
+"C7DC2787-6A03-4924-9154-7F3205BD114A_1_105_c_ycuava": {
+"subject": "Insects and spiders",
+"title": "Grasshopper",
+"species": "Grasshopper",
+"scientific_name": "Acrididae",
+"confidence": 98,
+"tags": [],
+"box": [
+0.456,
+0.4296,
+0.605,
+0.5654
+]
+},
+"C8075870-2C60-4850-A10A-A1780441CF8A_1_105_c_s6fylm": {
+"subject": "Insects and spiders",
+"title": "Japanese beetle",
+"species": "Japanese beetle",
+"scientific_name": "Popillia japonica",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2703,
+0.1738,
+0.6988,
+0.8916
+]
+},
+"C8B1E139-E2A9-4E35-9960-FA1C97BBD6DC_1_105_c_xccpnn": {
+"subject": "Insects and spiders",
+"title": "Nursery web spider",
+"species": "Nursery web spider",
+"scientific_name": "Pisaurina mira",
+"confidence": 99,
+"tags": [],
+"box": [
+0.365,
+0.3582,
+0.6609,
+0.5942
+]
+},
+"CA614CF3-04C7-4A91-9621-4F13805B28DA_1_105_c_zejuyu": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3646,
+0.2101,
+0.6488,
+0.721
+]
+},
+"CA72EE16-5091-465D-A927-38896326FCDD_4_5005_c_obtalf": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3394,
+0.3251,
+0.6536,
+0.7857
+]
+},
+"CA832FD8-ACCE-4A80-981F-FEEDB3C53D7B_1_105_c_z3uuov": {
+"subject": "Insects and spiders",
+"title": "Katydid",
+"species": "Katydid",
+"scientific_name": "Tettigoniidae",
+"confidence": 98,
+"tags": [
+"Grasshopper"
+],
+"box": [
+0.4809,
+0.4588,
+0.5774,
+0.6436
+]
+},
+"CAC0A3DB-8D17-487D-9146-AC2D615FA07D_1_105_c_jcc09r": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 81,
+"tags": [
+"Falcon"
+],
+"box": [
+0.332,
+0.5156,
+0.3856,
+0.6024
+]
+},
+"CB36FBDB-D111-472C-9C83-28F2194715E0_1_105_c_tiy5k4": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.3995,
+0.3241,
+0.5556,
+0.5358
+]
+},
+"CB3BEC51-730E-4859-B1FF-59F3FF75F878_1_105_c_xx6k0y": {
+"subject": "Water life",
+"title": "Fish in Aquarium",
+"box": [
+0.0049,
+0.1017,
+0.9947,
+0.9716
+]
+},
+"CBFE98C2-F834-44D8-B80E-0A589999CCA6_1_105_c_zg0pvm": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3474,
+0.3748,
+0.4785,
+0.569
+]
+},
+"CD39285A-BCE0-4E15-85B5-452570BA3687_1_105_c_q0g7vb": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4191,
+0.5016,
+0.6161,
+0.6659
+]
+},
+"CD4BD3E2-461D-4B28-BD1D-7FDC06801FE2_1_105_c_p2ahgj": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2442,
+0.2161,
+0.6295,
+0.6228
+]
+},
+"CD65604B-21C1-4977-90F5-E1048AC74B07_1_105_c_gdpj1m": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.5304,
+0.3757,
+0.62,
+0.4761
+]
+},
+"CE47D0B8-4B18-48E1-B03B-4560B7198FE5_1_105_c_usnruy": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.2566,
+0.2922,
+0.7207,
+0.7069
+]
+},
+"CEE81AC4-80F7-4602-9B5B-CF1DF4FE1DAB_1_105_c_x84rgu": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.3756,
+0.4357,
+0.4655,
+0.5795
+]
+},
+"CEF809D7-A1AA-4EE0-A47C-B7075904BD21_1_105_c_db3co7": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1557,
+0.4099,
+0.5595,
+0.6219
+]
+},
+"CF3173F8-38D6-444B-B7DE-64F263C83F93_1_105_c_moa4uf": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 92,
+"tags": [],
+"box": [
+0.3777,
+0.3389,
+0.4732,
+0.479
+]
+},
+"CF494FEB-39F6-49F2-9E48-B550C659366D_1_105_c_ryat7a": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.5103,
+0.3648,
+0.5929,
+0.4573
+]
+},
+"CFDDE867-E1FD-4D14-97AE-DFBD1C0EEB74_1_105_c_snwzfz": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3659,
+0.1913,
+0.7563,
+0.7412
+]
+},
+"D00D6B18-B149-46B6-98BA-4CDEA70B7EC9_1_105_c_qpseoy": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 94,
+"tags": [
+"Duck"
+],
+"box": [
+0.2392,
+0.1292,
+0.7382,
+0.884
+]
+},
+"D011C842-0943-4FDE-BFB1-29687F79E17B_1_105_c_v53xdt": {
+"subject": "Plants",
+"title": "Forest Trees with Red Berries"
+},
+"D0B1FCC6-DF00-48E9-9382-2938B505CA05_1_105_c_eareps": {
+"subject": "Insects and spiders",
+"title": "Tussock moth caterpillar",
+"species": "Tussock moth caterpillar",
+"scientific_name": "Halysidota tessellaris",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3681,
+0.2246,
+0.5896,
+0.6514
+]
+},
+"D0DB97EC-E25E-4843-A82B-BE2029E49A62_1_105_c_whi6pb": {
+"subject": "Insects and spiders",
+"title": "Meadowhawk",
+"species": "Meadowhawk",
+"scientific_name": "Sympetrum",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.4491,
+0.3718,
+0.6226,
+0.5803
+]
+},
+"D177438F-848B-4A7E-9753-700CF85B52C8_1_105_c_wvu2n4": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 98,
+"tags": [
+"Duck"
+],
+"box": [
+0.3889,
+0.3875,
+0.6749,
+0.5704
+]
+},
+"D17A6D7C-722D-4E94-BB28-D908E18F2A31_1_105_c_qypzl5": {
+"subject": "Birds",
+"title": "White-throated sparrow",
+"species": "White-throated sparrow",
+"scientific_name": "Zonotrichia albicollis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5058,
+0.2752,
+0.6225,
+0.4583
+]
+},
+"D1DEEDC9-33D8-4243-8ED1-D778D3A02C8E_1_105_c_qzzlrw": {
+"subject": "Plants",
+"title": "Eastern redbud",
+"species": "Eastern redbud",
+"scientific_name": "Cercis canadensis",
+"confidence": 99,
+"tags": []
+},
+"D2254518-9C6A-4D7E-8704-32CD1E85BB3F_1_105_c_ckb2fj": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1174,
+0.3385,
+0.5873,
+0.9922
+]
+},
+"D24219AA-F01A-49DD-BB58-ECB6108A48C5_1_105_c_xpr8c8": {
+"subject": "Birds",
+"title": "Greater flamingo",
+"species": "Greater flamingo",
+"scientific_name": "Phoenicopterus roseus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2916,
+0.2294,
+0.3944,
+0.3344
+]
+},
+"D266BAB3-41F3-4BEE-A6D4-9C021DDB225B_1_105_c_lihutq": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 95,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4532,
+0.4434,
+0.5736,
+0.5688
+]
+},
+"D30948CA-4036-40A9-84F7-CE22396DB47C_1_105_c_tkdlcx": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4705,
+0.3675,
+0.5843,
+0.6193
+]
+},
+"D321E5C1-0055-48B5-BDA1-C996DC3B4432_1_105_c_yygriy": {
+"subject": "Birds",
+"title": "Black-capped chickadee",
+"species": "Black-capped chickadee",
+"scientific_name": "Poecile atricapillus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4164,
+0.532,
+0.7385,
+0.9662
+]
+},
+"D33A46F9-AB8C-4C15-AD3B-C6EDBD34AC06_1_105_c_rlgnk3": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 97,
+"tags": [],
+"box": [
+0.4414,
+0.2944,
+0.7158,
+0.731
+]
+},
+"D38A6CAA-FF78-4054-A10F-999D7062A14D_1_105_c_gl8to6": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3918,
+0.1456,
+0.7945,
+0.7068
+]
+},
+"D3B5A437-8DC9-4183-AA96-64A158D9B1F4_1_105_c_mksino": {
+"subject": "Insects and spiders",
+"title": "Great golden digger wasp",
+"species": "Great golden digger wasp",
+"scientific_name": "Sphex ichneumoneus",
+"confidence": 96,
+"tags": [],
+"box": [
+0.3918,
+0.3746,
+0.5355,
+0.5414
+]
+},
+"D444F42D-4433-45EC-B088-3ECCB127B6C9_4_5005_c_gnkaye": {
+"subject": "Landscapes",
+"title": "Night Sky Over Rocky Mountain Range"
+},
+"D458564D-B8DE-45D9-8EB1-A03DDD8DDB56_1_105_c_jtsglw": {
+"subject": "Plants",
+"title": "Fence in Shrubs"
+},
+"D479C1C2-A3FD-4AC9-A890-A11267E97787_1_105_c_wmxemw": {
+"subject": "Mammals",
+"title": "Eastern gray squirrel",
+"species": "Eastern gray squirrel",
+"scientific_name": "Sciurus carolinensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.427,
+0.2293,
+0.7529,
+0.9894
+]
+},
+"D496D68A-52B9-41EC-A732-154E30098120_1_105_c_jourgk": {
+"subject": "Birds",
+"title": "Egyptian goose",
+"species": "Egyptian goose",
+"scientific_name": "Alopochen aegyptiaca",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3149,
+0.4105,
+0.5511,
+0.7993
+]
+},
+"D53B785F-91D0-4254-97E2-02A77701CA68_1_105_c_tf52ot": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1847,
+0.1416,
+0.6939,
+0.8737
+]
+},
+"D5BBC7C7-A577-481C-85A2-23F4D2EB7D0E_1_105_c_b3e8ua": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4066,
+0.2851,
+0.799,
+0.8178
+]
+},
+"D5BF5782-BF5A-43A5-9E10-FD7F9B4E4440_1_105_c_sirril": {
+"subject": "Insects and spiders",
+"title": "Hoverfly",
+"species": "Hoverfly",
+"scientific_name": "Syrphidae",
+"confidence": 77,
+"tags": [],
+"box": [
+0.4082,
+0.4323,
+0.4704,
+0.5469
+]
+},
+"D5F82679-2477-4137-9369-5CA0C2C2AAC1_1_105_c_nnlr1q": {
+"subject": "Insects and spiders",
+"title": "Spider",
+"confidence": 97,
+"box": [
+0.5383,
+0.4039,
+0.7074,
+0.5633
+]
+},
+"D5FD6358-2725-49CF-BAE1-98FE0E7C53E1_1_105_c_w8swvg": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4199,
+0.4614,
+0.4956,
+0.5321
+]
+},
+"D646B43E-3D9C-467E-9A2D-14CED01B017E_1_105_c_lido9n": {
+"subject": "City",
+"title": "Sunset over Condo Buildings"
+},
+"D64B9EC5-85AA-442C-88AA-131D0C124037_1_105_c_cioh5g": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.402,
+0.3504,
+0.6275,
+0.5525
+]
+},
+"D6EA1B5D-14E2-4B20-8E82-9F90D566DA24_1_105_c_fnbujq": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0041,
+0.217,
+0.8288,
+0.9935
+]
+},
+"D72430CD-E662-4F37-A646-B43096D6011E_1_105_c_gdzpkb": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.2509,
+0.2228,
+0.7672,
+0.8081
+]
+},
+"D7568968-DB7D-48A2-9D47-FF18473E4EFA_1_105_c_vuc7d5": {
+"subject": "Landscapes",
+"title": "Cliff by the Shore"
+},
+"D76FD820-D35C-4D45-8F52-C0B4A16684AD_1_105_c_ysyk70": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 99,
+"tags": [
+"Falcon"
+],
+"box": [
+0.5488,
+0.3854,
+0.6179,
+0.6425
+]
+},
+"D8818689-5CA7-41FF-98D1-37641559203E_1_105_c_gkic9e": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3374,
+0.1303,
+0.7959,
+0.8542
+]
+},
+"D8B9E7E8-990C-497E-98C0-DDE39ACC905C_1_105_c_jqsokz": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4332,
+0.325,
+0.6866,
+0.6515
+]
+},
+"D8E16F71-F91C-49B2-AA2F-D975D410EF35_1_105_c_nhgahz": {
+"subject": "Landscapes",
+"title": "Path Through Trees"
+},
+"D9CC9FBD-92FB-417D-8EAC-7BA4C28B9C8C_1_105_c_qbjenl": {
+"subject": "Landscapes",
+"title": "Nature Scene Lake Shore"
+},
+"DA39F764-06F2-48E5-9D7F-0D5469FF8CFD_1_105_c_feh4lc": {
+"subject": "Plants",
+"title": "Wild bergamot",
+"species": "Wild bergamot",
+"scientific_name": "Monarda fistulosa",
+"confidence": 81,
+"tags": [
+"Bee balm"
+]
+},
+"DA3E03EB-FC43-4D31-B365-A66060BCF658_1_105_c_ppucxl": {
+"subject": "Birds",
+"title": "Merlin",
+"species": "Merlin",
+"scientific_name": "Falco columbarius",
+"confidence": 99,
+"tags": [
+"Falcon"
+],
+"box": [
+0.5081,
+0.2892,
+0.6062,
+0.4984
+]
+},
+"DB3D8F6D-9B6F-4F11-8096-592E82DCB330_1_105_c_qm1im5": {
+"subject": "Birds",
+"title": "Common myna",
+"species": "Common myna",
+"scientific_name": "Acridotheres tristis",
+"confidence": 95,
+"tags": [],
+"box": [
+0.395,
+0.4162,
+0.6514,
+0.9872
+]
+},
+"DC0A82AA-1336-46FA-93F2-1734D29AE783_1_105_c_g8coob": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3844,
+0.4079,
+0.7107,
+0.8743
+]
+},
+"DC6E4076-5623-41DA-A34C-7F2C86114D26_1_105_c_zwheuz": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4617,
+0.3913,
+0.7177,
+0.7812
+]
+},
+"DC7C2C32-4095-4C7B-9BA8-306CBAA43BC2_1_105_c_pc33mc": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 97,
+"tags": [
+"Duck"
+],
+"box": [
+0.3088,
+0.3592,
+0.7077,
+0.5954
+]
+},
+"DCA52E1C-6BEA-4E75-BCD9-2AE3BB02A2F6_1_105_c_ppcduo": {
+"subject": "Landscapes",
+"title": "Cloudy Sky Over Beach"
+},
+"DD2B4347-0FD9-4037-A815-B49B897278BF_1_105_c_xv0gzo": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3547,
+0.3668,
+0.5735,
+0.6291
+]
+},
+"DD72FE17-732C-4808-AD76-77B4138D3AD6_1_105_c_woookv": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1588,
+0.1234,
+0.5646,
+0.6217
+]
+},
+"DE1009BE-65E5-4812-B517-EC4951BD2753_1_105_c_s3u5p0": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.3992,
+0.3287,
+0.8199,
+0.7378
+]
+},
+"DE147D7E-B3FE-4227-A4A6-2AF2993AE23A_4_5005_c_u5nhdx": {
+"subject": "Other",
+"title": "Road with Dirt"
+},
+"DE1AFDEA-8AD3-4F2D-AB19-95BBCDB26615_1_105_c_tehl40": {
+"subject": "Insects and spiders",
+"title": "Northern paper wasp",
+"species": "Northern paper wasp",
+"scientific_name": "Polistes fuscatus",
+"confidence": 94,
+"tags": [],
+"box": [
+0.3888,
+0.4346,
+0.5487,
+0.5925
+]
+},
+"DE3B12C8-ED21-491A-A059-F426ACCCC1CE_1_105_c_jutof3": {
+"subject": "Landscapes",
+"title": "Sunset Over Dune"
+},
+"DEDB9BEA-89A9-457E-9B57-9FC7261C350B_1_105_c_ffoved": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3886,
+0.2086,
+0.7515,
+0.7221
+]
+},
+"DF0210CF-BB8C-4F60-B5AE-A3E741296F26_1_105_c_qyrlvs": {
+"subject": "Water life",
+"title": "Snail",
+"species": "Snail",
+"scientific_name": "Stylommatophora",
+"confidence": 99,
+"tags": []
+},
+"E0647368-30E7-4E5F-A002-ED37F9CCA6A6_1_105_c_w9xpju": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2696,
+0.2807,
+0.8394,
+0.6046
+]
+},
+"E071163D-B714-417F-84B7-59AABA5E6CEA_1_105_c_i0iwjl": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 99,
+"tags": [],
+"box": [
+0.5004,
+0.255,
+0.7874,
+0.867
+]
+},
+"E07354C5-B37B-4871-898E-1874C0B5F92D_1_105_c_i9o7ix": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.2498,
+0.1393,
+0.9951,
+0.9948
+]
+},
+"E0A3FAEA-0C05-4BB3-8257-6B8BD54A500F_1_105_c_ms1216": {
+"subject": "Birds",
+"title": "Indigo bunting",
+"species": "Indigo bunting",
+"scientific_name": "Passerina cyanea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.376,
+0.2295,
+0.482,
+0.629
+]
+},
+"E0B5B51C-9348-4378-B6E5-22DE071A0E95_1_105_c_rsnws0": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4678,
+0.2121,
+0.6537,
+0.5414
+]
+},
+"E0ED2763-43D6-4212-B25E-E85DC73B2894_1_105_c_leax9y": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.243,
+0.4235,
+0.4263,
+0.6215
+]
+},
+"E14CFB7A-DF4D-40EE-884A-D83FAB7C9F20_1_105_c_s8swqz": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2197,
+0.2783,
+0.9795,
+0.5871
+]
+},
+"E2A74D76-46C8-4CD3-BF58-17B075DEB9DB_1_105_c_s2lazr": {
+"subject": "Birds",
+"title": "Black swan",
+"species": "Black swan",
+"scientific_name": "Cygnus atratus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3924,
+0.3228,
+0.9936,
+0.5819
+]
+},
+"E3C4B6AD-A945-41DB-9E7B-7209ABD5C30C_1_105_c_svvqod": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4238,
+0.414,
+0.6288,
+0.5905
+]
+},
+"E3C9CC2C-E828-4101-A193-6A5A79489326_1_105_c_acne71": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4206,
+0.2695,
+0.5784,
+0.5412
+]
+},
+"E3CCDF6E-5F39-4E25-96A5-7A5A8AB7A9A6_1_105_c_qc5xe2": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4482,
+0.1515,
+0.6747,
+0.5994
+]
+},
+"E4043F14-7FD9-4E64-B602-BC73C0B54548_1_105_c_w8s2mf": {
+"subject": "Plants",
+"title": "Hibiscus",
+"species": "Hibiscus",
+"scientific_name": "Hibiscus rosa-sinensis",
+"confidence": 99,
+"tags": []
+},
+"E45B38BD-1AEE-4A8A-B1FC-0787C5D10E3A_1_105_c_sgihzr": {
+"subject": "Water life",
+"title": "American toad",
+"species": "American toad",
+"scientific_name": "Anaxyrus americanus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.422,
+0.3589,
+0.6016,
+0.5512
+]
+},
+"E4A67AA4-C95D-46B3-A652-B83944276498_1_105_c_trqxzm": {
+"subject": "Insects and spiders",
+"title": "Western honey bee",
+"species": "Western honey bee",
+"scientific_name": "Apis mellifera",
+"confidence": 98,
+"tags": [],
+"box": [
+0.5125,
+0.4143,
+0.7036,
+0.4876
+]
+},
+"E4DC9973-10C7-4084-AAC1-30EF6CAE8736_1_105_c_xjvegq": {
+"subject": "Birds",
+"title": "Domestic goose",
+"species": "Domestic goose",
+"scientific_name": "Anser anser domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2842,
+0.3815,
+0.5613,
+0.6282
+]
+},
+"E5AFE107-1A40-4F6D-AB0D-DFEBC5BE0A85_1_105_c_bzkiz9": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.5292,
+0.2935,
+0.7175,
+0.5771
+]
+},
+"E620EBD6-3A00-4474-B08B-AC570561F4A7_1_105_c_x5eumf": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3972,
+0.4017,
+0.6059,
+0.5779
+]
+},
+"E63F9D66-96D4-47EC-B334-773DE69783AC_1_105_c_anb5kb": {
+"subject": "Insects and spiders",
+"title": "Long-legged fly",
+"species": "Long-legged fly",
+"scientific_name": "Condylostylus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4501,
+0.2728,
+0.6127,
+0.5433
+]
+},
+"E678C2A7-D3C9-4BAF-B630-189B002AA41A_1_105_c_qjd8ea": {
+"subject": "Birds",
+"title": "Eastern kingbird",
+"species": "Eastern kingbird",
+"scientific_name": "Tyrannus tyrannus",
+"confidence": 99,
+"tags": [
+"Flycatcher"
+],
+"box": [
+0.5217,
+0.6153,
+0.5888,
+0.7552
+]
+},
+"E690E7F9-18C9-4C3C-801A-039DC73375FF_1_105_c_byowa7": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 92,
+"tags": [],
+"box": [
+0.6689,
+0.3271,
+0.9377,
+0.7239
+]
+},
+"E7CA579F-1734-4C37-A938-920634D58F4D_1_105_c_sorjfz": {
+"subject": "Other",
+"title": "Reflections of Room on Mirror"
+},
+"E7F08BD8-4481-4E9D-A010-C4630DFA7089_1_105_c_zuor0q": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 95,
+"tags": [],
+"box": [
+0.3442,
+0.3055,
+0.9762,
+0.7863
+]
+},
+"E7FED098-9CBD-4FB9-A46A-00F82E2B406E_1_105_c_aglpmc": {
+"subject": "Insects and spiders",
+"title": "Nursery web spider",
+"species": "Nursery web spider",
+"scientific_name": "Pisaurina mira",
+"confidence": 93,
+"tags": [],
+"box": [
+0.4239,
+0.5025,
+0.5589,
+0.6019
+]
+},
+"E81C4215-C0AE-44F8-BFF5-EE8667996A42_1_105_c_j2i6np": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3897,
+0.389,
+0.5791,
+0.6319
+]
+},
+"E82A4E2A-B590-4BF2-A3B2-131AB58876B9_1_105_c_w4mzgd": {
+"subject": "Insects and spiders",
+"title": "Northern paper wasp",
+"species": "Northern paper wasp",
+"scientific_name": "Polistes fuscatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3572,
+0.2667,
+0.6725,
+0.6356
+]
+},
+"E8E508B6-4AED-41B9-8924-C26B5AC6324E_1_105_c_oh7dd6": {
+"subject": "Birds",
+"title": "Striated heron",
+"species": "Striated heron",
+"scientific_name": "Butorides striata",
+"confidence": 98,
+"tags": [],
+"box": [
+0.5198,
+0.2911,
+0.9439,
+0.636
+]
+},
+"E945AE94-9DFF-425C-A153-D79C134271AA_1_105_c_uaydvh": {
+"subject": "Insects and spiders",
+"title": "Harvestman",
+"species": "Harvestman",
+"scientific_name": "Opiliones",
+"confidence": 96,
+"tags": [],
+"box": [
+0.3408,
+0.2037,
+0.7667,
+0.7485
+]
+},
+"E9652DA5-989D-472D-9901-E5B134883723_1_105_c_xsthxz": {
+"subject": "Mammals",
+"title": "Eastern cottontail",
+"species": "Eastern cottontail",
+"scientific_name": "Sylvilagus floridanus",
+"confidence": 99,
+"tags": [
+"Rabbit"
+],
+"box": [
+0.0024,
+0.0178,
+0.6187,
+0.992
+]
+},
+"E9D2DEB6-F9CD-4D90-8F85-1A66E3902BAA_1_105_c_jmwn1y": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4027,
+0.4379,
+0.5313,
+0.7534
+]
+},
+"EA265FFC-B9B5-4643-AB28-4099E2C40D53_1_105_c_f62eoc": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.0045,
+0.3287,
+0.7218,
+0.9123
+]
+},
+"EA5D506F-7166-42BD-872C-ABDD7AC95D6D_1_105_c_rao2lu": {
+"subject": "Mammals",
+"title": "Fox squirrel",
+"species": "Fox squirrel",
+"scientific_name": "Sciurus niger",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2156,
+0.2748,
+0.983,
+0.5897
+]
+},
+"EB074B2D-C09E-4557-9409-B9BF845AF3F0_1_105_c_b3itxs": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4196,
+0.2628,
+0.4975,
+0.4727
+]
+},
+"EB246EF2-9DD9-45D6-9335-EEA6A6EB9588_1_105_c_awy4ry": {
+"subject": "Mammals",
+"title": "American red squirrel",
+"species": "American red squirrel",
+"scientific_name": "Tamiasciurus hudsonicus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4661,
+0.3887,
+0.547,
+0.5656
+]
+},
+"EB81DEA1-6F77-418D-BA50-0837C912C5C2_1_105_c_eicxzb": {
+"subject": "Birds",
+"title": "Eurasian collared dove",
+"species": "Eurasian collared dove",
+"scientific_name": "Streptopelia decaocto",
+"confidence": 94,
+"tags": [],
+"box": [
+0.4828,
+0.3017,
+0.5836,
+0.4453
+]
+},
+"EBBD16C4-BE20-47CD-91D8-27BE396D005E_1_105_c_vpjvyw": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2881,
+0.0841,
+0.7106,
+0.9125
+]
+},
+"EC495C36-82DA-4F76-9C04-146F462C551E_1_105_c_qqbkjp": {
+"subject": "Birds",
+"title": "Purple heron",
+"species": "Purple heron",
+"scientific_name": "Ardea purpurea",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1587,
+0.2647,
+0.5938,
+0.9103
+]
+},
+"EC638C9C-E100-4D88-BCC6-6068D690A4DE_1_105_c_j5bahb": {
+"subject": "Other",
+"title": "Airplanes in Sky"
+},
+"ED06DB21-F770-4CEE-94F2-CCA17D85E477_1_105_c_g5drmk": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 88,
+"tags": [],
+"box": [
+0.4435,
+0.4273,
+0.5071,
+0.6724
+]
+},
+"ED584077-C94E-458C-9BD6-7EDDDEE7DD8A_1_105_c_utetmh": {
+"subject": "Insects and spiders",
+"title": "Harvestman",
+"species": "Harvestman",
+"scientific_name": "Opiliones",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3532,
+0.2945,
+0.6712,
+0.5291
+]
+},
+"EDC021B3-7533-4D76-8D76-EBE985BE0165_1_105_c_r3j5q5": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4255,
+0.3301,
+0.5675,
+0.7518
+]
+},
+"EE04A849-3FE2-4C63-A0BC-0690D65509A6_1_105_c_tc3qcp": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2299,
+0.272,
+0.8182,
+0.8492
+]
+},
+"EE3FDF9B-0789-4A43-92B7-AFE39D7AEEF2_1_105_c_n2mqiv": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.317,
+0.0789,
+0.6328,
+0.9264
+]
+},
+"EEAD67B8-9D79-431F-862A-5515D7FE639F_1_105_c_fhkdsx": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4237,
+0.1528,
+0.7322,
+0.5945
+]
+},
+"EF930A5D-A236-495F-B082-7AE97D271966_1_105_c_k43ujq": {
+"subject": "Mammals",
+"title": "Groundhog",
+"species": "Groundhog",
+"scientific_name": "Marmota monax",
+"confidence": 99,
+"tags": [],
+"box": [
+0.0833,
+0.3877,
+0.7175,
+0.7776
+]
+},
+"EF9CB92B-5B74-4043-9A04-E2905B64A7AB_1_105_c_fcw7z2": {
+"subject": "Birds",
+"title": "Common grackle",
+"species": "Common grackle",
+"scientific_name": "Quiscalus quiscula",
+"confidence": 97,
+"tags": [
+"Blackbird"
+],
+"box": [
+0.4571,
+0.6175,
+0.489,
+0.7546
+]
+},
+"EFC82044-0233-47B3-8861-11CCE6ED451B_1_105_c_q1qkhq": {
+"subject": "Mammals",
+"title": "Raccoon",
+"species": "Raccoon",
+"scientific_name": "Procyon lotor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1003,
+0.114,
+0.5434,
+0.9015
+]
+},
+"EFE9C114-6A0F-44F3-9215-4392250BD5BB_1_105_c_af28bk": {
+"subject": "Insects and spiders",
+"title": "Japanese beetle",
+"species": "Japanese beetle",
+"scientific_name": "Popillia japonica",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4011,
+0.3486,
+0.5765,
+0.6779
+]
+},
+"F02329F4-E66E-411A-90D7-8ED21B2445DD_1_105_c_df29sm": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 91,
+"tags": [],
+"box": [
+0.5248,
+0.2447,
+0.7171,
+0.5993
+]
+},
+"F0935D05-0CAF-429A-B54A-E0F9A2A99E08_1_105_c_hf8bxj": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.3194,
+0.6792,
+0.3655,
+0.7392
+]
+},
+"F0B5DB14-7479-4687-8A9B-D39E2E3A952A_1_105_c_wm8fo0": {
+"subject": "Plants",
+"title": "Dandelion",
+"species": "Dandelion",
+"scientific_name": "Taraxacum officinale",
+"confidence": 99,
+"tags": []
+},
+"F15531F3-C65D-463A-9E9F-62F798AD09E2_1_105_c_ltgwdi": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.1543,
+0.0029,
+0.5424,
+0.9266
+]
+},
+"F20D1C66-8B45-495B-9E2B-4CBB4CD49F67_1_105_c_u0h8xi": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3537,
+0.3799,
+0.4728,
+0.5329
+]
+},
+"F29945B6-1AF4-4D6E-8A53-35FE5E23D365_1_105_c_ww0tmh": {
+"subject": "Birds",
+"title": "Grey-headed swamphen",
+"species": "Grey-headed swamphen",
+"scientific_name": "Porphyrio poliocephalus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.2031,
+0.2684,
+0.6402,
+0.8724
+]
+},
+"F2DBBE8E-B28F-440D-AB05-1FFD8546B5A2_1_105_c_fdqufl": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 93,
+"tags": [],
+"box": [
+0.2879,
+0.4759,
+0.5299,
+0.603
+]
+},
+"F2E90825-6B86-4397-944D-6D24807F2569_1_105_c_gfnsmr": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 90,
+"tags": [],
+"box": [
+0.4438,
+0.3206,
+0.7469,
+0.6982
+]
+},
+"F31D384F-37FC-48BD-AE8B-4CBBB39B9872_1_105_c_nolpwz": {
+"subject": "Birds",
+"title": "Baltimore oriole",
+"species": "Baltimore oriole",
+"scientific_name": "Icterus galbula",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4608,
+0.4893,
+0.5363,
+0.7408
+]
+},
+"F330F971-FD0D-432B-A8CB-830F4A58CEE5_1_105_c_qnk3ni": {
+"subject": "Insects and spiders",
+"title": "Tussock moth caterpillar",
+"species": "Tussock moth caterpillar",
+"scientific_name": "Halysidota tessellaris",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4324,
+0.3753,
+0.6218,
+0.6922
+]
+},
+"F35D2AEA-AC60-45AB-9AB8-709870EED83F_1_105_c_vxn1wr": {
+"subject": "Birds",
+"title": "Canada goose",
+"species": "Canada goose",
+"scientific_name": "Branta canadensis",
+"confidence": 97,
+"tags": [],
+"box": [
+0.2033,
+0.2725,
+0.583,
+0.6623
+]
+},
+"F3CB3C13-26E3-4755-A3E8-D14D0A07164E_1_105_c_nfpnfv": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4181,
+0.3043,
+0.5067,
+0.5322
+]
+},
+"F3D3D311-F668-48B9-AA65-EB432E87EB82_1_105_c_oplxhe": {
+"subject": "Birds",
+"title": "Indian pied myna",
+"species": "Indian pied myna",
+"scientific_name": "Gracupica contra",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3001,
+0.4181,
+0.5184,
+0.7055
+]
+},
+"F3FD4C41-DD56-4D93-A49E-12E55D7DC2C9_1_105_c_zoucwl": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 99,
+"tags": [
+"Duck"
+],
+"box": [
+0.5032,
+0.3233,
+0.6141,
+0.4383
+]
+},
+"F40A9D57-183B-4C54-87B0-AE6DA026FC91_1_102_a_jfyaqe": {
+"subject": "Plants",
+"title": "Cactus",
+"species": "Cactus",
+"scientific_name": "Cactaceae",
+"confidence": 99,
+"tags": []
+},
+"F4B5218C-A30F-4675-BCA4-0EAE9F87F2FB_1_105_c_derxu2": {
+"subject": "Other",
+"title": "People Watching Event"
+},
+"F520D922-7A08-4F77-AA26-880AF9FE7FBC_1_105_c_hysjj3": {
+"subject": "Birds",
+"title": "House sparrow",
+"species": "House sparrow",
+"scientific_name": "Passer domesticus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3941,
+0.3055,
+0.606,
+0.7168
+]
+},
+"F53375AE-8F63-4B35-B9B2-377121AE0E97_1_105_c_u7p82f": {
+"subject": "Insects and spiders",
+"title": "American rubyspot",
+"species": "American rubyspot",
+"scientific_name": "Hetaerina americana",
+"confidence": 98,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.4921,
+0.2548,
+0.612,
+0.3208
+]
+},
+"F549C366-99A8-46E1-90C5-688B6A0BFD85_1_105_c_svxj66": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.4915,
+0.4315,
+0.553,
+0.5215
+]
+},
+"F6A26A77-68E1-4763-A654-14F90671C30E_1_105_c_gybgvw": {
+"subject": "Birds",
+"title": "Baltimore oriole",
+"species": "Baltimore oriole",
+"scientific_name": "Icterus galbula",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4458,
+0.2836,
+0.6062,
+0.7977
+]
+},
+"F6B848A9-C87B-4B31-B21A-F4016D029DC5_1_105_c_gjugxk": {
+"subject": "Birds",
+"title": "Common grackle",
+"species": "Common grackle",
+"scientific_name": "Quiscalus quiscula",
+"confidence": 98,
+"tags": [
+"Blackbird"
+],
+"box": [
+0.4888,
+0.3537,
+0.5428,
+0.4574
+]
+},
+"F6C0F521-F883-47AC-945C-FED70E3CBC35_1_105_c_horm5c": {
+"subject": "Insects and spiders",
+"title": "Insect",
+"box": [
+0.3881,
+0.5062,
+0.573,
+0.7013
+]
+},
+"F6EF94F6-5D3E-4A6F-B9A4-05072C97C507_1_105_c_fcmxur": {
+"subject": "Mammals",
+"title": "Eastern chipmunk",
+"species": "Eastern chipmunk",
+"scientific_name": "Tamias striatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4258,
+0.4179,
+0.6873,
+0.5998
+]
+},
+"F6F12530-C229-4EB8-BCAF-C937C07A7FC6_1_105_c_i4vswb": {
+"subject": "Water life",
+"title": "Common watersnake",
+"species": "Common watersnake",
+"scientific_name": "Nerodia sipedon",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3268,
+0.3358,
+0.5041,
+0.476
+]
+},
+"F710D625-980A-4B99-A07A-430891F6A18B_1_105_c_dah3yc": {
+"subject": "Birds",
+"title": "Black-winged stilt",
+"species": "Black-winged stilt",
+"scientific_name": "Himantopus himantopus",
+"confidence": 99,
+"tags": [
+"Shorebird"
+],
+"box": [
+0.3826,
+0.3197,
+0.6708,
+0.8958
+]
+},
+"F75512B7-AA50-41F6-AE5C-F79BBABBA315_1_105_c_dfttpp": {
+"subject": "Plants",
+"title": "Moss",
+"species": "Moss",
+"scientific_name": "Bryophyta",
+"confidence": 92,
+"tags": []
+},
+"F777D5ED-47E0-47CA-90FC-F1C1B0906B76_1_105_c_py9psl": {
+"subject": "Insects and spiders",
+"title": "Orb weaver",
+"species": "Orb weaver",
+"scientific_name": "Araneidae",
+"confidence": 80,
+"tags": [
+"Spider"
+],
+"box": [
+0.5006,
+0.515,
+0.5282,
+0.5987
+]
+},
+"F7982D24-2BD4-4053-A025-6B3A8F88F053_1_105_c_fzu1hf": {
+"subject": "Birds",
+"title": "Mute swan",
+"species": "Mute swan",
+"scientific_name": "Cygnus olor",
+"confidence": 99,
+"tags": [],
+"box": [
+0.6467,
+0.6379,
+0.7759,
+0.7135
+]
+},
+"F7C9A540-C6FB-4978-B93F-8C8A1AA3C1AB_1_105_c_ai9cjn": {
+"subject": "Water life",
+"title": "Clearfin lionfish",
+"species": "Clearfin lionfish",
+"scientific_name": "Pterois radiata",
+"confidence": 95,
+"tags": [],
+"box": [
+0.0965,
+0.005,
+0.6762,
+0.8281
+]
+},
+"F81A34C3-DE69-4483-8CC8-01BDCDAEB43D_1_105_c_b0ipgs": {
+"subject": "Birds",
+"title": "Downy woodpecker",
+"species": "Downy woodpecker",
+"scientific_name": "Dryobates pubescens",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4231,
+0.2514,
+0.5566,
+0.5131
+]
+},
+"F81F8B7E-E69B-4F1F-A858-35CDE9FBDB3E_1_105_c_kdy2g1": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3738,
+0.3321,
+0.6484,
+0.7962
+]
+},
+"F83C99AB-0B18-489F-928A-C4AF7F9ADF8E_1_105_c_w2f9kn": {
+"subject": "Insects and spiders",
+"title": "Common whitetail",
+"species": "Common whitetail",
+"scientific_name": "Plathemis lydia",
+"confidence": 99,
+"tags": [
+"Dragonfly"
+],
+"box": [
+0.3326,
+0.3028,
+0.6368,
+0.5883
+]
+},
+"F95F2268-522D-425F-B280-C69739A4EDC1_1_105_c_ryc62v": {
+"subject": "Birds",
+"title": "Bird",
+"box": [
+0.4654,
+0.441,
+0.5488,
+0.5255
+]
+},
+"F96AA4A2-386D-489E-9271-C86CA1DBBA73_1_102_o_mi5rio": {
+"subject": "Mammals",
+"title": "Cat",
+"species": "Cat",
+"scientific_name": "Felis catus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.3375,
+0.1588,
+0.7978,
+0.8049
+]
+},
+"F9F88518-0ABB-4ACB-B05F-D310FF316381_1_105_c_wpakqu": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4507,
+0.3123,
+0.6362,
+0.6617
+]
+},
+"FA448C76-B3A6-414E-8EB2-D18188C5022E_1_105_c_mfqcbp": {
+"subject": "Birds",
+"title": "Blue jay",
+"species": "Blue jay",
+"scientific_name": "Cyanocitta cristata",
+"confidence": 99,
+"tags": [],
+"box": [
+0.411,
+0.356,
+0.5907,
+0.5963
+]
+},
+"FAA2F7F5-C37E-49B0-B169-2FBF09D6E9AE_dikic3": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4728,
+0.2635,
+0.6378,
+0.6367
+]
+},
+"FAFD0E71-E3A9-4D57-BDC8-80201F817A55_1_105_c_wmzevr": {
+"subject": "Birds",
+"title": "Warbler",
+"confidence": 76,
+"box": [
+0.6233,
+0.2714,
+0.8387,
+0.6096
+]
+},
+"FB51B936-B490-4921-ACC2-C5D72BABDAFE_1_105_c_n4nctj": {
+"subject": "Birds",
+"title": "Mallard",
+"species": "Mallard",
+"scientific_name": "Anas platyrhynchos",
+"confidence": 99,
+"tags": [
+"Duck"
+],
+"box": [
+0.2345,
+0.1081,
+0.6641,
+0.8388
+]
+},
+"FBDFD40C-CE9B-40F0-97D7-2358681DFDEE_1_105_c_rgtkor": {
+"subject": "Birds",
+"title": "Grey heron",
+"species": "Grey heron",
+"scientific_name": "Ardea cinerea",
+"confidence": 94,
+"tags": [],
+"box": [
+0.2083,
+0.3833,
+0.965,
+0.6753
+]
+},
+"FCFB8FA2-DC09-47BF-9FDA-EE607FADD908_1_105_c_gmqexa": {
+"subject": "Insects and spiders",
+"title": "Dancer damselfly",
+"species": "Dancer damselfly",
+"scientific_name": "Argia",
+"confidence": 82,
+"tags": [],
+"box": [
+0.4691,
+0.4607,
+0.6207,
+0.5302
+]
+},
+"FD71C8E5-5F23-496E-8E58-335715DE39E0_1_105_c_hz2ew1": {
+"subject": "Birds",
+"title": "Great blue heron",
+"species": "Great blue heron",
+"scientific_name": "Ardea herodias",
+"confidence": 98,
+"tags": [],
+"box": [
+0.1398,
+0.2884,
+0.3323,
+0.5322
+]
+},
+"FD818690-1998-44FE-8B92-769E6155DFDE_1_105_c_wiutmi": {
+"subject": "Birds",
+"title": "Red-tailed hawk",
+"species": "Red-tailed hawk",
+"scientific_name": "Buteo jamaicensis",
+"confidence": 92,
+"tags": [],
+"box": [
+0.508,
+0.4013,
+0.7248,
+0.8708
+]
+},
+"FD9AFA2E-32ED-4E7D-896A-B059781B3301_1_105_c_qfzgxi": {
+"subject": "Water life",
+"title": "Clearfin lionfish",
+"species": "Clearfin lionfish",
+"scientific_name": "Pterois radiata",
+"confidence": 95,
+"tags": [],
+"box": [
+0.097,
+0.0043,
+0.6774,
+0.829
+]
+},
+"FDE8A87B-70EA-4F8D-A329-4E4057EE7655_1_105_c_w57wmy": {
+"subject": "Water life",
+"title": "American toad",
+"species": "American toad",
+"scientific_name": "Anaxyrus americanus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.4451,
+0.4142,
+0.6656,
+0.6434
+]
+},
+"FE337ACF-43F8-4B6D-A39E-9D16D660DCDA_1_105_c_ogqee3": {
+"subject": "Birds",
+"title": "Black-headed gull",
+"species": "Black-headed gull",
+"scientific_name": "Chroicocephalus ridibundus",
+"confidence": 97,
+"tags": [],
+"box": [
+0.623,
+0.4198,
+0.7069,
+0.4586
+]
+},
+"FE5695E1-A588-4E9E-8D12-B90256D92C84_1_105_c_vdb4ww": {
+"subject": "Water life",
+"title": "Hermit crab",
+"species": "Hermit crab",
+"scientific_name": "Paguroidea",
+"confidence": 94,
+"tags": [],
+"box": [
+0.4072,
+0.6175,
+0.5555,
+0.7283
+]
+},
+"FE780EEA-5667-4C51-A39E-C6190806C573_1_105_c_ricrul": {
+"subject": "Mammals",
+"title": "White-tailed deer",
+"species": "White-tailed deer",
+"scientific_name": "Odocoileus virginianus",
+"confidence": 98,
+"tags": [],
+"box": [
+0.3333,
+0.5166,
+0.8929,
+0.7956
+]
+},
+"FECC4885-70BF-425D-8849-3CE29ADA1679_1_105_c_mx5uam": {
+"subject": "Insects and spiders",
+"title": "Bluet damselfly",
+"species": "Bluet damselfly",
+"scientific_name": "Enallagma",
+"confidence": 96,
+"tags": [],
+"box": [
+0.4658,
+0.4526,
+0.521,
+0.5606
+]
+},
+"FF06E0FD-B1EC-432B-902A-8D6C7B9F5DFC_1_105_c_hrpk8c": {
+"subject": "Insects and spiders",
+"title": "Two-spotted bumble bee",
+"species": "Two-spotted bumble bee",
+"scientific_name": "Bombus bimaculatus",
+"confidence": 99,
+"tags": [],
+"box": [
+0.198,
+0.1329,
+0.5885,
+0.8413
+]
+},
+"FF34387F-4CB6-4A03-B40F-0FFD85C0B32D_1_105_c_ivjvgi": {
+"subject": "Birds",
+"title": "Belted kingfisher",
+"species": "Belted kingfisher",
+"scientific_name": "Megaceryle alcyon",
+"confidence": 92,
+"tags": [],
+"box": [
+0.2545,
+0.4415,
+0.2994,
+0.5426
+]
+},
+"FF693F6E-DFD3-49E7-8670-EF6BE42A5728_1_105_c_zkxgjs": {
+"subject": "Plants",
+"title": "Tall Grass, Road, Vehicle, Sky"
+},
+"FF7DAC65-8BC0-4547-909E-2E5B6397F8CD_1_105_c_ajicr8": {
+"subject": "Insects and spiders",
+"title": "Ebony jewelwing",
+"species": "Ebony jewelwing",
+"scientific_name": "Calopteryx maculata",
+"confidence": 99,
+"tags": [
+"Damselfly"
+],
+"box": [
+0.3797,
+0.3201,
+0.5815,
+0.6389
+]
+},
+"FFC0487F-D36C-4D36-B888-851C315A96D3_1_105_c_pbkvny": {
+"subject": "Birds",
+"title": "Northern cardinal",
+"species": "Northern cardinal",
+"scientific_name": "Cardinalis cardinalis",
+"confidence": 99,
+"tags": [],
+"box": [
+0.4556,
+0.4421,
+0.5977,
+0.7922
+]
+}
+}

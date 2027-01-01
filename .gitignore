@@ -4,6 +4,8 @@
 photos-original/
 data/photos.json
 data/embeddings.json
+data/trips.json
+data/looks/
 
 # reverse-engineering artifacts (do not commit)
 *.ipa

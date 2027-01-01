@@ -546,7 +546,7 @@ function updateHover(e) {
       htImg.dataset.idx = idx;
     }
     htImg.style.background = (photo.dominant_colors && photo.dominant_colors[0]) || '#333';
-    htLabel.textContent = photo.species || photo.title || '';
+    htLabel.textContent = photo.title || '';
     hoverThumb.style.left    = tx + 'px';
     hoverThumb.style.top     = ty + 'px';
     hoverThumb.style.display = 'block';
@@ -583,17 +583,16 @@ const sbColors    = document.getElementById('sb-colors');
 
 function showSidebar(photo) {
   sbTitle.textContent   = photo.title || '';
-  const species = photo.species || photo.animal || '';
-  sbSpecies.textContent = species;
-  const conf = photo.species_confidence || photo.bird_confidence || 0;
-  if (conf > 0 && species) {
+  sbSpecies.textContent = photo.scientific_name || '';
+  const conf = photo.confidence || 0;
+  if (conf > 0) {
     sbConfLabel.textContent  = conf + '%';
     sbConfFill.style.width   = conf + '%';
     sbConfRow.style.display  = 'flex';
   } else {
     sbConfRow.style.display  = 'none';
   }
-  sbMeta.textContent = [photo.category, photo.location, photo.season].filter(Boolean).join('\n');
+  sbMeta.textContent = [photo.subject, photo.season].filter(Boolean).join('\n');
   const src = imgUrl(photo.id, 700);
   sbImg.src = src || '';
   sbImg.style.background = (photo.dominant_colors && photo.dominant_colors[0]) || '#1a1916';
@@ -627,9 +626,9 @@ const bsConf  = document.getElementById('bs-conf');
 const backdrop = document.getElementById('bs-backdrop');
 
 function showBottomSheet(photo) {
-  bsTitle.textContent = photo.species || photo.animal || photo.title || '';
-  bsMeta.textContent  = [photo.category, photo.location, photo.season].filter(Boolean).join(' · ');
-  const conf = photo.species_confidence || photo.bird_confidence || 0;
+  bsTitle.textContent = photo.title || '';
+  bsMeta.textContent  = [photo.subject, photo.season].filter(Boolean).join(' · ');
+  const conf = photo.confidence || 0;
   bsConf.textContent   = conf > 0 ? conf + '% confidence' : '';
   bsConf.style.display = conf > 0 ? '' : 'none';
   const src = imgUrl(photo.id, 700);
