@@ -1,7 +1,7 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=13150f6e';
-import * as L from './land.js?v=13150f6e';
-import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=13150f6e';
+import * as A from './art.js?v=7e438b73';
+import * as L from './land.js?v=7e438b73';
+import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=7e438b73';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -102,6 +102,7 @@ function draw(now) {
 // Close by: every animal and person as they are
 function close(now, w) {
   const q = z / T, list = []; let walks = false; g.setTransform(q, 0, 0, q, -left, -top); g.imageSmoothingEnabled = z < T; const X0 = left / z - 2, Y0 = top / z - 2, X1 = (left + cv.width) / z + 2, Y1 = (top + cv.height) / z + 3, inside = (x, y) => x > X0 && y > Y0 && x < X1 && y < Y1, step = Math.floor(now / 190);
+  for (const [x, y, k] of w.floors || []) if (inside(x, y)) g.drawImage(A.floor(k), x * T, y * T);
   for (const [x, y] of w.blood || []) if (inside(x, y)) { g.fillStyle = 'rgba(160,30,24,.8)'; g.fillRect(x * T + 4, y * T + 9, 4, 2); g.fillRect(x * T + 9, y * T + 12, 3, 2); g.fillRect(x * T + 7, y * T + 6, 2, 1); }
   for (const [x, y] of w.rafts || []) if (inside(x, y)) g.drawImage(A.thing('raft'), x * T - 2, y * T);
   for (const h of w.homes || []) if (!h[6] && inside(h[0] + 2, h[1] + 2)) { g.setLineDash([4, 3]); g.lineWidth = 1; g.strokeStyle = 'rgba(253,245,234,.85)'; g.strokeRect(h[0] * T + .5, h[1] * T + .5, h[2] * T - 1, h[3] * T - 1); g.setLineDash([]); }
@@ -123,10 +124,12 @@ function close(now, w) {
       if (p.asleep || p.down != null) { g.save(); g.translate(x, y - 6); g.rotate(-Math.PI / 2); g.drawImage(A.person({ shirt: color(p.name), name: p.name, dir: 'south', f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost }), -sw / 2, -sh / 2, sw, sh); g.restore(); if (p.down != null) bang(x, y - 20); else doze(x + 8, y - 13, now + p.x * 400); return; }
       if (p.rides) { const h = A.beast('horse', at.step ? Math.floor(at.step * 3) % 2 : 0); g.save(); g.translate(x, y); if (at.dir === 'west') g.scale(-1, 1); g.drawImage(h, -h.width / 2, -h.height); g.restore(); g.drawImage(s, 0, 0, s.width, s.height - 5, x - sw / 2, y - sh - 9, sw, sh - 5 * k); } else g.drawImage(s, x - sw / 2, y - sh, sw, sh);
       behind(at.x, at.y, x, y, sw + 4, sh + 2, .4); if (p.working != null && step % 4 < 2) { g.fillStyle = '#f6c945'; g.fillRect(x + 6, y - 10, 1, 3); g.fillRect(x + 5, y - 9, 3, 1); }
+      // Somebody who broke, or who rose above it
+      const r = p.mood?.resolve; if (r) { const c = r[1] ? '#f6c945' : '#b3261e', a = Math.round(x), b = Math.round(y - sh - 5); g.fillStyle = '#1d1712'; for (const [i, j, n] of [[-3, 0, 7], [-2, -1, 5], [-2, 1, 5], [-1, -2, 3], [-1, 2, 3], [0, -3, 1], [0, 3, 1]]) g.fillRect(a + i, b + j, n, 1); g.fillStyle = c; for (const [i, j, n] of [[-2, 0, 5], [-1, -1, 3], [-1, 1, 3], [0, -2, 1], [0, 2, 1]]) g.fillRect(a + i, b + j, n, 1); }
     }]);
   }
   list.sort((a, b) => a[0] - b[0]); for (const l of list) l[1]();
-  for (const [x, y, busy] of roofs) if (inside(x, y)) { g.globalAlpha = busy ? .2 : .95; g.drawImage(A.thing('roof'), x * T, y * T - 5); } g.globalAlpha = 1; return walks;
+  for (const [x, y, busy] of roofs) if (inside(x, y)) { g.globalAlpha = busy ? .2 : .95; g.drawImage(A.thing('roof'), x * T, y * T - 5); } g.globalAlpha = 1; for (const [x, y, k] of w.hung || []) if (inside(x, y)) g.drawImage(A.hung(k), x * T, y * T - 2); return walks;
 }
 const bang = (x, y) => { g.fillStyle = '#1d1712'; g.fillRect(x - 2, y - 1, 4, 9); g.fillStyle = '#e03a2c'; g.fillRect(x - 1, y, 2, 4); g.fillRect(x - 1, y + 5, 2, 2); };
 const doze = (x, y, now) => { const u = now / 1600 % 1; g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = '#fdf5ea'; const a = Math.round(x + u * 3), b = Math.round(y - u * 5); g.fillRect(a, b, 4, 1); g.fillRect(a + 2, b + 1, 1, 1); g.fillRect(a + 1, b + 2, 1, 1); g.fillRect(a, b + 3, 4, 1); g.globalAlpha = 1; };
