@@ -1,6 +1,6 @@
 // Who trusts whom, drawn the way D2 draws things: a box for every group, a box for everybody in it, and an arrow for what one feels about another.
 // Only strong feelings are drawn, or nobody could follow the lines. Somebody who's picked shows all of theirs.
-import { S, el, svg, press, color, list } from './state.js?v=f951bc39';
+import { S, el, svg, press, color, list } from './state.js?v=7ba2ee56';
 const TIE = { trust: '#5b7f12', doubt: '#b3261e', fear: '#7a5aa6' }, WIDE = 92, TALL = 30, GAP = 16, PAD = 14; let picked = null;
 const words = (t, f) => [t >= 60 ? 'trusts deeply' : t >= 20 ? 'trusts' : t <= -60 ? 'does not trust at all' : t <= -20 ? 'distrusts' : '', f >= 60 ? 'is terrified of' : f >= 25 ? 'is afraid of' : ''].filter(Boolean).join(', ');
 // Everybody alive, by group. Whoever has none stands with the people they feel most about

@@ -1,6 +1,6 @@
 // What every part of the page shares: the tick on screen, who is being followed, and a few words for showing people.
-import * as source from './source.js?v=f951bc39';
-export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, town: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
+import * as source from './source.js?v=7ba2ee56';
+export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, town: null, hunt: null, over: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
 export const $ = id => document.getElementById(id);
 export const el = (t, cls, ...kids) => { const e = document.createElement(t); if (cls) e.className = cls; e.append(...kids.flat(9).filter(k => k || k === 0)); return e; };
 export const press = (cls, text, fn, label) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; if (label) b.setAttribute('aria-label', label); return b; };
@@ -35,6 +35,8 @@ export const KIN = { baby: ['baby boy', 'baby girl'], child: ['boy', 'girl'], yo
 // The server goes on counting for the dead, so that's taken off again
 const aged = p => Math.max(0, Math.floor(p.age - (p.alive || p.died == null ? 0 : (S.w.tick - p.died) / DAY)));
 export const who = p => p.sex ? `${KIN[p.stage]?.[p.sex === 'man' ? 0 : 1] || p.sex}, ${aged(p) ? many(aged(p), 'day') + ' old' : 'born today'}` : '';
+const PLURAL = { wolf: 'wolves', sheep: 'sheep', fish: 'fish', ox: 'wild oxen', bird: 'grouse' };
+export const counted = (k, n) => n === 1 ? `1 ${NAMES[k] || k}` : `${n} ${PLURAL[k] || (NAMES[k] || k) + 's'}`;
 export const NAMES = { bird: 'grouse', goat: 'wild goat', horse: 'wild horse', ox: 'wild ox' }, VERB = { whisper: 'whispers', talk: 'says', shout: 'shouts' };
 export const feels = p => (p.bonds || []).map(([n, t, f]) => { const a = [t >= 60 ? 'trusts ' + n + ' deeply' : t >= 20 ? 'trusts ' + n : t <= -60 ? 'does not trust ' + n + ' at all' : t <= -20 ? 'distrusts ' + n : '', f >= 60 ? 'is terrified of ' + n : f >= 25 ? 'is afraid of ' + n : ''].filter(Boolean); return a.join(' and '); }).filter(Boolean);
 // What to show of a line: everything, or only what the person you're following caught of it
@@ -42,8 +44,18 @@ export const caught = l => { if (!S.follow || l.who === S.follow) return l.text;
 export const follow = n => { S.follow = n; tell('who'); };
 export const pickTile = t => { S.tile = t; tell('tile'); };
 // A settlement people made. Opening one shows who lives there, and marks them on the map
-export const pickTown = n => { S.town = n; if (n) S.follow = null; tell('town'); };
+export const pickTown = n => { S.town = n; S.hunt = null; if (n) S.follow = null; tell('town'); };
+// People who are out hunting together, by the settlement they come from
+export const pickHunt = n => { S.hunt = n; if (n) S.follow = null; tell('hunt'); };
 export const town = n => (S.w?.towns || []).find(t => t[0] === n), homeTown = n => (S.w?.towns || []).find(t => t[5].includes(n));
+// A tick from before the hunt itself was sent along only knows it from what everybody was doing
+const hunts = new WeakMap(), TOGETHER = /^hunting (?:the )?(.+) with the others$/; export const parties = w => {
+  if (!hunts.has(w)) hunts.set(w, (w.towns || []).flatMap(t => { const h = t[7]?.hunt; if (h) return [{ ...h, town: t[0], left: Math.max(1, h.n - h.killed), what: counted(h.kind, Math.max(1, h.n - h.killed)) }]; const l = w.people.filter(p => p.alive && t[5].includes(p.name) && TOGETHER.test(p.task?.[0] || '')); return l.length > 1 ? [{ town: t[0], folk: l.map(p => p.name), what: 'the ' + TOGETHER.exec(l[0].task[0])[1] }] : []; })); return hunts.get(w);
+};
+export const party = n => S.w && parties(S.w).find(h => h.town === n), PHASES = [['call', 'Calling the others'], ['arm', 'Getting weapons'], ['meet', 'Gathering'], ['go', 'On the way'], ['fight', 'Fighting']];
+export const goal = h => h.phase === 'fight' ? `Fighting ${h.what}` : ['call', 'arm', 'meet'].includes(h.phase) ? `Getting ready to hunt ${h.what}` : `Hunting ${h.what}`;
+// Where a group is: the middle one of them, so that somebody who lags behind doesn't matter
+export const middle = l => { const m = f => l.map(f).sort((a, b) => a - b)[l.length >> 1]; return l.length ? { x: m(p => p.x), y: m(p => p.y) } : null; };
 
 // ------------------------------------------------------------- the world as it runs, and looking back while it does
 const seen = new Map();
