@@ -1,7 +1,7 @@
 // The ground, painted 16 by 16 tiles at a time. Where two kinds of ground meet, the edge wanders a little, so that
 // nothing looks like squares. What grows and stands there is painted on top and only redone where it changed.
-import { T, mix, hash, thing } from './art.js?v=b42efd67';
-import { S } from './state.js?v=b42efd67';
+import { T, mix, hash, thing } from './art.js?v=f520b901';
+import { S } from './state.js?v=f520b901';
 export const C = 16, PX = C * T, SMALL = 128;                                                // tiles and pixels to a piece, and its size on the far view
 const KINDS = ['sea', 'deep', 'water', 'ford', 'sand', 'grass', 'forest', 'rock', 'snow', 'swamp', 'dry', 'cave', 'wall'], WET = 4;
 // The usual color, a darker patch, a lighter patch, and the color of its little marks

@@ -1,6 +1,6 @@
 // What can be drawn over the map, and which of it is on. Everybody starts with the same map, and nothing of this is remembered
-import { S, el, press, tell, parties } from './state.js?v=b42efd67';
-import { url } from './art.js?v=b42efd67';
+import { S, el, press, tell, parties } from './state.js?v=f520b901';
+import { url } from './art.js?v=f520b901';
 
 // ------------------------------------------------------------- symbols, nine pixels wide, with a dark edge like everything else on the map
 const INK = { w: '#fdf5ea', y: '#f6c945', r: '#e0432f', o: '#f08a26', g: '#6fae2c', b: '#4a9bd0', n: '#9a6a40', s: '#c3bcb1', p: '#b49ae0', i: '#c9ebf7', k: '#1d1712' };
