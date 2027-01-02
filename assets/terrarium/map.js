@@ -1,8 +1,8 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=139c7003';
-import * as L from './land.js?v=139c7003';
-import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=139c7003';
-import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=139c7003';
+import * as A from './art.js?v=f2f469ab';
+import * as L from './land.js?v=f2f469ab';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=f2f469ab';
+import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=f2f469ab';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -87,7 +87,7 @@ function camera(now) {
 let z = 1, left = 0, top = 0;                                                                // real pixels per tile, and where the view starts
 const roofsOf = () => { const w = S.w, tops = [...(w.homes || []).filter(h => !/pen|field/.test(h[4])).map(([x, y, a, b]) => [x, y, a, b]), ...(w.houses || []).filter(h => h[2] >= 4).map(([x, y]) => [x - 3, y - 3, 7, 7])], tiles = [...(w.roofs || []), ...(w.houses || []).filter(h => h[2] >= 4).flatMap(([x, y]) => Array.from({ length: 25 }, (_, i) => [x - 2 + i % 5, y - 2 + Math.floor(i / 5)]))]; return tiles.map(([x, y]) => { const h = tops.find(h => x >= h[0] && y >= h[1] && x < h[0] + h[2] && y < h[1] + h[3]); return [x, y, h && w.people.some(p => p.alive && p.x >= h[0] && p.y >= h[1] && p.x < h[0] + h[2] && p.y < h[1] + h[3])]; }); };
 let roofs = [], fires = [], tall = new Map(), spots = new Map();
-function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps' || t[0] === 'elamp' || t[0] === 'beacon'); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
+function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps' || t[0] === 'elamp' || t[0] === 'beacon').concat((w.hung || []).filter(h => h[2] === 'fireplacelit').map(h => ['hearth', h[0], h[1] + .6])); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
 
 function draw(now) {
   const moving = camera(now), w = S.w, wide = cam.k <= all * 1.01 && !S.follow && !S.hunt; if ($('all').hidden !== wide) $('all').hidden = wide;  z = near() ? Math.max(8, Math.round(cam.k * dpr)) : cam.k * dpr; left = Math.round(cam.x * z - cv.width / 2); top = Math.round(cam.y * z - cv.height / 2);
@@ -216,7 +216,7 @@ export const dark = tick => { const t = tick % DAY; return Math.max(0, ramp(t, 1
 function light(w, now) {
   const d = w.spell === 'eclipse' ? Math.max(.85, dark(w.tick)) : w.size > 64 ? dark(w.tick) : +w.night, dusk = Math.sin(d * Math.PI); g.setTransform(1, 0, 0, 1, 0, 0); if (d <= 0) return;
   const s = 4, a = Math.ceil(cv.width / dpr / s), b = Math.ceil(cv.height / dpr / s), k = z / dpr / s; if (!dim || dim.width !== a || dim.height !== b) dim = new OffscreenCanvas(a, b); const x = dim.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, a, b); x.fillStyle = `rgba(18,22,58,${.56 * d})`; x.fillRect(0, 0, a, b); const glow = [];
-  for (const [kind, tx, ty] of fires) { const u = (tx + .5) * k - left / dpr / s, v = (ty + .4) * k - top / dpr / s, hot = kind !== 'glowcaps', r = Math.max(hot ? 2.5 : 0, k * (hot ? 6 + Math.sin(now / 130 + tx) * .18 : 1.8)); if (r < 1 || u < -r || v < -r || u > a + r || v > b + r) continue; x.globalCompositeOperation = 'destination-out'; const o = x.createRadialGradient(u, v, 0, u, v, r); o.addColorStop(0, hot ? 'rgba(0,0,0,.95)' : 'rgba(0,0,0,.5)'); o.addColorStop(.45, hot ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)'); o.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = o; x.fillRect(u - r, v - r, 2 * r, 2 * r); glow.push([u * s * dpr, v * s * dpr, r * s * dpr, hot]); }
+  for (const [kind, tx, ty] of fires) { const u = (tx + .5) * k - left / dpr / s, v = (ty + .4) * k - top / dpr / s, hot = kind !== 'glowcaps', r = Math.max(hot ? 2.5 : 0, k * (kind === 'hearth' ? 3.2 : hot ? 6 + Math.sin(now / 130 + tx) * .18 : 1.8)); if (r < 1 || u < -r || v < -r || u > a + r || v > b + r) continue; x.globalCompositeOperation = 'destination-out'; const o = x.createRadialGradient(u, v, 0, u, v, r); o.addColorStop(0, hot ? 'rgba(0,0,0,.95)' : 'rgba(0,0,0,.5)'); o.addColorStop(.45, hot ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)'); o.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = o; x.fillRect(u - r, v - r, 2 * r, 2 * r); glow.push([u * s * dpr, v * s * dpr, r * s * dpr, hot]); }
   g.imageSmoothingEnabled = true; g.drawImage(dim, 0, 0, a * s * dpr, b * s * dpr); if (dusk > .05) { g.fillStyle = `rgba(226,120,50,${.13 * dusk})`; g.fillRect(0, 0, cv.width, cv.height); }
   g.globalCompositeOperation = 'lighter'; for (const [u, v, r, hot] of glow) { const o = g.createRadialGradient(u, v, 0, u, v, r * .8); o.addColorStop(0, hot ? `rgba(255,150,60,${.3 * d})` : `rgba(90,220,200,${.22 * d})`); o.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = o; g.fillRect(u - r, v - r, 2 * r, 2 * r); } g.globalCompositeOperation = 'source-over';
 }

@@ -1,12 +1,12 @@
 // Everything around the map: the line at the top, scrolling back in time, the tabs, a page for every person and the
 // dungeon master's box. map.js draws the world and tree.js the tech tree.
-import { S, $, get, TICK, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=139c7003';
-import * as M from './map.js?v=139c7003';
-import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=139c7003';
-import * as A from './art.js?v=139c7003';
-import { atlas } from './atlas.js?v=139c7003';
-import { trust } from './trust.js?v=139c7003';
-import { openTree, shownItem } from './tree.js?v=139c7003';
+import { S, $, get, TICK, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=f2f469ab';
+import * as M from './map.js?v=f2f469ab';
+import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=f2f469ab';
+import * as A from './art.js?v=f2f469ab';
+import { atlas } from './atlas.js?v=f2f469ab';
+import { trust } from './trust.js?v=f2f469ab';
+import { openTree, shownItem } from './tree.js?v=f2f469ab';
 
 const face = (p, dir = 'south') => { const i = el('img', 'face'); i.alt = ''; i.src = A.url(A.person({ shirt: color(p.name), name: p.name, dir, f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost: p.injuries?.filter(i => i.what === 'lost').map(i => i.part) || [], hat: p.wearing?.some(h => /hat|cap/.test(h)) })); return i; };
 const pic = c => { const i = el('img'); i.alt = ''; i.src = A.url(c); return i; }, pc = c => Math.round(c * 100) + '%';
@@ -209,7 +209,7 @@ const homesAt = (x, y) => (S.w.homes || []).filter(h => x >= h[0] && y >= h[1] &
 // A home in a few lines: whose it is, who lives there, who is in right now
 const aboutHome = ([a, b, c, d, kind, by, done, , , heir, nice, who]) => {
   const w = S.w, l = who?.live || [], inside = w.people.filter(p => p.alive && p.x >= a && p.y >= b && p.x < a + c && p.y < b + d), help = done ? [] : w.people.filter(p => p.alive && p.task && (p.task[0] === `helping with ${by}'s ${kind}` || (p.name === by && p.task[0] === `finishing their ${kind}`)));
-  return [`${by}'s ${kind}`, done ? `Finished on ${when(done)}` : 'Still going up', help.length ? `${list(help.map(p => p.name))} ${help.length > 1 ? 'are' : 'is'} at it${help[0].task[1] ? `, ${help[0].task[1]}` : ''}` : '', heir?.length ? 'Now belongs to ' + list(heir) : '', who ? l.length ? `${list(l)} ${l.length > 1 ? 'live' : 'lives'} here` : 'Nobody lives here any more' : '', l.length ? OPEN[who.open] || '' : '', who?.rooms > 1 ? `${who.rooms} rooms` : '', nice ? `${cap(nice)} inside` : '', inside.length ? `Inside now: ${list(inside.map(p => p.name + (p.asleep ? ' (asleep)' : '')))}` : done ? 'Nobody is in' : '', (w.crimes || []).filter(c => /broke into|took things/.test(c[1]) && c[3].includes(by)).slice(-1).map(c => `${c[1]}, ${when(c[0])}`)[0] || ''];
+  return [`${by}'s ${kind}`, done ? `Finished on ${when(done)}` : 'Still going up', help.length ? `${list(help.map(p => p.name))} ${help.length > 1 ? 'are' : 'is'} at it${help[0].task[1] ? `, ${help[0].task[1]}` : ''}` : '', heir?.length ? 'Now belongs to ' + list(heir) : '', who ? l.length ? `${list(l)} ${l.length > 1 ? 'live' : 'lives'} here` : 'Nobody lives here any more' : '', l.length ? OPEN[who.open] || '' : '', who?.rooms > 1 ? `${who.rooms} rooms` : '', nice ? `${cap(nice)} inside` : '', who?.fire ? who.fire === 'lit' ? 'A fire burns in the fireplace' : 'Has a fireplace, and it is cold' : '', inside.length ? `Inside now: ${list(inside.map(p => p.name + (p.asleep ? ' (asleep)' : '')))}` : done ? 'Nobody is in' : '', (w.crimes || []).filter(c => /broke into|took things/.test(c[1]) && c[3].includes(by)).slice(-1).map(c => `${c[1]}, ${when(c[0])}`)[0] || ''];
 };
 const aboutStore = at => { const l = (S.w.stocks || []).filter(s => s[0] + ',' + s[1] === at), bag = S.w.notes?.[at]?.bag; return ['Store', ...l.map(s => `${cap(s[2])}: ${s[3]} of ${s[4]}`), bag ? 'Holds ' + bag.map(([a, c]) => (c > 1 ? c + ' ' : '') + a).join(', ') : '', l[0] ? 'Started by ' + l[0][5] : '']; };
 // What the mouse is on, in a few lines. A click says more
