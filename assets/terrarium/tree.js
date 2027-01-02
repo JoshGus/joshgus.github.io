@@ -1,7 +1,7 @@
 // The tech tree, on a screen of its own. The server works out what can be made from what (tree.mjs), and this lays it
 // out the way D2 does: a box for every thing, grouped by kind, going from left to right, with arrows from what it's made of.
-import * as A from './art.js?v=6e88a577';
-import { S, $, el, press, swap, svg, on, tell, askTree, go, follow, many, cap, list, when, dayOf, color } from './state.js?v=6e88a577';
+import * as A from './art.js?v=4a5e3c89';
+import { S, $, el, press, swap, svg, on, tell, askTree, go, follow, many, cap, list, when, dayOf, color } from './state.js?v=4a5e3c89';
 
 const BW = 160, BH = 46, GAP = 10, COL = BW + 40, ROWS = 7, PAD = 26, HEAD = 44, SKILL = { craft: 'crafting', build: 'building', forage: 'foraging', farm: 'growing food' };
 let box = null, view, sky, card, sel = null, lane = '', man = '', reveal = false, open = new Set(), spread = new Set(), cam = { x: 0, y: 0, k: 0 }, now = null, drawnFor = '', pressed;

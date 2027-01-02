@@ -1,5 +1,5 @@
 // Where the public page gets the world from: a Worker that the computer with the world sends every tick to. It only ever reads
-import { watch } from './client.js?v=6e88a577';
+import { watch } from './client.js?v=4a5e3c89';
 const host = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('feed') || 'https://terrarium.joshg.us'; let world = null;
 // The page looks at these two to see whether the days or the tech tree have changed
 const ready = f => ({ ...f, days: f.docs?.days, objects: f.docs?.tree });
