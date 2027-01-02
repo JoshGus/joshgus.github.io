@@ -1,8 +1,8 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=9ad35166';
-import * as L from './land.js?v=9ad35166';
-import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=9ad35166';
-import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=9ad35166';
+import * as A from './art.js?v=078f07fa';
+import * as L from './land.js?v=078f07fa';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=078f07fa';
+import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=078f07fa';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -293,9 +293,11 @@ function loop(now) {
   raf = 0; if (!ready() || !W || S.covered) return; if (!hurry && now - at < 31) { poke(false); return; } hurry = false; at = now; clearTimeout(slow); const next = draw(performance.now());
   if (next === 'fast') poke(!!flight || held.size > 0); else if (next === 'slow') slow = setTimeout(() => poke(), calm.matches ? 1000 : 165);
 }
-const ready = () => S.w && S.ground && N; let first = true;
+const ready = () => S.w && S.ground && N; let first = true, landed = '[]';
+// What people changed about the land comes with every moment. The land as it was in the beginning is only sent once
+function reland() { const l = S.w.land || [], t = JSON.stringify(l); if (t === landed) return; landed = t; S.base ||= S.ground; S.ground = S.base.slice(); for (const [x, y, k] of l) S.ground[y * S.w.size + x] = k; L.setGround(); }
 function fresh(moved) {
-  if (!S.w || !S.ground) return; if (N !== S.w.size) { N = S.w.size; across = Math.ceil(N / L.C); L.setGround(); all = Math.min(W, H) / N || 5; } refresh(S.w.season || 'spring'); still(); walk(performance.now()); words.at = null; if (first) { first = false; cam.x = cam.y = N / 2; cam.k = all; } poke();
+  if (!S.w || !S.ground) return; if (N !== S.w.size) { N = S.w.size; across = Math.ceil(N / L.C); L.setGround(); all = Math.min(W, H) / N || 5; } reland(); refresh(S.w.season || 'spring'); still(); walk(performance.now()); words.at = null; if (first) { first = false; cam.x = cam.y = N / 2; cam.k = all; } poke();
 }
 
 // ------------------------------------------------------------- hands: drag, pinch, wheel, and a tap on whoever is closest
@@ -313,7 +315,7 @@ function under(px, py) {
   for (const p of w.people) if (p.alive) { const t = tracks.get(p.name), c = t ? where(t, now) : p, e = Math.hypot(c.x + .5 - x, c.y + (near() ? .2 : .5) - y); if (e < d) { d = e; best = ['person', p.name]; } } if (best) return best;
   if (near()) for (const q of w.beasts) { const t = tracks.get('#' + q[3]), c = t ? where(t, now) : { x: q[1], y: q[2] }, e = Math.hypot(c.x + .5 - x, c.y + .5 - y); if (e < d) { d = e; best = ['beast', q[3]]; } } return best || thingAt(a, b);
 }
-function thingAt(a, b) { const w = S.w, h = (w.homes || []).find(h => a >= h[0] && b >= h[1] && a < h[0] + h[2] && b < h[1] + h[3]); if ((w.stocks || []).some(s => s[0] === a && s[1] === b)) return ['store', a + ',' + b]; if (h) return ['home', h[0] + ',' + h[1]]; const n = near() && w.notes?.[a + ',' + b]; return n && (n.says || n.of || n.by || n.bag || n.crop || n.lock || n.out) ? ['thing', a + ',' + b] : null; }
+function thingAt(a, b) { const w = S.w, h = (w.homes || []).find(h => a >= h[0] && b >= h[1] && a < h[0] + h[2] && b < h[1] + h[3]); if ((w.stocks || []).some(s => s[0] === a && s[1] === b)) return ['store', a + ',' + b]; if (h) return ['home', h[0] + ',' + h[1]]; const n = near() && w.notes?.[a + ',' + b]; return n && (n.says || n.of || n.by || n.bag || n.crop || n.lock || n.out || n.deep != null) ? ['thing', a + ',' + b] : null; }
 function hover(to, px, py) { if (!same(to, S.over)) { const was = over; S.over = to; over = to; cv.style.cursor = to ? 'pointer' : ''; tell('over'); if (was || to) poke(); } const h = $('hover'); if (!h || h.hidden || !to) return; const a = h.offsetWidth, b = h.offsetHeight; h.style.transform = `translate(${Math.round(Math.max(6, px + 16 + a > W - 6 ? px - 12 - a : px + 16))}px,${Math.round(Math.max(6, py + 18 + b > H - 6 ? py - 10 - b : py + 18))}px)`; }
 export function start() {
   cv = $('map'); g = cv.getContext('2d', { alpha: false }); box = $('bubbles'); new ResizeObserver(size).observe(cv); size(); document.addEventListener('visibilitychange', () => { if (!document.hidden) poke(); }); document.fonts?.ready.then(() => { words.at = null; poke(); });

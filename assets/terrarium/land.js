@@ -1,7 +1,7 @@
 // The ground, painted 16 by 16 tiles at a time. Where two kinds of ground meet, the edge wanders a little, so that
 // nothing looks like squares. What grows and stands there is painted on top and only redone where it changed.
-import { T, mix, hash, thing } from './art.js?v=9ad35166';
-import { S } from './state.js?v=9ad35166';
+import { T, mix, hash, thing } from './art.js?v=078f07fa';
+import { S } from './state.js?v=078f07fa';
 export const C = 16, PX = C * T, SMALL = 128;                                                // tiles and pixels to a piece, and its size on the far view
 const KINDS = ['sea', 'deep', 'water', 'ford', 'sand', 'grass', 'forest', 'rock', 'snow', 'swamp', 'dry', 'cave', 'wall'], WET = 4;
 // The usual color, a darker patch, a lighter patch, and the color of its little marks
@@ -12,7 +12,9 @@ const int = h => (255 << 24 | parseInt(h.slice(5, 7), 16) << 16 | parseInt(h.sli
 const field = (cell, seed) => { const n = PX / cell, out = new Float32Array(PX * PX), at = (x, y) => hash(x % n, y % n, seed), s = t => t * t * (3 - 2 * t); for (let y = 0; y < PX; y++) for (let x = 0; x < PX; x++) { const i = Math.floor(x / cell), j = Math.floor(y / cell), u = s(x / cell - i), v = s(y / cell - j); out[y * PX + x] = (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; } return out; };
 let wob = null, N = 0, kinds = null, year = null, shade = null;
 export const sea = SOIL.sea[0];
-export function setGround() { N = S.w.size; kinds = Uint8Array.from(S.ground, k => Math.max(0, KINDS.indexOf(k))); wob ||= [field(8, 1), field(8, 2), field(32, 3)]; }
+// Under a bridge the water goes on, and a channel looks like shallow water
+const LOOKS = { bridge: 'deep', ditch: 'ford' };
+export function setGround() { N = S.w.size; kinds = Uint8Array.from(S.ground, k => Math.max(0, KINDS.indexOf(LOOKS[k] || k))); wob ||= [field(8, 1), field(8, 2), field(32, 3)]; }
 export function setYear(season) { if (season === year) return false; year = season; const [tone, much] = YEAR[season] || ['', {}]; shade = KINDS.map(k => SOIL[k].map(c => int(much[k] ? mix(c, tone, much[k]) : c))); shade.foam = int('#a9d3e2'); shade.bank = int('#3a6d86'); return true; }
 // A rough picture of the whole island, one pixel to a tile, to show while the rest is being painted
 export function rough() { const c = new OffscreenCanvas(N, N), g = c.getContext('2d'), d = g.createImageData(N, N), p = new Uint32Array(d.data.buffer); for (let i = 0; i < p.length; i++) p[i] = shade[kinds[i]][0]; g.putImageData(d, 0, 0); return c; }
@@ -45,20 +47,23 @@ function soil(g, cx, cy) {
 export function pieces(w) {
   const n = Math.ceil(w.size / C), out = Array.from({ length: n * n }, () => []), put = (x, y, wide, text) => { for (let j = Math.max(0, y - 1 >> 4); j <= Math.min(n - 1, y >> 4); j++) for (let i = Math.max(0, x - wide >> 4); i <= Math.min(n - 1, x + wide >> 4); i++) out[j * n + i].push(text); };
   const dug = new Set(); for (const [x, y, r] of w.soil || []) { dug.add(x + ',' + y); put(x, y, 0, `1 ${y} ${x} ${r > 60 ? 2 : r > 35 ? 1 : 0}`); }
+  for (const [x, y, k] of w.land || []) for (const j of [-1, 1]) put(x, y + j, 1, `-1 ${y} ${x} ${k}`);
   for (const [x, y] of w.trod || []) if (!dug.has(x + ',' + y)) put(x, y, 1, `0 ${y} ${x} `);
-  for (const [k, x, y, bare] of w.things) { if (k === 'fire') continue; const c = k === 'crop' && w.notes?.[x + ',' + y]; put(x, y, 1, `2 ${y} ${x} ${c ? c.grown >= 100 ? 'ripe' + c.kind : c.grown > 45 ? 'stalks' : 'sprout' : k}${bare ? ' bare' : ''}`); }
+  for (const [k, x, y, bare] of w.things) { if (k === 'fire') continue; const c = k === 'crop' && w.notes?.[x + ',' + y]; put(x, y, 1, `2 ${y} ${x} ${c ? c.grown >= 100 ? 'ripe' + c.kind : c.grown > 45 ? 'stalks' : 'sprout' : k}${bare === 2 ? ' old' : bare ? ' bare' : ''}`); }
   return out.map(l => l.sort((a, b) => { const p = a.split(' '), q = b.split(' '); return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; }).join('|'));
 }
 export const standing = (k, x, y) => thing(k, { season: year || 'spring', ground: KIND(x, y), h: hash(x, y, 5) });
 export const KIND = (x, y) => KINDS[kinds[y * N + x]];
 const DUG = ['#a5835a', '#8a6540', '#6b4a2e'];
 export function shadow(g, x, y, r) { g.fillStyle = 'rgba(24,18,10,.17)'; g.beginPath(); g.ellipse(x, y, r, r * .36, 0, 0, 7); g.fill(); }
-export function put(g, k, x, y, bare, again) { const s = standing(k, x, y); if (!again && s.height > 17 && s.width !== 16) shadow(g, x * T + 8, y * T + 14.5, s.width * .4); g.globalAlpha = (bare ? .42 : 1) * (again || 1); g.drawImage(s, Math.round(x * T + 8 - s.width / 2), y * T + 16 - s.height); g.globalAlpha = 1; }
+export function put(g, k, x, y, bare, again) { const s = standing(k, x, y); if (!again && s.height > 17 && s.width !== 16) shadow(g, x * T + 8, y * T + 14.5, s.width * .4); g.globalAlpha = (bare === 'bare' || bare === 1 ? .42 : 1) * (again || 1); g.drawImage(s, Math.round(x * T + 8 - s.width / 2), y * T + 16 - s.height); if (bare === 'old' || bare === 2) cracks(g, x, y); g.globalAlpha = 1; }
+// What is getting old has holes in it and moss on it
+function cracks(g, x, y) { const r = n => hash(x * 7 + n, y * 13 + n * 3); for (let i = 0; i < 5; i++) { const a = x * T + 1 + Math.floor(r(i) * 12), b = y * T + 2 + Math.floor(r(i + 9) * 11); g.fillStyle = 'rgba(24,17,12,.78)'; g.fillRect(a, b, 2, 1); g.fillRect(a + 1, b + 1, 1, 2); } for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#6f8f4a' : '#587a3a'; g.fillRect(x * T + Math.floor(r(i + 20) * 14), y * T + 12 + Math.floor(r(i + 30) * 3), 2, 1); } }
 export function paint(cx, cy, text) {
   const c = new OffscreenCanvas(PX, PX), g = c.getContext('2d'); soil(g, cx, cy); g.translate(-cx * PX, -cy * PX);
   for (const line of text ? text.split('|') : []) {
     const [sort, ys, xs, k, bare] = line.split(' '), x = +xs, y = +ys;
-    if (sort === '0') { g.fillStyle = 'rgba(122,92,58,.3)'; g.beginPath(); g.ellipse(x * T + 8, y * T + 8, 9.5, 8, 0, 0, 7); g.fill(); }
+    if (sort === '-1') continue; if (sort === '0') { g.fillStyle = 'rgba(122,92,58,.3)'; g.beginPath(); g.ellipse(x * T + 8, y * T + 8, 9.5, 8, 0, 0, 7); g.fill(); }
     else if (sort === '1') { g.fillStyle = DUG[k]; g.globalAlpha = .88; g.beginPath(); g.roundRect(x * T + .5, y * T + .5, T - 1, T - 1, 4); g.fill(); for (let j = 3; j < T - 1; j += 4) { g.fillStyle = 'rgba(40,24,12,.3)'; g.fillRect(x * T + 2, y * T + j, T - 4, 1); g.fillStyle = 'rgba(255,235,200,.14)'; g.fillRect(x * T + 2, y * T + j + 1, T - 4, 1); } g.globalAlpha = 1; }
     else put(g, k, x, y, bare);
   }
