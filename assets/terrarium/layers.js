@@ -1,6 +1,6 @@
 // What can be drawn over the map, and which of it is on. Everybody starts with the same map, and nothing of this is remembered
-import { S, el, press, tell, parties } from './state.js?v=7ba2ee56';
-import { url } from './art.js?v=7ba2ee56';
+import { S, el, press, tell, parties } from './state.js?v=1d899ef4';
+import { url } from './art.js?v=1d899ef4';
 
 // ------------------------------------------------------------- symbols, nine pixels wide, with a dark edge like everything else on the map
 const INK = { w: '#fdf5ea', y: '#f6c945', r: '#e0432f', o: '#f08a26', g: '#6fae2c', b: '#4a9bd0', n: '#9a6a40', s: '#c3bcb1', p: '#b49ae0', i: '#c9ebf7', k: '#1d1712' };
@@ -20,6 +20,7 @@ const SHAPES = {
   tired: '...ppp.../..ppp..../.ppp...../.ppp...../.ppp....p/.pppp..pp/..ppppppp/...ppppp./.........',
   danger: '....r..../....r..../...rrr.../...rwr.../..rrwrr../..rrwrr../.rrrrrrr./.rrrwrrr./rrrrrrrrr',
   hunt: 'ss.....ss/sss...sss/.snn.nns./...nnn.../...nnn.../..nn.nn../.nn...nn./nn.....nn/n.......n',
+  tame: '........./..gg.gg../..gg.gg../gg.....gg/gg.ggg.gg/..ggggg../.ggggggg./.ggggggg./..gg.gg..',
   grave: '....s..../....s..../..sssss../....s..../....s..../....s..../..ggsgg../.ggggggg./.........',
 };
 const made = new Map(); export function symbol(k) {
@@ -48,7 +49,7 @@ const pairs = new WeakMap(); export function trades(w) {
 const living = w => w.people.filter(p => p.alive), sum = (l, f) => l.reduce((n, x) => n + f(x), 0);
 const GROUPS = [
   ['Names', [['names', 'People', 1], ['towns', 'Settlements', 1], ['builds', 'Stores and building sites', 1], ['homes', 'Who lives where', 0], ['says', 'What people say', 1], ['jobs', 'What they are doing', 0]]],
-  ['Symbols', [['hunts', 'Hunting', 1, 'hunt', w => sum(parties(w), h => h.folk.length) + living(w).filter(alone).length], ['needs', 'Who needs help', 0, 'hurt', w => living(w).filter(p => needsOf(p).length).length], ['roles', 'Roles', 0, 'leader', w => living(w).filter(p => p.role).length], ['danger', 'Dangerous animals', 0, 'danger', w => sum(dangers(w), d => d.l.length)], ['graves', 'Where people died', 0, 'grave', w => w.people.filter(p => !p.alive && p.x != null).length]]],
+  ['Symbols', [['hunts', 'Hunting', 1, 'hunt', w => sum(parties(w), h => h.folk.length) + living(w).filter(alone).length], ['needs', 'Who needs help', 0, 'hurt', w => living(w).filter(p => needsOf(p).length).length], ['roles', 'Roles', 0, 'leader', w => living(w).filter(p => p.role).length], ['tame', 'Tame animals', 1, 'tame', w => w.beasts.filter(b => b[4]?.tame).length], ['danger', 'Dangerous animals', 0, 'danger', w => sum(dangers(w), d => d.l.length)], ['graves', 'Where people died', 0, 'grave', w => w.people.filter(p => !p.alive && p.x != null).length]]],
   ['Lines', [['rounds', 'Guard rounds', 1], ['borders', 'Edges of settlements', 0], ['trade', 'Trade', 0, null, w => trades(w).length]]]];
 const ALL = GROUPS.flatMap(g => g[1]); export const see = Object.fromEntries(ALL.map(([k, , on]) => [k, !!on]));
 const set = f => { for (const [k, , on] of ALL) see[k] = f(k, !!on); show(); tell('layers'); };

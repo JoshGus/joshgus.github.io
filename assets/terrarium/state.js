@@ -1,5 +1,5 @@
 // What every part of the page shares: the tick on screen, who is being followed, and a few words for showing people.
-import * as source from './source.js?v=7ba2ee56';
+import * as source from './source.js?v=1d899ef4';
 export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, town: null, hunt: null, over: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
 export const $ = id => document.getElementById(id);
 export const el = (t, cls, ...kids) => { const e = document.createElement(t); if (cls) e.className = cls; e.append(...kids.flat(9).filter(k => k || k === 0)); return e; };

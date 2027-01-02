@@ -1,12 +1,12 @@
 // Everything around the map: the line at the top, scrolling back in time, the tabs, a page for every person and the
 // dungeon master's box. map.js draws the world and tree.js the tech tree.
-import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=7ba2ee56';
-import * as M from './map.js?v=7ba2ee56';
-import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=7ba2ee56';
-import * as A from './art.js?v=7ba2ee56';
-import { atlas } from './atlas.js?v=7ba2ee56';
-import { trust } from './trust.js?v=7ba2ee56';
-import { openTree, shownItem } from './tree.js?v=7ba2ee56';
+import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=1d899ef4';
+import * as M from './map.js?v=1d899ef4';
+import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=1d899ef4';
+import * as A from './art.js?v=1d899ef4';
+import { atlas } from './atlas.js?v=1d899ef4';
+import { trust } from './trust.js?v=1d899ef4';
+import { openTree, shownItem } from './tree.js?v=1d899ef4';
 
 const face = (p, dir = 'south') => { const i = el('img', 'face'); i.alt = ''; i.src = A.url(A.person({ shirt: color(p.name), name: p.name, dir, f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost: p.injuries?.filter(i => i.what === 'lost').map(i => i.part) || [], hat: p.wearing?.some(h => /hat|cap/.test(h)) })); return i; };
 const pic = c => { const i = el('img'); i.alt = ''; i.src = A.url(c); return i; }, pc = c => Math.round(c * 100) + '%';

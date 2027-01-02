@@ -1,8 +1,8 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=7ba2ee56';
-import * as L from './land.js?v=7ba2ee56';
-import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, VERB, DAY } from './state.js?v=7ba2ee56';
-import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=7ba2ee56';
+import * as A from './art.js?v=1d899ef4';
+import * as L from './land.js?v=1d899ef4';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=1d899ef4';
+import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=1d899ef4';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -183,6 +183,7 @@ function marks(w, now) {
     if (see.jobs) for (const p of folk) { const [x, y] = spot(p, now), t = p.asleep ? 'asleep' : p.task?.[0]; if (t && (close || cam.k > 4)) put(t.length > 38 ? t.slice(0, 36) + '\u2026' : t, x, close ? low(y) + (see.names || p.name === S.follow ? 13 * d : 0) : y + 16 * d, '#e9dccb', ['person', p.name]); }
   }
   if (see.homes && (close || cam.k > 4)) for (const h of w.homes || []) if (h[6] && h[11]) { const l = h[11].live; put(l.length ? l.length > 3 ? `${l.slice(0, 2).join(', ')} and ${l.length - 2} more` : list(l) : 'Empty', (h[0] + h[2] / 2) * z - left, (h[1] + h[3] / 2) * z - top + 4 * d, l.length ? '#ffe9b8' : '#d8ccbd', ['tile', [h[0] + (h[2] >> 1), h[1] + (h[3] >> 1)]]); }
+  if (see.tame) for (const b of w.beasts) if (b[4]?.tame) { const t = tracks.get('#' + b[3]), a = t ? where(t, now) : { x: b[1], y: b[2] }; put(`${b[4].tame}'s ${(NAMES[b[0]] || b[0]).replace(/^wild /, '')}`, (a.x + .5) * z - left, (a.y + .5) * z - top + (close ? z * .5 + 12 * d : -9 * d), '#c8e89a', ['tile', [b[1], b[2]]], 'tame'); }
   if (see.danger) for (const k of dangers(w)) put(cap(counted(k.kind, k.l.length)), (k.x + .5) * z - left, (k.y - .2) * z - top - 9 * d, '#ff9c86', ['tile', [k.l[0][1], k.l[0][2]]], 'danger');
   if (see.graves) for (const p of w.people) if (!p.alive && p.x != null) put(p.name, (p.x + .5) * z - left, (p.y + .5) * z - top + 4 * d, '#d9d2c6', ['person', p.name], 'grave');
   if (see.trade) for (const t of trades(w)) { const at = i => (t.a[i] + t.b[i]) / 2; put(`Traded ${t.n > 1 ? t.n + ' times' : 'once'}`, (at(2) + .5) * z - left, (at(3) + .5) * z - top, '#bfe0f5', null); }
