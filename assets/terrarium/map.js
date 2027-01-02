@@ -1,8 +1,8 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=f520b901';
-import * as L from './land.js?v=f520b901';
-import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=f520b901';
-import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=f520b901';
+import * as A from './art.js?v=139c7003';
+import * as L from './land.js?v=139c7003';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=139c7003';
+import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=139c7003';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };

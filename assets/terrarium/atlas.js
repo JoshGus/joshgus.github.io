@@ -1,7 +1,7 @@
 // The map in somebody's head, for their page: the land they have seen, what they remember on it, and what they were told. What was a lie is
 // marked, because whoever watches knows better than they do.
-import { S, el } from './state.js?v=f520b901';
-import { rough } from './land.js?v=f520b901';
+import { S, el } from './state.js?v=139c7003';
+import { rough } from './land.js?v=139c7003';
 export function atlas(data) {
   const N = S.w.size, k = Math.max(1, Math.round(640 / N)), c = el('canvas'); c.width = c.height = N * k; c.className = 'atlas'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'The part of the world they know'); const g = c.getContext('2d'), known = Uint8Array.from(atob(data.bits || ''), x => x.charCodeAt(0)), has = i => known[i >> 3] & 1 << (i & 7);
   let a = N, b = N, d = 0, e = 0; const land = rough().getContext('2d').getImageData(0, 0, N, N), px = land.data; for (let i = 0; i < N * N; i++) { if (has(i)) { const x = i % N, y = (i - x) / N; a = Math.min(a, x); d = Math.max(d, x); b = Math.min(b, y); e = Math.max(e, y); } else px[i * 4 + 3] = 0; }
