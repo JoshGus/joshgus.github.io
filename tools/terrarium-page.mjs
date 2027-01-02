@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const root = new URL('..', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8'), out = 'assets/terrarium/';
 const files = Object.fromEntries(['app.js', 'art.js', 'atlas.js', 'land.js', 'layers.js', 'map.js', 'state.js', 'tree.js', 'trust.js', 'style.css'].map(f => [f, read('terrarium/page/' + f)]));
-files['source.js'] = read('terrarium/page/source-public.js'); files['client.js'] = read('workers/terrarium/client.js');
+files['tick.html'] = read('terrarium/page/tick.html'); files['source.js'] = read('terrarium/page/source-public.js'); files['client.js'] = read('workers/terrarium/client.js');
 // Cloudflare keeps files in assets/ for 4 hours, so every version gets its own address
 const v = createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 8);
 rmSync(new URL(out, root), { recursive: true, force: true }); mkdirSync(new URL(out, root), { recursive: true });

@@ -1,12 +1,12 @@
 // Everything around the map: the line at the top, scrolling back in time, the tabs, a page for every person and the
 // dungeon master's box. map.js draws the world and tree.js the tech tree.
-import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=1d899ef4';
-import * as M from './map.js?v=1d899ef4';
-import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=1d899ef4';
-import * as A from './art.js?v=1d899ef4';
-import { atlas } from './atlas.js?v=1d899ef4';
-import { trust } from './trust.js?v=1d899ef4';
-import { openTree, shownItem } from './tree.js?v=1d899ef4';
+import { S, $, get, TICK, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, pickTown, pickHunt, parties, party, goal, middle, counted, PHASES, town, homeTown, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=6b877d91';
+import * as M from './map.js?v=6b877d91';
+import { sign, startLayers, closeLayers, freshLayers } from './layers.js?v=6b877d91';
+import * as A from './art.js?v=6b877d91';
+import { atlas } from './atlas.js?v=6b877d91';
+import { trust } from './trust.js?v=6b877d91';
+import { openTree, shownItem } from './tree.js?v=6b877d91';
 
 const face = (p, dir = 'south') => { const i = el('img', 'face'); i.alt = ''; i.src = A.url(A.person({ shirt: color(p.name), name: p.name, dir, f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost: p.injuries?.filter(i => i.what === 'lost').map(i => i.part) || [], hat: p.wearing?.some(h => /hat|cap/.test(h)) })); return i; };
 const pic = c => { const i = el('img'); i.alt = ''; i.src = A.url(c); return i; }, pc = c => Math.round(c * 100) + '%';
@@ -180,14 +180,15 @@ let unfolded = false; const folded = (rows, n) => { if (unfolded || rows.length 
 // ------------------------------------------------------------- animals
 let tally = null, asked4 = -1; async function counts() { const k = Math.floor(S.live.tick / 5); if (asked4 === k) return; asked4 = k; const r = await get('/tally'); if (!r) return; tally = r; if (tab === 'animals') fill(); }
 // What was hunted, with what, and how often each thing came out of it next to how often it should have
+const beastName = k => NAMES[k] || k;
 function hunted() {
   counts(); if (!tally || S.past !== null) return null; const pct = (a, b) => b ? `${Math.round(a / b * 100)}%` : '', top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k} ${n}`).join(', ');
-  const kills = tally.kills.map(k => el('div', 'hunt', pic(A.beast(k.kind, 0)), el('div', '', el('b', '', `${cap(name(k.kind))}, ${k.n} killed`), el('p', '', `${top(k.by)}${Object.keys(k.with).length ? `. With: ${top(k.with)}` : ''}`), !!k.drops.length && el('table', '', el('tr', '', el('th', '', 'Left behind'), el('th', '', 'Came'), el('th', '', 'Expected')), k.drops.map(([n, came, could, exp]) => el('tr', '', el('td', '', cap(n)), el('td', '', `${came} of ${could}, ${pct(came, could)}`), el('td', '', pct(exp, could))))))));
+  const kills = tally.kills.map(k => el('div', 'hunt', pic(A.beast(k.kind, 0)), el('div', '', el('b', '', `${cap(beastName(k.kind))}, ${k.n} killed`), el('p', '', `${top(k.by)}${Object.keys(k.with).length ? `. With: ${top(k.with)}` : ''}`), !!k.drops.length && el('table', '', el('tr', '', el('th', '', 'Left behind'), el('th', '', 'Came'), el('th', '', 'Expected')), k.drops.map(([n, came, could, exp]) => el('tr', '', el('td', '', cap(n)), el('td', '', `${came} of ${could}, ${pct(came, could)}`), el('td', '', pct(exp, could))))))));
   const finds = tally.finds.map(([n, found, tried, got]) => el('p', '', `${cap(n)}: found ${found}, studied ${tried} ${tried === 1 ? 'time' : 'times'}, worked out ${got}`)); return [el('h3', '', `Hunted since day ${dayOf(tally.since)}`), ...(kills.length ? kills : [el('p', 'think', 'Nothing yet.')]), el('h3', '', 'Old things that turned up'), ...(finds.length ? finds : [el('p', 'think', 'Nothing yet.')])];
 }
 function animals() {
   const w = S.w, n = {}, odd = [], tame = []; for (const b of w.beasts) { n[b[0]] = (n[b[0]] || 0) + 1; if (b[4]?.title) odd.push(b); if (b[4]?.tame) tame.push(b); }
-  const name = k => NAMES[k] || k, row = b => press('link', 'Show on the map', () => { const a = S.w.beasts.find(a => a[3] === b[3]) || b; M.look(a[1], a[2]); });
+  const name = beastName, row = b => press('link', 'Show on the map', () => { const a = S.w.beasts.find(a => a[3] === b[3]) || b; M.look(a[1], a[2]); });
   put('animals', '', odd.length && [el('h3', '', 'Legends'), ...odd.map(b => el('div', 'day', el('h3', '', `${b[4].title}, a huge ${name(b[0])}`), el('p', '', b[4].story), row(b)))], tame.length && [el('h3', '', 'Tame'), el('div', 'plain', tame.map(b => el('p', '', `${b[4].tame}'s ${name(b[0])}. `, row(b))))], el('h3', '', many(w.beasts.length, 'animal')), el('div', 'beasts', Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => el('div', '', pic(A.beast(k, 0)), cap(name(k)), el('b', '', String(v))))), w.gone?.length && el('p', 'none', 'Dying out or gone: ' + list(w.gone)), hunted());
 }
 
@@ -271,4 +272,4 @@ $('marks').onclick = e => { if (!spots.length) return; const r = $('marks').getB
 $('in').onclick = () => M.step(1); $('out').onclick = () => M.step(-1); $('all').onclick = M.whole; $('taller').onclick = () => { const on = document.body.classList.toggle('tall'); $('taller').setAttribute('aria-pressed', on); };
 $('open-tree').onclick = $('tree-tab').onclick = () => openTree();
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('tree').hidden) { if (closeLayers()) return; if (S.tile) pickTile(null); else if (S.follow) follow(null); else if (S.hunt) pickHunt(null); else if (S.town) pickTown(null); } });
-{ const h = el('div', ''); h.id = 'hover'; h.hidden = true; $('frame').append(h); startLayers($('frame'), $('zoom')); } M.start(); show(tab); start(); if (location.hash === '#tree') openTree();
+{ const h = el('div', ''); h.id = 'hover'; h.hidden = true; $('frame').append(h); startLayers($('frame'), $('zoom')); } { const a = el('a', '', 'How a tick works'); a.href = TICK; P.append(el('footer', '', a)); } M.start(); show(tab); start(); if (location.hash === '#tree') openTree();

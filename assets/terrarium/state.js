@@ -1,5 +1,5 @@
 // What every part of the page shares: the tick on screen, who is being followed, and a few words for showing people.
-import * as source from './source.js?v=1d899ef4';
+import * as source from './source.js?v=6b877d91';
 export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, town: null, hunt: null, over: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
 export const $ = id => document.getElementById(id);
 export const el = (t, cls, ...kids) => { const e = document.createElement(t); if (cls) e.className = cls; e.append(...kids.flat(9).filter(k => k || k === 0)); return e; };
@@ -79,7 +79,7 @@ let film = 0; export async function play(on = !S.playing) {
     for (let i = 1; i < 4; i++) if (next + i * all < S.live.tick) load(next + i * all, by); await go(next); await new Promise(r => { wake = r; setTimeout(r, Math.max(30, ms - (performance.now() - from))); }); if (document.hidden) play(false);
   }
 }
-export const get = source.get;
+export const get = source.get, TICK = source.tick;
 // Parts that are only asked for when the world says there's more of them (n). What didn't arrive doesn't count, so the next tick asks again
 const had = {}, asking = new Set(), part = async (what, n, url, take) => { if (had[what] === n || asking.has(what)) return; asking.add(what); const x = await get(url); asking.delete(what); if (x) { had[what] = n; take(x); tell(what); } };
 const refresh = () => { part('days', S.live.days, '/days', x => S.days = x); if (S.wantTree) part('tree', S.live.objects, '/tree', x => S.tree = x); if (S.wantLog) askLog(); };
