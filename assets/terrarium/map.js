@@ -1,8 +1,8 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=f2f469ab';
-import * as L from './land.js?v=f2f469ab';
-import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=f2f469ab';
-import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=f2f469ab';
+import * as A from './art.js?v=9ad35166';
+import * as L from './land.js?v=9ad35166';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, pickHunt, town, parties, party, goal, middle, counted, cap, list, NAMES, VERB, DAY } from './state.js?v=9ad35166';
+import { see, symbol, needsOf, alone, dangers, trades } from './layers.js?v=9ad35166';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -87,7 +87,7 @@ function camera(now) {
 let z = 1, left = 0, top = 0;                                                                // real pixels per tile, and where the view starts
 const roofsOf = () => { const w = S.w, tops = [...(w.homes || []).filter(h => !/pen|field/.test(h[4])).map(([x, y, a, b]) => [x, y, a, b]), ...(w.houses || []).filter(h => h[2] >= 4).map(([x, y]) => [x - 3, y - 3, 7, 7])], tiles = [...(w.roofs || []), ...(w.houses || []).filter(h => h[2] >= 4).flatMap(([x, y]) => Array.from({ length: 25 }, (_, i) => [x - 2 + i % 5, y - 2 + Math.floor(i / 5)]))]; return tiles.map(([x, y]) => { const h = tops.find(h => x >= h[0] && y >= h[1] && x < h[0] + h[2] && y < h[1] + h[3]); return [x, y, h && w.people.some(p => p.alive && p.x >= h[0] && p.y >= h[1] && p.x < h[0] + h[2] && p.y < h[1] + h[3])]; }); };
 let roofs = [], fires = [], tall = new Map(), spots = new Map();
-function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps' || t[0] === 'elamp' || t[0] === 'beacon').concat((w.hung || []).filter(h => h[2] === 'fireplacelit').map(h => ['hearth', h[0], h[1] + .6])); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
+function still() { const w = S.w; roofs = roofsOf(); fires = w.things.filter(t => t[0] === 'fire' || t[0] === 'glowcaps' || t[0] === 'elamp' || t[0] === 'beacon').concat((w.falls || []).map(f => ['glow', f[0], f[1]]).slice(0, 6)).concat((w.hung || []).filter(h => h[2] === 'fireplacelit').map(h => ['hearth', h[0], h[1] + .6])); tall = new Map(); for (const t of w.things) if (A.TALL.has(t[0])) tall.set(t[2] * N + t[1], t); spots = new Map(); const n = {}; for (const p of w.people) if (p.alive) { const k = p.x + ',' + p.y; n[k] = (n[k] ?? -1) + 1; spots.set(p.name, [[0, 0], [5, 2], [-5, 2], [0, 4], [5, -3], [-5, -3]][n[k] % 6]); } }
 
 function draw(now) {
   const moving = camera(now), w = S.w, wide = cam.k <= all * 1.01 && !S.follow && !S.hunt; if ($('all').hidden !== wide) $('all').hidden = wide;  z = near() ? Math.max(8, Math.round(cam.k * dpr)) : cam.k * dpr; left = Math.round(cam.x * z - cv.width / 2); top = Math.round(cam.y * z - cv.height / 2);
@@ -105,7 +105,7 @@ function draw(now) {
     const old = []; for (let i = 0; i < want.length; i++) if (farText[i] !== want[i]) old.push(i); if (old.length) { const c = across / 2; if (farText.length < 20) old.sort((a, b) => Math.hypot(a % across - c, Math.floor(a / across) - c) - Math.hypot(b % across - c, Math.floor(b / across) - c)); more = work(old, flight || held.size ? 5 : 14); while (have.size > 40) have.delete(have.keys().next().value); }
     walks = distant(now, w);
   }
-  light(w, now); if (S.follow) sight(w); weather(w, now); place(w, now); over1(w, now); marks(w, now); g.setTransform(1, 0, 0, 1, 0, 0); words(now);
+  light(w, now); if (S.follow) sight(w); weather(w, now); walks = skies(w, now) || walks; place(w, now); over1(w, now); marks(w, now); g.setTransform(1, 0, 0, 1, 0, 0); words(now);
   return moving || more || walks || held.size ? 'fast' : near() ? 'slow' : '';
 }
 // Close by: every animal and person as they are
@@ -120,7 +120,9 @@ function close(now, w) {
   for (const [x, y] of w.loose || []) if (inside(x, y)) { g.fillStyle = '#8b847b'; for (const [a, b] of [[3, 5], [9, 3], [11, 10], [5, 11]]) g.fillRect(x * T + a, y * T + b, 2, 2); }
   // A tree in front of somebody is drawn again over them, but only where they stand. People stay visible through it
   const behind = (ax, ay, x, y, wide, high, thin = 1) => { const a = Math.floor(ax), b = Math.ceil(ay + .3), l = []; for (let j = b; j <= b + 2; j++) for (let i = a - 1; i <= a + 2; i++) { const t = tall.get(j * N + i); if (t) l.push(t); } if (!l.length) return; g.save(); g.beginPath(); g.rect(x - wide / 2 - 1, y - high - 1, wide + 2, high + 3); g.clip(); for (const t of l) L.put(g, t[0], t[1], t[2], t[3], thin); g.restore(); };
-  for (const [x, y] of w.piles || []) if (inside(x, y)) list.push([y * T + 9, () => { const s = A.thing('pile'); g.drawImage(s, x * T + 1, y * T + 5); behind(x, y, x * T + 8, y * T + 16, 14, 11); }]);
+  // What lies on a chest or a cellar is inside it
+  const packed = new Set((w.boxes || []).filter(b => b[2] !== 'pit').map(b => b[0] + ',' + b[1]));
+  for (const [x, y] of w.piles || []) if (inside(x, y) && !packed.has(x + ',' + y)) list.push([y * T + 9, () => { const s = A.thing('pile'); g.drawImage(s, x * T + 1, y * T + 5); behind(x, y, x * T + 8, y * T + 16, 14, 11); }]);
   for (const t of fires) if (t[0] === 'fire' && inside(t[1], t[2])) list.push([t[2] * T + 14, () => { const s = A.fire(step + t[1]); g.drawImage(s, t[1] * T + 8 - s.width / 2, t[2] * T + 15 - s.height); }]);
   for (const b of w.beasts) {
     const t = tracks.get('#' + b[3]); if (!t) continue; const at = where(t, now); if (t.path) walks ||= inside(at.x, at.y); if (!inside(at.x, at.y)) continue; const [k, , , , m = {}] = b;
@@ -219,6 +221,28 @@ function light(w, now) {
   for (const [kind, tx, ty] of fires) { const u = (tx + .5) * k - left / dpr / s, v = (ty + .4) * k - top / dpr / s, hot = kind !== 'glowcaps', r = Math.max(hot ? 2.5 : 0, k * (kind === 'hearth' ? 3.2 : hot ? 6 + Math.sin(now / 130 + tx) * .18 : 1.8)); if (r < 1 || u < -r || v < -r || u > a + r || v > b + r) continue; x.globalCompositeOperation = 'destination-out'; const o = x.createRadialGradient(u, v, 0, u, v, r); o.addColorStop(0, hot ? 'rgba(0,0,0,.95)' : 'rgba(0,0,0,.5)'); o.addColorStop(.45, hot ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)'); o.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = o; x.fillRect(u - r, v - r, 2 * r, 2 * r); glow.push([u * s * dpr, v * s * dpr, r * s * dpr, hot]); }
   g.imageSmoothingEnabled = true; g.drawImage(dim, 0, 0, a * s * dpr, b * s * dpr); if (dusk > .05) { g.fillStyle = `rgba(226,120,50,${.13 * dusk})`; g.fillRect(0, 0, cv.width, cv.height); }
   g.globalCompositeOperation = 'lighter'; for (const [u, v, r, hot] of glow) { const o = g.createRadialGradient(u, v, 0, u, v, r * .8); o.addColorStop(0, hot ? `rgba(255,150,60,${.3 * d})` : `rgba(90,220,200,${.22 * d})`); o.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = o; g.fillRect(u - r, v - r, 2 * r, 2 * r); } g.globalCompositeOperation = 'source-over';
+}
+// A blessing (skyfall.mjs): a shaft of light stands on the ground, then something comes down in it in fire, and the hole smokes for a while
+const fell = new Map();
+function skies(w, now) {
+  if (!w.falls?.length) { fell.clear(); return false; } let busy = false; const d = dpr; g.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [x, y, from, at] of w.falls) {
+    const u = (x + .5) * z - left, v = (y + .72) * z - top, r = Math.max(z * .95, 5 * d), k = x + ',' + y + ',' + at; if (u < -8 * r || u > cv.width + 8 * r || v < -r) continue;
+    const beam = (a, wide) => { g.globalCompositeOperation = 'lighter'; for (const [s, o] of [[1.5, .2], [1, .3], [.45, .5]]) { const q = r * s * wide, l = g.createLinearGradient(u - q, 0, u + q, 0); l.addColorStop(0, 'rgba(255,238,170,0)'); l.addColorStop(.5, `rgba(255,238,170,${o * a})`); l.addColorStop(1, 'rgba(255,238,170,0)'); g.fillStyle = l; g.beginPath(); g.moveTo(u - q * .7, 0); g.lineTo(u + q * .7, 0); g.lineTo(u + q, v); g.ellipse(u, v, q, q * .42, 0, 0, Math.PI); g.lineTo(u - q * .7, 0); g.fill(); } const o = g.createRadialGradient(u, v, 0, u, v, r * 2.6); o.addColorStop(0, `rgba(255,244,200,${.55 * a})`); o.addColorStop(1, 'rgba(255,244,200,0)'); g.fillStyle = o; g.save(); g.translate(u, v); g.scale(1, .45); g.translate(-u, -v); g.fillRect(u - r * 2.6, v - r * 2.6, r * 5.2, r * 5.2); g.restore(); g.globalCompositeOperation = 'source-over'; };
+    if (from != null && w.tick < at) {
+      const t = calm.matches ? 0 : now; beam(.85 + Math.sin(t / 420) * .12, 1); if (!calm.matches) { busy = true; g.fillStyle = 'rgba(255,250,222,.9)'; for (let i = 0; i < 14; i++) { const h = (A.hash(i, x) + t * (.00006 + A.hash(i, 7) * .00006)) % 1, s = Math.max(1, Math.round(z / T)) * (1 + (i % 3 === 0)); g.globalAlpha = Math.sin(h * Math.PI) * .9; g.fillRect(Math.round(u + (A.hash(i, 3) - .5) * r * 1.3), Math.round(v - h * Math.min(v, r * 9)), s, s); } g.globalAlpha = 1; } continue;
+    }
+    // The crash plays once, when its moment is on the screen
+    if (w.tick === at && !fell.has(k)) fell.set(k, now); const since = w.tick === at && !calm.matches ? now - fell.get(k) : 1e9, s = Math.max(1, z / T);
+    if (since < 620) { busy = true; const p = (since / 620) ** 2, a = u + (1 - p) * r * 5, b = v - (1 - p) * Math.max(v, r * 8), ang = Math.atan2(Math.max(v, r * 8), -r * 5); beam(1, 1.15); g.save(); g.translate(a, b); g.rotate(ang); g.globalCompositeOperation = 'lighter'; const o = g.createLinearGradient(-r * 7, 0, 0, 0); o.addColorStop(0, 'rgba(255,120,40,0)'); o.addColorStop(1, 'rgba(255,190,90,.95)'); g.fillStyle = o; g.beginPath(); g.moveTo(-r * 7, 0); g.lineTo(0, -r * .5); g.lineTo(0, r * .5); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#f08a26'; g.beginPath(); g.arc(0, 0, r * .56, 0, 7); g.fill(); g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(r * .1, 0, r * .33, 0, 7); g.fill(); g.restore(); continue; }
+    const e = since - 620; if (e < 1500) {
+      busy = true; const p = e / 1500; if (p < .2) { g.fillStyle = `rgba(255,246,214,${.4 * (1 - p / .2)})`; g.fillRect(0, 0, cv.width, cv.height); } g.strokeStyle = `rgba(255,226,150,${1 - p})`; g.lineWidth = Math.max(1, r * .28 * (1 - p)); g.beginPath(); g.ellipse(u, v, r * (1 + p * 5), r * (1 + p * 5) * .45, 0, 0, 7); g.stroke();
+      for (let i = 0; i < 26; i++) { const c = A.hash(i, 11) * Math.PI * 2, far = r * (1.2 + A.hash(i, 12) * 3.6) * Math.min(1, p * 1.6), up = Math.sin(Math.min(1, p * 1.3) * Math.PI) * r * (1 + A.hash(i, 13) * 2.6), q = Math.round(s * (1 + i % 3)); g.globalAlpha = Math.max(0, 1 - p); g.fillStyle = ['#f6d245', '#f08a26', '#6b5a48', '#3a2f27'][i % 4]; g.fillRect(Math.round(u + Math.cos(c) * far), Math.round(v + Math.sin(c) * far * .45 - up), q, q); } g.globalAlpha = 1;
+    }
+    // Smoke, less and less of it
+    const left1 = 1 - Math.min(1, (w.tick - at) / 60), t = calm.matches ? 4000 : now; if (near()) for (let i = 0; i < 7 * left1; i++) { const h = (t / 3600 + i / 7) % 1, q = r * (.16 + h * .42); g.globalAlpha = Math.sin(h * Math.PI) * .42; g.fillStyle = '#5b534c'; g.beginPath(); g.arc(u + Math.sin(h * 5 + i * 2) * r * .3 + h * r * .7, v - h * r * 3.4, q, 0, 7); g.fill(); } g.globalAlpha = 1;
+  }
+  return busy;
 }
 // What the person you follow can't see is darker
 let veil = null, veilOf = '';
