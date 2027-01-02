@@ -1,7 +1,7 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=7e438b73';
-import * as L from './land.js?v=7e438b73';
-import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=7e438b73';
+import * as A from './art.js?v=58bf9024';
+import * as L from './land.js?v=58bf9024';
+import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=58bf9024';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -103,6 +103,8 @@ function draw(now) {
 function close(now, w) {
   const q = z / T, list = []; let walks = false; g.setTransform(q, 0, 0, q, -left, -top); g.imageSmoothingEnabled = z < T; const X0 = left / z - 2, Y0 = top / z - 2, X1 = (left + cv.width) / z + 2, Y1 = (top + cv.height) / z + 3, inside = (x, y) => x > X0 && y > Y0 && x < X1 && y < Y1, step = Math.floor(now / 190);
   for (const [x, y, k] of w.floors || []) if (inside(x, y)) g.drawImage(A.floor(k), x * T, y * T);
+  // The round the guards of a place walk, and where the last alarm was
+  for (const t of w.towns || []) { const r = t[7]; if (!r) continue; if (r.roles.guard?.length && r.round.length > 2) { g.setLineDash([2, 5]); g.lineWidth = 1; g.strokeStyle = 'rgba(248,208,90,.8)'; g.beginPath(); r.round.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * T + 8, y * T + 8)); g.closePath(); g.stroke(); g.setLineDash([]); } if (r.alert) { g.strokeStyle = '#b3261e'; g.lineWidth = 2; g.beginPath(); g.arc(r.alert[0] * T + 8, r.alert[1] * T + 8, 14 + Math.sin(now / 200) * 3, 0, 7); g.stroke(); } }
   for (const [x, y] of w.blood || []) if (inside(x, y)) { g.fillStyle = 'rgba(160,30,24,.8)'; g.fillRect(x * T + 4, y * T + 9, 4, 2); g.fillRect(x * T + 9, y * T + 12, 3, 2); g.fillRect(x * T + 7, y * T + 6, 2, 1); }
   for (const [x, y] of w.rafts || []) if (inside(x, y)) g.drawImage(A.thing('raft'), x * T - 2, y * T);
   for (const h of w.homes || []) if (!h[6] && inside(h[0] + 2, h[1] + 2)) { g.setLineDash([4, 3]); g.lineWidth = 1; g.strokeStyle = 'rgba(253,245,234,.85)'; g.strokeRect(h[0] * T + .5, h[1] * T + .5, h[2] * T - 1, h[3] * T - 1); g.setLineDash([]); }
@@ -119,7 +121,7 @@ function close(now, w) {
   for (const p of w.people) {
     if (!p.alive) continue; const t = tracks.get(p.name); if (!t) continue; const at = where(t, now), [ox, oy] = at.step ? [0, 0] : spots.get(p.name) || [0, 0]; if (t.path) walks ||= inside(at.x, at.y); if (!inside(at.x, at.y)) continue;
     list.push([at.y * T + 14 + oy, () => {
-      const held = w.people.some(o => o.alive && o.carries === p.name), x = at.x * T + 8 + (held ? 5 : ox), y = at.y * T + 15 + (held ? -7 : oy), lost = p.injuries.filter(i => i.what === 'lost').map(i => i.part), n = p.size ?? 1, k = n < 1 ? .42 + n * .5 : 1, s = A.person({ shirt: color(p.name), name: p.name, dir: at.dir, f: at.step ? Math.floor(at.step * 3.2) % 4 : 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost, hat: p.wearing?.some(h => /hat|cap/.test(h)) }), sw = s.width * k, sh = s.height * k;
+      const held = w.people.some(o => o.alive && o.carries === p.name), x = (p.up ? p.up[0] : at.x) * T + 8 + (held ? 5 : p.up ? 0 : ox), y = (p.up ? p.up[1] : at.y) * T + 15 + (held ? -7 : p.up ? -14 : oy), lost = p.injuries.filter(i => i.what === 'lost').map(i => i.part), n = p.size ?? 1, k = n < 1 ? .42 + n * .5 : 1, s = A.person({ shirt: color(p.name), name: p.name, dir: at.dir, f: at.step ? Math.floor(at.step * 3.2) % 4 : 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost, hat: p.wearing?.some(h => /hat|cap/.test(h)) }), sw = s.width * k, sh = s.height * k;
       if (p.name === S.follow) { g.strokeStyle = '#fdf5ea'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y - 1, 9, 4, 0, 0, 7); g.stroke(); } L.shadow(g, x, y - 1, 6 * k);
       if (p.asleep || p.down != null) { g.save(); g.translate(x, y - 6); g.rotate(-Math.PI / 2); g.drawImage(A.person({ shirt: color(p.name), name: p.name, dir: 'south', f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost }), -sw / 2, -sh / 2, sw, sh); g.restore(); if (p.down != null) bang(x, y - 20); else doze(x + 8, y - 13, now + p.x * 400); return; }
       if (p.rides) { const h = A.beast('horse', at.step ? Math.floor(at.step * 3) % 2 : 0); g.save(); g.translate(x, y); if (at.dir === 'west') g.scale(-1, 1); g.drawImage(h, -h.width / 2, -h.height); g.restore(); g.drawImage(s, 0, 0, s.width, s.height - 5, x - sw / 2, y - sh - 9, sw, sh - 5 * k); } else g.drawImage(s, x - sw / 2, y - sh, sw, sh);
@@ -150,6 +152,7 @@ function marks(w, now) {
   if (close && cam.k < 18) return; g.font = `600 ${(close ? 11.5 : 11) * d}px "Hanken Grotesk",sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; const put = (text, x, y, c) => { const r = [x - g.measureText(text).width / 2 - 2 * d, y - 11 * d, g.measureText(text).width + 4 * d, 14 * d]; if (names.some(n => r[0] < n[0] + n[2] && r[0] + r[2] > n[0] && r[1] < n[1] + n[3] && r[1] + r[3] > n[1])) return; names.push(r); g.lineWidth = 3.2 * d; g.strokeStyle = 'rgba(29,23,18,.72)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); };
   const folk = w.people.filter(p => p.alive).sort((a, b) => (b.name === S.follow) - (a.name === S.follow)); for (const p of folk) { const t = tracks.get(p.name), a = t ? where(t, now) : p, [ox, oy] = spots.get(p.name) || [0, 0], x = (a.x + .5) * z - left + (close ? ox * z / T : 0), y = (a.y + .5) * z - top + (close ? oy * z / T : 0); put(p.name, x, close ? y + z * .5 + 12 * d : y - 8 * d, '#fdf5ea'); }
   for (const b of w.beasts) if (b[4]?.title) { const t = tracks.get('#' + b[3]), a = t ? where(t, now) : { x: b[1], y: b[2] }; put(b[4].title, (a.x + .5) * z - left, (a.y + .5) * z - top + (close ? z * .5 + 12 * d : -9 * d), '#f6d777'); }
+  for (const [n, size, x, y, homes] of w.towns || []) put(`${n}, ${size}`, (x + .5) * z - left, (y - 1) * z - top - 16 * d, '#f8d05a');
   if (close) for (const s of w.stocks || []) put(`${s[2]} store, ${s[3]} of ${s[4]}`, (s[0] + .5) * z - left, s[1] * z - top - 2 * d, '#fdf5ea');
   if (close) for (const h of w.homes || []) if (!h[6]) put(`${h[5]}'s ${h[4]}, going up`, (h[0] + h[2] / 2) * z - left, h[1] * z - top - 4 * d, '#fdf5ea');
 }
