@@ -1,6 +1,6 @@
 // What every part of the page shares: the tick on screen, who is being followed, and a few words for showing people.
-import * as source from './source.js?v=4a5e3c89';
-export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
+import * as source from './source.js?v=f951bc39';
+export const S = { w: null, live: null, past: null, ground: null, facts: null, follow: null, town: null, tile: null, days: [], tree: null, log: null, playing: false, every: 0 };
 export const $ = id => document.getElementById(id);
 export const el = (t, cls, ...kids) => { const e = document.createElement(t); if (cls) e.className = cls; e.append(...kids.flat(9).filter(k => k || k === 0)); return e; };
 export const press = (cls, text, fn, label) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; if (label) b.setAttribute('aria-label', label); return b; };
@@ -41,6 +41,9 @@ export const feels = p => (p.bonds || []).map(([n, t, f]) => { const a = [t >= 6
 export const caught = l => { if (!S.follow || l.who === S.follow) return l.text; const h = l.heard.find(h => h[0] === S.follow); return h ? h[2] : null; };
 export const follow = n => { S.follow = n; tell('who'); };
 export const pickTile = t => { S.tile = t; tell('tile'); };
+// A settlement people made. Opening one shows who lives there, and marks them on the map
+export const pickTown = n => { S.town = n; if (n) S.follow = null; tell('town'); };
+export const town = n => (S.w?.towns || []).find(t => t[0] === n), homeTown = n => (S.w?.towns || []).find(t => t[5].includes(n));
 
 // ------------------------------------------------------------- the world as it runs, and looking back while it does
 const seen = new Map();

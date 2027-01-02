@@ -1,7 +1,7 @@
 // The map: where you are looking, everything that moves, light and weather, and what people say above their heads.
-import * as A from './art.js?v=4a5e3c89';
-import * as L from './land.js?v=4a5e3c89';
-import { S, $, el, svg, on, color, person, caught, follow, pickTile, VERB, DAY } from './state.js?v=4a5e3c89';
+import * as A from './art.js?v=f951bc39';
+import * as L from './land.js?v=f951bc39';
+import { S, $, el, svg, on, tell, color, person, caught, follow, pickTile, pickTown, town, VERB, DAY } from './state.js?v=f951bc39';
 const T = A.T, calm = matchMedia('(prefers-reduced-motion: reduce)');
 let cv, g, W = 0, H = 0, dpr = 1, all = 5, N = 0;                                            // size on screen, and how big a tile is with the whole island in view
 export const cam = { x: 0, y: 0, k: 0, loose: false, who: null };
@@ -64,6 +64,8 @@ export function fly(to, ms = 420) { const k = clamp(to.k ?? cam.k, all, MOST); i
 // The next step in or out, at a size where every pixel of the pictures is equally big
 export function step(way) { const now = flight?.to.k || cam.k, full = [.25, .375, .5, .75, 1, 1.5, 2, 3, 4, 6, 8].map(n => n * T / dpr).filter(k => k > all * 1.15 && k <= MOST), list = [all, ...full], k = way > 0 ? list.find(k => k > now * 1.05) : list.findLast(k => k < now * .95); if (k) fly({ k, hold: 1 }, 260); }
 export const whole = () => { cam.loose = false; cam.who = null; if (S.follow) follow(null); fly({ x: N / 2, y: N / 2, k: all }); };
+// So that a whole settlement fits on the screen
+export const fit = (x, y, r) => { cam.loose = true; cam.who = null; fly({ x: x + .5, y: y + .5, k: clamp(Math.min(W, H) / (2 * r + 7), all, 40) }); };
 export const look = (x, y, k = 32) => { cam.loose = true; fly({ x: x + .5, y: y + .5, k: Math.max(cam.k, k) }); };
 function zoom(f, px, py) { const was = cam.k, k = clamp(was * f, all, MOST); flight = null; cam.x += (px - W / 2) * (1 / was - 1 / k); cam.y += (py - H / 2) * (1 / was - 1 / k); cam.k = k; if (S.follow) cam.loose = true; poke(); }
 function camera(now) {
@@ -96,7 +98,7 @@ function draw(now) {
     const old = []; for (let i = 0; i < want.length; i++) if (farText[i] !== want[i]) old.push(i); if (old.length) { const c = across / 2; if (farText.length < 20) old.sort((a, b) => Math.hypot(a % across - c, Math.floor(a / across) - c) - Math.hypot(b % across - c, Math.floor(b / across) - c)); more = work(old, flight || held.size ? 5 : 14); while (have.size > 40) have.delete(have.keys().next().value); }
     walks = distant(now, w);
   }
-  light(w, now); if (S.follow) sight(w); weather(w, now); marks(w, now); g.setTransform(1, 0, 0, 1, 0, 0); words(now);
+  light(w, now); if (S.follow) sight(w); weather(w, now); place(w, now); marks(w, now); g.setTransform(1, 0, 0, 1, 0, 0); words(now);
   return moving || more || walks || held.size ? 'fast' : near() ? 'slow' : '';
 }
 // Close by: every animal and person as they are
@@ -145,16 +147,26 @@ function distant(now, w) {
   for (const p of w.people) if (p.alive) { const t = tracks.get(p.name), a = t ? where(t, now) : p, [x, y] = at(a.x + .5, a.y + .5), me = p.name === S.follow; walks ||= !!t?.path; g.beginPath(); g.arc(x, y, 5 * d, 0, 7); g.fillStyle = color(p.name); g.fill(); g.lineWidth = (me ? 2.5 : 1.3) * d; g.strokeStyle = me ? '#fdf5ea' : '#1d1712'; g.stroke(); }
   return walks;
 }
+function place(w, now) {
+  const t = S.town && town(S.town); if (!t) return; const [, , x, y, , folk, r] = t, d = dpr, close = near(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = 'rgba(248,208,90,.85)'; g.lineWidth = 1.6 * d; g.setLineDash([7 * d, 6 * d]); g.beginPath(); g.arc((x + .5) * z - left, (y + .5) * z - top, (r + 1.5) * z, 0, 7); g.stroke(); g.setLineDash([]);
+  for (const h of w.homes || []) if (h[6] && folk.some(n => h[5] === n || h[11]?.live.includes(n))) g.strokeRect(h[0] * z - left, h[1] * z - top, h[2] * z, h[3] * z);
+  g.lineWidth = 2 * d; for (const n of folk) { const p = person(n); if (!p?.alive) continue; const k = tracks.get(n), a = k ? where(k, now) : p, [ox, oy] = spots.get(n) || [0, 0], u = (a.x + .5) * z - left + (close ? ox * z / T : 0), v = (a.y + (close ? .92 : .5)) * z - top + (close ? oy * z / T : 0); g.beginPath(); if (close) g.ellipse(u, v, z * .42, z * .17, 0, 0, 7); else g.arc(u, v, 8 * d, 0, 7); g.stroke(); }
+}
 // Names, as long as they don't run into each other, and the tile that's picked
+let labels = [], over = null; const same = (a, b) => !!a && !!b && a[0] === b[0] && String(a[1]) === String(b[1]);
+const labelAt = (px, py, slack) => labels.find(([x, y, a, b, to]) => to && px * dpr >= x - slack * dpr && px * dpr <= x + a + slack * dpr && py * dpr >= y - slack * dpr && py * dpr <= y + b + slack * dpr)?.[4] || null;
 function marks(w, now) {
+  labels = [];
   g.setTransform(1, 0, 0, 1, 0, 0); const d = dpr, close = near(), names = []; if (S.tile) { const [x, y] = S.tile, r = Math.max(0, (14 * d - z) / 2), a = x * z - left - r, b = y * z - top - r, s = z + 2 * r; g.lineWidth = 1.5 * d; g.strokeStyle = '#1d1712'; g.strokeRect(a, b, s, s); g.strokeStyle = '#fdf5ea'; g.strokeRect(a - 1.5 * d, b - 1.5 * d, s + 3 * d, s + 3 * d); }
   for (const l of w.said || []) if (l.who === S.follow && close) { g.beginPath(); g.arc((l.x + .5) * z - left, (l.y + .5) * z - top, (l.reach + .5) * z, 0, 7); g.globalAlpha = .6; g.lineWidth = d; g.strokeStyle = '#fdf5ea'; g.setLineDash([5 * d, 5 * d]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
-  if (close && cam.k < 18) return; g.font = `600 ${(close ? 11.5 : 11) * d}px "Hanken Grotesk",sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; const put = (text, x, y, c) => { const r = [x - g.measureText(text).width / 2 - 2 * d, y - 11 * d, g.measureText(text).width + 4 * d, 14 * d]; if (names.some(n => r[0] < n[0] + n[2] && r[0] + r[2] > n[0] && r[1] < n[1] + n[3] && r[1] + r[3] > n[1])) return; names.push(r); g.lineWidth = 3.2 * d; g.strokeStyle = 'rgba(29,23,18,.72)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); };
-  const folk = w.people.filter(p => p.alive).sort((a, b) => (b.name === S.follow) - (a.name === S.follow)); for (const p of folk) { const t = tracks.get(p.name), a = t ? where(t, now) : p, [ox, oy] = spots.get(p.name) || [0, 0], x = (a.x + .5) * z - left + (close ? ox * z / T : 0), y = (a.y + .5) * z - top + (close ? oy * z / T : 0); put(p.name, x, close ? y + z * .5 + 12 * d : y - 8 * d, '#fdf5ea'); }
-  for (const b of w.beasts) if (b[4]?.title) { const t = tracks.get('#' + b[3]), a = t ? where(t, now) : { x: b[1], y: b[2] }; put(b[4].title, (a.x + .5) * z - left, (a.y + .5) * z - top + (close ? z * .5 + 12 * d : -9 * d), '#f6d777'); }
-  for (const [n, size, x, y, homes] of w.towns || []) put(`${n}, ${size}`, (x + .5) * z - left, (y - 1) * z - top - 16 * d, '#f8d05a');
-  if (close) for (const s of w.stocks || []) put(`${s[2]} store, ${s[3]} of ${s[4]}`, (s[0] + .5) * z - left, s[1] * z - top - 2 * d, '#fdf5ea');
-  if (close) for (const h of w.homes || []) if (!h[6]) put(`${h[5]}'s ${h[4]}, going up`, (h[0] + h[2] / 2) * z - left, h[1] * z - top - 4 * d, '#fdf5ea');
+  g.font = `600 ${(close ? 11.5 : 11) * d}px "Hanken Grotesk",sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; const put = (text, x, y, c, to) => { const wide = g.measureText(text).width, r = [x - wide / 2 - 2 * d, y - 11 * d, wide + 4 * d, 14 * d, to]; if (names.some(n => r[0] < n[0] + n[2] && r[0] + r[2] > n[0] && r[1] < n[1] + n[3] && r[1] + r[3] > n[1])) return; names.push(r); g.lineWidth = 3.2 * d; g.strokeStyle = 'rgba(29,23,18,.72)'; g.strokeText(text, x, y); g.fillStyle = c; g.fillText(text, x, y); if (same(to, over)) g.fillRect(x - wide / 2, y + 2.5 * d, wide, 1.3 * d); }, mine = S.town && town(S.town), font = g.font;
+  // The names of settlements come first, so that nobody's own name covers them
+  g.font = font.replace(/^600 [\d.]+px/, `700 ${13 * d}px`); for (const t of w.towns || []) { const [n, , x, y, , folk] = t; put(`${n}, ${folk.length}`, (x + .5) * z - left, (y - 1) * z - top - 16 * d, n === S.town ? '#fff3c4' : '#f8d05a', ['town', n]); } g.font = font; if (close && cam.k < 18) { labels = names; return; }
+  const folk = w.people.filter(p => p.alive).sort((a, b) => (b.name === S.follow) - (a.name === S.follow)); for (const p of folk) { const t = tracks.get(p.name), a = t ? where(t, now) : p, [ox, oy] = spots.get(p.name) || [0, 0], x = (a.x + .5) * z - left + (close ? ox * z / T : 0), y = (a.y + .5) * z - top + (close ? oy * z / T : 0); put(p.name, x, close ? y + z * .5 + 12 * d : y - 8 * d, mine?.[5].includes(p.name) ? '#f8d05a' : '#fdf5ea', ['person', p.name]); }
+  for (const b of w.beasts) if (b[4]?.title) { const t = tracks.get('#' + b[3]), a = t ? where(t, now) : { x: b[1], y: b[2] }; put(b[4].title, (a.x + .5) * z - left, (a.y + .5) * z - top + (close ? z * .5 + 12 * d : -9 * d), '#f6d777', ['tile', [b[1], b[2]]]); }
+  if (close) for (const s of w.stocks || []) put(`${s[2]} store, ${s[3]} of ${s[4]}`, (s[0] + .5) * z - left, s[1] * z - top - 2 * d, '#fdf5ea', ['tile', [s[0], s[1]]]);
+  if (close) for (const h of w.homes || []) if (!h[6]) put(`${h[5]}'s ${h[4]}, going up`, (h[0] + h[2] / 2) * z - left, h[1] * z - top - 4 * d, '#fdf5ea', ['tile', [h[0] + (h[2] >> 1), h[1] + (h[3] >> 1)]]);
+  labels = names;
 }
 // Night falls slowly. Fires and glowing mushrooms push it back
 let dim = null; const ramp = (t, a, b) => { const u = clamp((t - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
@@ -191,9 +203,11 @@ function lay() {
   const folk = w.people.filter(p => p.alive).map(p => [(p.x - ox) * k - 2, (p.y - oy - .4) * k - 2, k + 4, k * 1.4 + (k >= 18 ? 16 : 4)]), all = (w.said || []).slice().sort((a, b) => a.y - b.y || a.x - b.x).flatMap(l => {
     const text = caught(l), p = w.people.find(p => p.name === l.who && p.alive) || l, x = (p.x - ox + .5) * k, y = (p.y - oy + .3) * k; if (text === null || x < 0 || y < 0 || x > W || y > H) return [];
     const d = el('div', 'say ' + l.volume, el('span', '', text || '(only a voice)')); d.style.setProperty('--c', color(l.who)); d.title = l.who + ' ' + VERB[l.volume]; box.append(d); return [{ l, d, x, y }]; });
+  // The names of settlements stay free, because they can be clicked
+  const titles = (w.towns || []).map(([n, , x, y, , l]) => { const wide = `${n}, ${l.length}`.length * 7.6 + 8; return [(x - ox + .5) * k - wide / 2, (y - 1 - oy) * k - 29, wide, 20]; });
   const full = Math.min(1.05, Math.max(.62, k * .026)), sizes = all.map(b => [b.d.offsetWidth, b.d.offsetHeight]), hits = (r, q, t, bw, bh, g) => q < r[0] + r[2] + g && q + bw + g > r[0] && t < r[1] + r[3] + g && t + bh + g > r[1]; let sc = full;
   const fit = (size, roomy) => {
-    sc = full * size; const placed = folk.slice(), gap = Math.max(1, k * (roomy ? .35 : .08)), by = Math.max(3, k * .25), R = 10 * k; let missed = 0;
+    sc = full * size; const placed = folk.concat(titles), gap = Math.max(1, k * (roomy ? .35 : .08)), by = Math.max(3, k * .25), R = 10 * k; let missed = 0;
     all.forEach((b, i) => {
       const bw = sizes[i][0] * sc, bh = sizes[i][1] * sc, mine = folk.findIndex(r => b.x > r[0] && b.x < r[0] + r[2] && b.y > r[1] && b.y < r[1] + r[3]); let best = Infinity; b.at = null;
       for (let t = Math.max(1, b.y - R); t <= Math.min(H - bh - 1, b.y + R); t += by) for (let q = Math.max(1, b.x - R); q <= Math.min(W - bw - 1, b.x + R); q += by) {
@@ -225,17 +239,21 @@ function pick(px, py, slack) {
   for (const [list, off] of [[w.people.filter(p => p.alive).map(p => { const t = tracks.get(p.name), a = t ? where(t, performance.now()) : p; return [p.x, p.y, a.x, a.y - (near() ? .3 : 0)]; }), 0], ...(slack ? [[w.beasts.map(b => [b[1], b[2], b[1], b[2]]), .35], [w.piles.map(b => [b[0], b[1], b[0], b[1]]), .35], [w.things.map(t => [t[1], t[2], t[1], t[2]]), .7]] : [])]) for (const [a, b, u, v] of list) { const d = Math.hypot(u + .5 - x, v + .5 - y); if (d <= Math.max(.7, R) && d + off * lean < close) { close = d + off * lean; best = [a, b]; } }
   if (best[0] < 0 || best[1] < 0 || best[0] >= N || best[1] >= N) return; pickTile(S.tile && S.tile[0] === best[0] && S.tile[1] === best[1] ? null : best);
 }
+// A settlement opens its page, a person theirs, and everything else shows what's on that spot
+function open([what, n]) { if (what === 'town') { const t = town(n); pickTown(n); if (t && (cam.k < 9 || cam.k > 34)) fit(t[2], t[3], t[6]); } else if (what === 'person') { follow(n); tell('open'); } else pickTile(n); }
 export function start() {
   cv = $('map'); g = cv.getContext('2d', { alpha: false }); box = $('bubbles'); new ResizeObserver(size).observe(cv); size(); document.addEventListener('visibilitychange', () => { if (!document.hidden) poke(); }); document.fonts?.ready.then(() => { words.at = null; poke(); });
-  on(what => { if (what === 'tick' || what === 'ground') fresh(); else if (what === 'who') { words.at = null; poke(); } else if (what === 'tile' || what === 'covered') poke(); });
+  on(what => { if (what === 'tick' || what === 'ground') fresh(); else if (what === 'who') { words.at = null; poke(); } else if (what === 'tile' || what === 'covered' || what === 'town') poke(); });
   const spot = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; let tap = null;
   cv.addEventListener('wheel', e => { if (!ready()) return; e.preventDefault(); zoom(Math.exp(-clamp(e.deltaY, -60, 60) * (e.ctrlKey ? .012 : .0045)), ...spot(e)); }, { passive: false });
   cv.ondblclick = e => { const [x, y] = spot(e), k = Math.min(MOST, cam.k * 2); cam.loose = true; fly({ x: cam.x + (x - W / 2) * (1 / cam.k - 1 / k), y: cam.y + (y - H / 2) * (1 / cam.k - 1 / k), k }, 260); };
   cv.onpointerdown = e => { flight = null; tap = held.size ? null : { x: e.clientX, y: e.clientY, at: performance.now() }; held.set(e.pointerId, spot(e)); try { cv.setPointerCapture(e.pointerId); } catch { } };
   const up = e => { held.delete(e.pointerId); poke(); }; cv.onpointercancel = e => { up(e); tap = null; };
-  cv.onpointerup = e => { up(e); if (tap && ready() && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 8 && performance.now() - tap.at < 600) pick(...spot(e), e.pointerType === 'mouse' ? near() ? 0 : 7 : 15); tap = null; };
+  cv.onpointerup = e => { up(e); if (tap && ready() && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 8 && performance.now() - tap.at < 600) { const mouse = e.pointerType === 'mouse', to = labelAt(...spot(e), mouse ? 2 : 9); if (to) open(to); else pick(...spot(e), mouse ? near() ? 0 : 7 : 15); } tap = null; };
+  // A name that can be clicked says so
+  cv.addEventListener('pointerleave', () => { if (over) { over = null; cv.style.cursor = ''; poke(); } });
   cv.onpointermove = e => {
-    const a = held.get(e.pointerId); if (!a || !ready()) return; const b = spot(e), other = [...held].find(([id]) => id !== e.pointerId)?.[1]; held.set(e.pointerId, b); if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 5) return; cam.loose = true;
+    const a = held.get(e.pointerId); if (!a && ready() && e.pointerType === 'mouse') { const to = labelAt(...spot(e), 2); if (!same(to, over) && (to || over)) { over = to; cv.style.cursor = to ? 'pointer' : ''; poke(); } return; } if (!a || !ready()) return; const b = spot(e), other = [...held].find(([id]) => id !== e.pointerId)?.[1]; held.set(e.pointerId, b); if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 5) return; cam.loose = true;
     if (other) { const d = q => Math.hypot(q[0] - other[0], q[1] - other[1]); cam.x -= (b[0] - a[0]) / 2 / cam.k; cam.y -= (b[1] - a[1]) / 2 / cam.k; zoom(Math.max(20, d(b)) / Math.max(20, d(a)), (b[0] + other[0]) / 2, (b[1] + other[1]) / 2); } else { cam.x -= (b[0] - a[0]) / cam.k; cam.y -= (b[1] - a[1]) / cam.k; poke(); }
   };
 }
