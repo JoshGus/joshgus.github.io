@@ -1,11 +1,11 @@
 // Everything around the map: the line at the top, scrolling back in time, the tabs, a page for every person and the
 // dungeon master's box. map.js draws the world and tree.js the tech tree.
-import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=58bf9024';
-import * as M from './map.js?v=58bf9024';
-import * as A from './art.js?v=58bf9024';
-import { atlas } from './atlas.js?v=58bf9024';
-import { trust } from './trust.js?v=58bf9024';
-import { openTree, shownItem } from './tree.js?v=58bf9024';
+import { S, $, get, el, press, swap, svg, on, tell, start, go, play, pace, SPEEDS, askLog, follow, pickTile, many, cap, list, keep, color, person, who, NAMES, VERB, feels, caught, when, dayOf, DAY } from './state.js?v=6e88a577';
+import * as M from './map.js?v=6e88a577';
+import * as A from './art.js?v=6e88a577';
+import { atlas } from './atlas.js?v=6e88a577';
+import { trust } from './trust.js?v=6e88a577';
+import { openTree, shownItem } from './tree.js?v=6e88a577';
 
 const face = (p, dir = 'south') => { const i = el('img', 'face'); i.alt = ''; i.src = A.url(A.person({ shirt: color(p.name), name: p.name, dir, f: 0, woman: p.sex === 'woman', old: p.stage === 'old', marks: A.marksOf(p.injuries), lost: p.injuries?.filter(i => i.what === 'lost').map(i => i.part) || [], hat: p.wearing?.some(h => /hat|cap/.test(h)) })); return i; };
 const pic = c => { const i = el('img'); i.alt = ''; i.src = A.url(c); return i; }, pc = c => Math.round(c * 100) + '%';
@@ -121,7 +121,7 @@ function story() {
     const more = opened.has(d.day) ? [] : li.splice(6), ul = el('ul', '', li); if (more.length) ul.append(el('li', '', press('link', `${more.length} more`, () => { opened.add(d.day); fill(); }))); const a = el('article', 'day', el('small', '', press('link', 'Day ' + (d.day + 1), () => back(d.day * DAY + 1))), el('h3', '', d.title), el('p', '', d.text), ul); a.dataset.k = 'day' + d.day; return a;
   });
   put('story', 'days', chooser(), el('h3', '', `Day ${today}, ${S.past === null ? 'so far' : 'up to here'}`), now.length ? folded(now.map(([t, x]) => event(t, x)), 12) : el('p', 'none', 'Nothing yet'), days.length && el('h3', '', 'The days before'), days,
-    w.towns?.length && [el('h3', '', 'Places people have made'), el('div', 'plain', w.towns.map(([n, size, x, y, homes, folk, , r]) => el('p', '', el('b', '', n + ' '), `a ${size} of ${many(homes, 'home')}. ${folk.length ? list(folk) : 'Nobody'} ${folk.length === 1 ? 'belongs' : 'belong'} there. ${Object.entries(r?.roles || {}).filter(x => x[1].length).map(([k, l]) => `${cap(k)}: ${list(l)}`).join('. ')}${Object.keys(r?.roles || {}).length ? '. ' : ''}`, press('link', 'Show on the map', () => M.look(x, y)))))],
+    w.towns?.length && [el('h3', '', 'Places people have made'), el('div', 'plain', w.towns.map(([n, size, x, y, homes, folk, , r]) => el('p', '', el('b', '', n + ' '), `a ${size} of ${many(homes, 'home')}${r?.open ? `, ${r.open} still going up` : ''}. ${folk.length ? list(folk) : 'Nobody'} ${folk.length === 1 ? 'belongs' : 'belong'} there. ${Object.entries(r?.roles || {}).filter(x => x[1].length).map(([k, l]) => `${cap(k)}: ${list(l)}`).join('. ')}${Object.keys(r?.roles || {}).length ? '. ' : ''}${r?.evenings ? `${r.evenings > 1 ? `${r.evenings} evenings` : 'One evening'} around the fire so far. ` : ''}${Object.keys(r?.ties || {}).length ? `Trades with ${list(Object.keys(r.ties))}. ` : ''}`, press('link', 'Show on the map', () => M.look(x, y)))))],
     w.crimes?.length && [el('h3', '', 'Wrongs'), el('div', 'plain', w.crimes.slice().reverse().map(([t, x, by, , known, done]) => el('p', '', el('b', '', cap(when(t)) + ' '), `${x}. ${done ? done === 'denies it' ? `${by} denies it` : `${by} ${done}` : known ? (known === 1 ? '1 person knows' : `${known} people know`) : 'Nobody knows'}.`)))],
     w.pictures?.length && [el('h3', '', 'Things that remember'), el('div', 'plain', w.pictures.slice(-12).reverse().map(x => el('p', '', el('b', '', `${cap(x[0])} `), `by ${x[1]}, ${when(x[2])}. ${x[4] || cap(x[3]) + '.'}`)))], tension(),
     w.lost?.length && [el('h3', '', 'Forgotten'), el('div', 'plain', w.lost.map(l => el('p', '', `${cap(l.name)}. ${l.who} was the last who knew how`)))],
